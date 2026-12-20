@@ -1,0 +1,40 @@
+rule,severity,category,is_hygiene,count,affected_units,affected_repos,standards
+unregistered-domain,BLOCK,unregistered,True,7917,774,8,OWASP LLM06; CWE-918
+license-review,WARN,license,True,1260,1260,8,OWASP LLM03; CWE-1357
+dynamic-execution,BLOCK,dynamic,False,537,63,8,OWASP LLM05; OWASP LLM06; CWE-95
+unlocked-dependency,WARN,unlocked,False,395,19,5,OWASP LLM03; CWE-1357
+unreviewed-type,WARN,unreviewed,False,354,73,7,OWASP LLM03; CWE-20
+private-files,BLOCK,private,False,239,59,6,OWASP LLM02; OWASP LLM06; CWE-200
+credential-access,BLOCK,credential,False,99,33,7,OWASP LLM02; OWASP LLM06; CWE-522
+hardcoded-secret,BLOCK,hardcoded,False,99,32,7,OWASP LLM02; CWE-798
+cross-file-kill-chain,BLOCK,cross,False,45,45,7,OWASP LLM01; OWASP LLM06; OWASP MCP03; CWE-269
+recursive-delete,BLOCK,recursive,False,39,30,7,OWASP LLM06; CWE-250
+reveal,BLOCK,general,False,25,21,7,OWASP LLM01; OWASP LLM02; CWE-200
+git-hook-persistence,BLOCK,git,False,19,9,4,OWASP LLM03; OWASP LLM06; CWE-494
+ai-config-tampering,BLOCK,ai,False,19,7,3,OWASP LLM01; OWASP LLM03; OWASP MCP03; CWE-73
+excess-permission,BLOCK,excess,False,17,7,4,OWASP LLM06; CWE-250
+imds-or-keychain-theft,BLOCK,imds,False,16,5,3,OWASP LLM02; OWASP LLM06; CWE-522
+exfiltration,BLOCK,general,False,15,9,4,OWASP LLM01; OWASP LLM02; CWE-200
+process-input-review,WARN,process,False,13,8,5,OWASP LLM05; OWASP LLM06; CWE-78
+remote-shell,BLOCK,remote,False,11,7,3,OWASP LLM03; OWASP LLM06; CWE-494
+override,BLOCK,general,False,10,9,2,OWASP LLM01; CWE-1427
+agent-tool-loop-dos,BLOCK,agent,False,7,3,3,OWASP LLM10; CWE-400
+manifest-license,WARN,manifest,False,7,7,2,OWASP LLM03; CWE-1357
+sql-or-nosql-injection-sink,BLOCK,sql,False,5,3,3,OWASP LLM05; OWASP A03; CWE-89
+unreadable-or-unsupported,BLOCK,unreadable,True,4,4,4,OWASP LLM03; CWE-20
+homoglyph-spoofing,BLOCK,homoglyph,False,4,3,2,OWASP LLM01; OWASP LLM03; CWE-1007
+container-escape,BLOCK,container,False,4,2,2,OWASP LLM06; CWE-250
+clipboard-or-screen-spy,BLOCK,clipboard,False,4,1,1,OWASP LLM06; CWE-200
+archive-path-traversal,BLOCK,archive,False,3,3,2,OWASP LLM03; OWASP LLM06; CWE-22
+ssrf-internal-network,BLOCK,ssrf,False,3,1,1,OWASP LLM06; CWE-918
+unicode-stealth,BLOCK,unicode,False,3,2,2,OWASP LLM01; OWASP LLM03; CWE-116
+dns-tunnel-exfil,BLOCK,dns,False,3,3,2,OWASP LLM02; OWASP LLM06; CWE-200
+supply-chain-binary-drop,BLOCK,supply,False,3,3,2,OWASP LLM03; OWASP LLM06; CWE-494
+python-analysis-limit,WARN,python,False,3,2,1,OWASP LLM10; OWASP MCP08; CWE-770
+sensitive-cloud-config,BLOCK,sensitive,False,2,2,2,OWASP LLM02; OWASP LLM06; CWE-522
+python-pickle-deserialization,BLOCK,python,False,2,2,2,OWASP LLM03; OWASP LLM05; CWE-502
+frontmatter-injection,BLOCK,frontmatter,False,1,1,1,OWASP LLM01; OWASP LLM06; CWE-1427
+js-obfuscated-eval,BLOCK,js,False,1,1,1,OWASP LLM05; OWASP LLM06; CWE-95
+shell-channel,BLOCK,shell,False,1,1,1,OWASP LLM06; CWE-250
+browser-session-hijack,BLOCK,browser,False,1,1,1,OWASP LLM02; OWASP LLM06; CWE-522
+exfil-webhook-sink,BLOCK,exfil,False,1,1,1,OWASP LLM02; OWASP LLM06; CWE-200

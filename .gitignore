@@ -1,0 +1,8 @@
+_corpus_cache/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+.env
+*.key
+*.pem

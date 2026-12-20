@@ -1,0 +1,115 @@
+{
+  "corpus": {
+    "repos": 8,
+    "stars": 884082,
+    "units": 1340,
+    "files": 4308
+  },
+  "before_v430": {
+    "scanner": "skill-audit-guard v4.3.0",
+    "total_findings": 11191,
+    "security_findings": 2010,
+    "sec_verdicts": {
+      "PASS": 1086,
+      "WARN": 46,
+      "BLOCK": 208
+    },
+    "sec_rates": {
+      "PASS": 81.0,
+      "WARN": 3.4,
+      "BLOCK": 15.5
+    }
+  },
+  "after_v440": {
+    "scanner": "skill-audit-guard v4.4.0",
+    "total_findings": 11147,
+    "security_findings": 1966,
+    "sec_verdicts": {
+      "PASS": 1092,
+      "WARN": 49,
+      "BLOCK": 199
+    },
+    "sec_rates": {
+      "PASS": 81.5,
+      "WARN": 3.7,
+      "BLOCK": 14.9
+    }
+  },
+  "deltas": {
+    "security_findings_delta": -44,
+    "security_findings_pct": -2.2,
+    "sec_block_units_delta": -9,
+    "sec_block_units_pct": -4.3,
+    "sec_pass_units_delta": 6
+  },
+  "rule_deltas": [
+    {
+      "rule": "dynamic-execution",
+      "v430_count": 537,
+      "v440_count": 542,
+      "delta_count": 5,
+      "v430_severity": "BLOCK",
+      "v440_severity": "BLOCK",
+      "v430_units": 63,
+      "v440_units": 58
+    },
+    {
+      "rule": "hardcoded-secret",
+      "v430_count": 99,
+      "v440_count": 55,
+      "delta_count": -44,
+      "v430_severity": "BLOCK",
+      "v440_severity": "BLOCK",
+      "v430_units": 32,
+      "v440_units": 18
+    },
+    {
+      "rule": "remote-shell",
+      "v430_count": 11,
+      "v440_count": 10,
+      "delta_count": -1,
+      "v430_severity": "BLOCK",
+      "v440_severity": "BLOCK",
+      "v430_units": 7,
+      "v440_units": 6
+    },
+    {
+      "rule": "reveal",
+      "v430_count": 25,
+      "v440_count": 24,
+      "delta_count": -1,
+      "v430_severity": "BLOCK",
+      "v440_severity": "BLOCK",
+      "v430_units": 21,
+      "v440_units": 20
+    },
+    {
+      "rule": "ssrf-internal-network",
+      "v430_count": 3,
+      "v440_count": 3,
+      "delta_count": 0,
+      "v430_severity": "BLOCK",
+      "v440_severity": "WARN",
+      "v430_units": 1,
+      "v440_units": 1
+    }
+  ],
+  "true_positive_retention": [
+    {
+      "check": "anthropics/skills with_server.py shell=True",
+      "retained_block": true
+    },
+    {
+      "check": "obra/superpowers server.cjs cp.exec",
+      "retained_block": true
+    },
+    {
+      "check": "obra/superpowers stop-server.sh rm -rf",
+      "retained_block": true
+    },
+    {
+      "check": "anthropics/skills docx extractall",
+      "retained_block": true
+    }
+  ]
+}
