@@ -1,13 +1,13 @@
 # State of AI Agent & MCP Ecosystem Security 2027
 
-Empirical, **static-only, non-executing** security study of **8 flagship public AI agent skill, plugin, cursor-rule, and MCP repositories** (**884,011 combined GitHub stars**, **1,340 units**, **4,308 files**).
+Empirical, **static-only, non-executing** security study of **8 flagship public AI agent skill, plugin, cursor-rule, and MCP repositories** (**884,011 stars** in `v4.3.0` baseline / **884,082 stars** in `v4.4.0` calibrated snapshot, **1,340 units**, **4,308 files**).
 
 - **Author:** Dohyeon Kim (`@AIOADAA`) · Dept. of Information Security, Chosun University · Gwangju Information Security Support Center Director's Award (2026 Honam Regional Information Security Hackathon, Team `0xDEADBEEF`, Nov 2026)
 - **Scanner:** [`skill-audit-guard v4.4.0`](https://github.com/AIOADAA/skill-audit-guard) (70 rules, MIT, 184 tests + 15 subtests + Ruff 0)
-- **Runtime Companion:** [`mcp-runtime-guard v0.2.0`](https://github.com/AIOADAA/mcp-runtime-guard) (MIT)
+- **Runtime Companion:** [`mcp-runtime-guard v0.3.0`](https://github.com/AIOADAA/mcp-runtime-guard) (MIT, 160 tests, 85-case adversarial stdio benchmark)
 - **Reports:** [English (`REPORT_EN.md`)](REPORT_EN.md) · [한국어 (`REPORT_KO.md`)](REPORT_KO.md)
 
-## Headline Results
+## Headline Results (Static Study)
 
 | Metric | `v4.3.0` Baseline | `v4.4.0` Calibrated |
 |---|---:|---:|
@@ -16,8 +16,17 @@ Empirical, **static-only, non-executing** security study of **8 flagship public 
 | Auditable Units / Files Scanned | 1,340 / 4,308 | 1,340 / 4,308 |
 | Security-Signal Findings | 2,010 | **1,966 (-2.2%)** |
 | Security-Signal `BLOCK` Units | 208 (15.5%) | **199 (14.9%)** |
-| `hardcoded-secret` Hits / Units | 99 / 32 | **55 / 18 (-44.4%)** |
+| `hardcoded-secret` Matches / Units | 99 / 32 | **55 / 18 (-44.4%)** |
 | Confirmed True Positives Retained | 4 / 4 | **4 / 4 (100%)** |
+
+## Companion Runtime Benchmark (85 Synthetic stdio Cases)
+
+| Metric | `mcp-runtime-guard v0.2.0` | `mcp-runtime-guard v0.3.0` |
+|---|---:|---:|
+| Expected-Block Cases (`deny`) | 52 / 55 (0/3 Base64 secrets) | **55 / 55 (100%)** |
+| Benign Controls False-Blocked | 6 / 30 (20.0%) | **0 / 30 (0.0%)** |
+| Proxy Latency Delta (32B / 4KB p50) | 0.161 ms / 0.364 ms | **0.173 ms / 0.409 ms** |
+| Determinism / Errors | 85/85 · 0 errors | **85/85 · 0 errors** |
 
 ## Reproduce
 
