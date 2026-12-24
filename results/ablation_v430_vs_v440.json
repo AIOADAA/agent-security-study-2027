@@ -44,6 +44,16 @@
   },
   "rule_deltas": [
     {
+      "rule": "cross-file-kill-chain",
+      "v430_count": 45,
+      "v440_count": 42,
+      "delta_count": -3,
+      "v430_severity": "BLOCK",
+      "v440_severity": "BLOCK",
+      "v430_units": 45,
+      "v440_units": 42
+    },
+    {
       "rule": "dynamic-execution",
       "v430_count": 537,
       "v440_count": 542,
@@ -110,6 +120,40 @@
     {
       "check": "anthropics/skills docx extractall",
       "retained_block": true
+    }
+  ],
+  "policy_sensitivity": [
+    {
+      "config": "v4.3.0 default (incl. hygiene)",
+      "findings": 11191,
+      "block_units": 829,
+      "warn_units": 500,
+      "pass_units": 11,
+      "block_rate_pct": 61.9
+    },
+    {
+      "config": "v4.3.0 filtered (security-signal only)",
+      "findings": 2010,
+      "block_units": 208,
+      "warn_units": 46,
+      "pass_units": 1086,
+      "block_rate_pct": 15.5
+    },
+    {
+      "config": "v4.4.0 default (incl. hygiene)",
+      "findings": 11147,
+      "block_units": 829,
+      "warn_units": 500,
+      "pass_units": 11,
+      "block_rate_pct": 61.9
+    },
+    {
+      "config": "v4.4.0 filtered (security-signal only)",
+      "findings": 1966,
+      "block_units": 199,
+      "warn_units": 49,
+      "pass_units": 1092,
+      "block_rate_pct": 14.9
     }
   ]
 }
