@@ -1,0 +1,284 @@
+{
+  "schema": "inter-rater-fleiss-100-v1",
+  "disclaimer": "LLM-assisted 3-model blind review (gpt-6.3-astra, gpt-6.2-sol, gpt-6.1-terra) over stratified static findings. NOT human ground truth.",
+  "scanner": "skill-audit-guard v4.5.3",
+  "seed": 20261225,
+  "n_cases": 100,
+  "unanimous_count": 46,
+  "rater_counts": {
+    "gpt-6.3-astra": {
+      "apparently_benign": 59,
+      "review_worthy": 4,
+      "uncertain": 37
+    },
+    "gpt-6.2-sol": {
+      "apparently_benign": 75,
+      "review_worthy": 10,
+      "uncertain": 15
+    },
+    "gpt-6.1-terra": {
+      "apparently_benign": 59,
+      "uncertain": 38,
+      "review_worthy": 3
+    }
+  },
+  "majority_counts": {
+    "apparently_benign": 64,
+    "review_worthy": 3,
+    "uncertain": 32,
+    "no_majority": 1
+  },
+  "wilson_95ci": {
+    "overall_review_worthy": {
+      "p": 0.03,
+      "low": 0.0103,
+      "high": 0.0845
+    },
+    "overall_apparently_benign": {
+      "p": 0.64,
+      "low": 0.5424,
+      "high": 0.7273
+    },
+    "block_review_worthy": {
+      "p": 0.0476,
+      "low": 0.0163,
+      "high": 0.1309
+    },
+    "warn_review_worthy": {
+      "p": 0.0,
+      "low": 0.0,
+      "high": 0.0941
+    }
+  },
+  "fleiss_three_class": {
+    "n": 100,
+    "k": 3,
+    "p_bar": 0.6367,
+    "p_e": 0.5071,
+    "kappa": 0.2629
+  },
+  "fleiss_binary_review_worthy": {
+    "n": 100,
+    "k": 3,
+    "p_bar": 0.9467,
+    "p_e": 0.8931,
+    "kappa": 0.5011
+  },
+  "pairwise_cohen": {
+    "gpt-6.3-astra vs gpt-6.2-sol": {
+      "three_class": {
+        "n": 100,
+        "agree": 54,
+        "p_o": 0.54,
+        "p_e": 0.502,
+        "kappa": 0.0763
+      },
+      "binary_review_worthy": {
+        "n": 100,
+        "agree": 92,
+        "p_o": 0.92,
+        "p_e": 0.868,
+        "kappa": 0.3939
+      }
+    },
+    "gpt-6.3-astra vs gpt-6.1-terra": {
+      "three_class": {
+        "n": 100,
+        "agree": 84,
+        "p_o": 0.84,
+        "p_e": 0.4899,
+        "kappa": 0.6863
+      },
+      "binary_review_worthy": {
+        "n": 100,
+        "agree": 99,
+        "p_o": 0.99,
+        "p_e": 0.9324,
+        "kappa": 0.8521
+      }
+    },
+    "gpt-6.2-sol vs gpt-6.1-terra": {
+      "three_class": {
+        "n": 100,
+        "agree": 53,
+        "p_o": 0.53,
+        "p_e": 0.5025,
+        "kappa": 0.0553
+      },
+      "binary_review_worthy": {
+        "n": 100,
+        "agree": 93,
+        "p_o": 0.93,
+        "p_e": 0.876,
+        "kappa": 0.4355
+      }
+    }
+  },
+  "by_severity": {
+    "BLOCK": {
+      "apparently_benign": 41,
+      "review_worthy": 3,
+      "uncertain": 18,
+      "no_majority": 1
+    },
+    "WARN": {
+      "apparently_benign": 23,
+      "uncertain": 14
+    }
+  },
+  "by_repo": {
+    "ComposioHQ/awesome-claude-skills": {
+      "apparently_benign": 6,
+      "uncertain": 4
+    },
+    "PatrickJS/awesome-cursorrules": {
+      "review_worthy": 1,
+      "apparently_benign": 4,
+      "uncertain": 3
+    },
+    "anthropics/skills": {
+      "apparently_benign": 7,
+      "no_majority": 1,
+      "uncertain": 3
+    },
+    "github/awesome-copilot": {
+      "apparently_benign": 16,
+      "uncertain": 6,
+      "review_worthy": 1
+    },
+    "modelcontextprotocol/servers": {
+      "apparently_benign": 9,
+      "uncertain": 4
+    },
+    "obra/superpowers": {
+      "uncertain": 2,
+      "apparently_benign": 6
+    },
+    "openai/skills": {
+      "apparently_benign": 7,
+      "uncertain": 6
+    },
+    "wshobson/agents": {
+      "apparently_benign": 9,
+      "review_worthy": 1,
+      "uncertain": 4
+    }
+  },
+  "by_rule": {
+    "agent-tool-loop-dos": {
+      "apparently_benign": 2,
+      "uncertain": 1
+    },
+    "ai-config-tampering": {
+      "apparently_benign": 1
+    },
+    "archive-path-traversal": {
+      "no_majority": 1
+    },
+    "browser-session-hijack": {
+      "uncertain": 1
+    },
+    "clipboard-or-screen-spy": {
+      "uncertain": 1
+    },
+    "container-escape": {
+      "uncertain": 1
+    },
+    "credential-access": {
+      "apparently_benign": 4,
+      "uncertain": 1
+    },
+    "cross-file-kill-chain": {
+      "apparently_benign": 2
+    },
+    "dns-tunnel-exfil": {
+      "apparently_benign": 1
+    },
+    "dynamic-execution": {
+      "apparently_benign": 12,
+      "uncertain": 1
+    },
+    "excess-permission": {
+      "apparently_benign": 1,
+      "uncertain": 1
+    },
+    "exfil-webhook-sink": {
+      "apparently_benign": 1
+    },
+    "exfiltration": {
+      "uncertain": 1
+    },
+    "frontmatter-injection": {
+      "apparently_benign": 1
+    },
+    "git-hook-persistence": {
+      "apparently_benign": 2
+    },
+    "hardcoded-secret": {
+      "apparently_benign": 3,
+      "uncertain": 2
+    },
+    "homoglyph-spoofing": {
+      "uncertain": 1
+    },
+    "imds-or-keychain-theft": {
+      "apparently_benign": 2
+    },
+    "manifest-license": {
+      "apparently_benign": 1
+    },
+    "override": {
+      "apparently_benign": 1
+    },
+    "private-files": {
+      "apparently_benign": 6,
+      "uncertain": 3
+    },
+    "process-input-review": {
+      "uncertain": 4
+    },
+    "python-analysis-limit": {
+      "uncertain": 1
+    },
+    "python-pickle-deserialization": {
+      "review_worthy": 1,
+      "uncertain": 1
+    },
+    "recursive-delete": {
+      "uncertain": 4
+    },
+    "remote-shell": {
+      "review_worthy": 1
+    },
+    "reveal": {
+      "apparently_benign": 2
+    },
+    "sensitive-cloud-config": {
+      "apparently_benign": 1
+    },
+    "shell-channel": {
+      "apparently_benign": 1
+    },
+    "sql-or-nosql-injection-sink": {
+      "review_worthy": 1
+    },
+    "ssrf-internal-network": {
+      "apparently_benign": 1
+    },
+    "supply-chain-binary-drop": {
+      "apparently_benign": 1
+    },
+    "unicode-stealth": {
+      "apparently_benign": 1
+    },
+    "unlocked-dependency": {
+      "apparently_benign": 3,
+      "uncertain": 1
+    },
+    "unreviewed-type": {
+      "apparently_benign": 14,
+      "uncertain": 7
+    }
+  },
+  "disagreement_count": 54
+}

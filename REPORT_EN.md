@@ -160,3 +160,26 @@ To examine label stability on the blinded `n=30` sample (`results/blind_review_3
 - **Disagreements (`3`):** `BLIND-015`, `BLIND-017`, and `BLIND-024` — in all three cases, `gpt-6.2-sol` conservatively chose `uncertain` due to missing surrounding context while `gpt-6.3-astra` labeled them `apparently_benign` as documentation/comments.
 
 > **Validity disclaimer:** These metrics measure *inter-model consistency* between two LLM reviewers on a purposive `n=30` excerpt set. They are **not** human ground-truth precision/recall estimates and do not generalize to the full 1,340-unit corpus.
+
+## 10. Stratified 3-Model Blind Review Expansion (`n=100`, 35 Rules, All 8 Repos)
+
+To test whether the purposive `n=30` agreement generalizes across broader rule coverage, we deterministically sampled `n=100` unique non-hygiene findings (`seed=20261225`, `skill-audit-guard v4.5.3`) from `1,785` candidate findings across all `8/8` cached repositories and `35` distinct security rules (`63 BLOCK`, `37 WARN`). Three independent frontier models (`gpt-6.3-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`) rated each verdict-stripped snippet blindly (`reasoning_effort="low"`, `results/blind_review_100_*.jsonl`). Full breakdown: [`results/INTER_RATER_AGREEMENT_100.md`](results/INTER_RATER_AGREEMENT_100.md).
+
+| Metric | Observed | Expected | κ | Agreement / Unanimous |
+|---|---:|---:|---:|---:|
+| **Fleiss' κ — 3-class (`apparently_benign` / `review_worthy` / `uncertain`)** | `0.6367` | `0.5071` | **`0.2629`** | `46/100` unanimous |
+| **Fleiss' κ — Binary (`review_worthy` vs other)** | `0.9467` | `0.8931` | **`0.5011`** | — |
+| Pairwise `gpt-6.3-astra vs gpt-6.1-terra` (3-class / binary) | `0.84` / `0.99` | — | **`0.6863`** / **`0.8521`** | `84/100` / `99/100` |
+| Pairwise `gpt-6.3-astra vs gpt-6.2-sol` (3-class / binary) | `0.54` / `0.92` | — | **`0.0763`** / **`0.3939`** | `54/100` / `92/100` |
+| Pairwise `gpt-6.2-sol vs gpt-6.1-terra` (3-class / binary) | `0.53` / `0.93` | — | **`0.0553`** / **`0.4355`** | `53/100` / `93/100` |
+
+| Majority-Vote Slice | Count | Rate | Wilson 95% CI |
+|---|---:|---:|---:|
+| Overall `review_worthy` | `3/100` | `3.0%` | `[1.0%, 8.5%]` |
+| Overall `apparently_benign` | `64/100` | `64.0%` | `[54.2%, 72.7%]` |
+| `BLOCK` findings → `review_worthy` | `3/63` | `4.8%` | `[1.6%, 13.1%]` |
+| `WARN` findings → `review_worthy` | `0/37` | `0.0%` | `[0.0%, 9.4%]` |
+
+**Key takeaway:** Expanding from `n=30` to stratified `n=100` exposes substantial calibration divergence on `uncertain` vs `apparently_benign` (`gpt-6.2-sol` assigns `75 benign / 10 review_worthy / 15 uncertain`, whereas `gpt-6.3-astra` and `gpt-6.1-terra` assign `59 benign / 3–4 review_worthy / 37–38 uncertain`), dropping 3-class Fleiss' κ to `0.2629` while binary `review_worthy` agreement stays high (`92–99%`). Human ground-truth adjudication remains essential before claiming precision or retiring rules.
+
+> **Validity disclaimer:** LLM-assisted 3-model blind triage is **not** human ground truth and reflects model calibration sensitivity under short 3-line snippet context.

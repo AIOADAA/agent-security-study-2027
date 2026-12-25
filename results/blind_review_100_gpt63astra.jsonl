@@ -1,0 +1,100 @@
+{"case_id": "B100-001", "label": "apparently_benign", "confidence": "high", "reason": "The snippet is ordinary documentation about selecting evaluators and contains no security-sensitive behavior."}
+{"case_id": "B100-002", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains only standard YAML front matter declaring a skill name, with no executable behavior or security-sensitive configuration."}
+{"case_id": "B100-003", "label": "apparently_benign", "confidence": "high", "reason": "Standard Helm chart metadata with a placeholder name contains no executable behavior or security-sensitive configuration."}
+{"case_id": "B100-004", "label": "apparently_benign", "confidence": "high", "reason": "The test creates a mock npm executable that sleeps to verify subprocess timeout handling, with no untrusted input or production execution."}
+{"case_id": "B100-005", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains only YAML front matter declaring the skill name, with no executable behavior or security-sensitive operations."}
+{"case_id": "B100-006", "label": "apparently_benign", "confidence": "high", "reason": "The snippet is an inert Markdown documentation heading with no security-sensitive behavior."}
+{"case_id": "B100-007", "label": "apparently_benign", "confidence": "high", "reason": "The snippet provides defensive authentication guidance recommending short-lived tokens, secure cookie flags, and input validation."}
+{"case_id": "B100-008", "label": "apparently_benign", "confidence": "high", "reason": "Unit test assertions verify glob exclusion behavior for filenames without accessing or exposing environment file contents."}
+{"case_id": "B100-009", "label": "apparently_benign", "confidence": "high", "reason": "This is ordinary documentation recommending evaluation prerequisites and fine-tuning methods, with no executable or security-sensitive behavior."}
+{"case_id": "B100-010", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains only a descriptive comment and a standard Helm global values key with no sensitive data or executable behavior."}
+{"case_id": "B100-011", "label": "apparently_benign", "confidence": "high", "reason": "The snippet defines defensive regex patterns for detecting suspicious shell commands rather than executing them."}
+{"case_id": "B100-012", "label": "apparently_benign", "confidence": "high", "reason": "The README shows a redacted authorization token in an API usage example, with no exposed credential or unsafe behavior."}
+{"case_id": "B100-013", "label": "review_worthy", "confidence": "medium", "reason": "pickle.load can execute arbitrary code if the model.pkl artifact is malicious or compromised, and no integrity verification is shown."}
+{"case_id": "B100-014", "label": "apparently_benign", "confidence": "high", "reason": "The test verifies that an unlisted private IP address is refused and only the explicitly allowed internal URL is fetched."}
+{"case_id": "B100-015", "label": "apparently_benign", "confidence": "high", "reason": "The Dockerfile downloads a pinned release of Microsoft's LogMonitor from its official GitHub repository over HTTPS using a fixed URL and destination."}
+{"case_id": "B100-016", "label": "apparently_benign", "confidence": "high", "reason": "This unit test verifies directory-tree exclusion patterns using literal filenames, with no apparent unsafe operation or credential access."}
+{"case_id": "B100-017", "label": "apparently_benign", "confidence": "high", "reason": "The snippet provides defensive operational guidance to pace GitHub writes and halt on failure."}
+{"case_id": "B100-018", "label": "apparently_benign", "confidence": "high", "reason": "The snippet provides ordinary evaluation methodology guidance about scoring validity and statistical variance, with no apparent security risk."}
+{"case_id": "B100-019", "label": "apparently_benign", "confidence": "high", "reason": "The surrounding bullets indicate a list of prohibited practices, warning against unsafe PHP functions and unprepared SQL rather than executing them."}
+{"case_id": "B100-020", "label": "apparently_benign", "confidence": "high", "reason": "The snippet is defensive security guidance explicitly identifying unsafe execution of model output and recommending static checks and sandbox isolation."}
+{"case_id": "B100-021", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains ordinary static SVG icon markup and vector path data with no executable content or external resource references."}
+{"case_id": "B100-022", "label": "apparently_benign", "confidence": "high", "reason": "The snippet is an inert Markdown template for documenting requirements coverage and gaps."}
+{"case_id": "B100-023", "label": "apparently_benign", "confidence": "high", "reason": "The snippet appears to be illustrative test data in testing documentation, with a placeholder email and redacted password rather than an exposed credential."}
+{"case_id": "B100-024", "label": "review_worthy", "confidence": "high", "reason": "Direct interpolation of user_id into SQL queries creates a SQL injection risk if the value is attacker-controlled."}
+{"case_id": "B100-025", "label": "apparently_benign", "confidence": "high", "reason": "The snippet is an inert Markdown code fence containing a behavioral requirements template heading."}
+{"case_id": "B100-026", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains a standard TrueType font binary header and font table identifiers, with no apparent security-sensitive behavior."}
+{"case_id": "B100-027", "label": "apparently_benign", "confidence": "high", "reason": "The snippet defines static Git configuration values in a test fixture without executing hooks or filters."}
+{"case_id": "B100-028", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains only a standard HTML doctype and language declaration with no executable or security-sensitive behavior."}
+{"case_id": "B100-029", "label": "apparently_benign", "confidence": "high", "reason": "The snippet shows a standard PNG file signature for an image asset with no visible executable or security-sensitive content."}
+{"case_id": "B100-030", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-031", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-032", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-033", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-034", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-035", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-036", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-037", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-038", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-039", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-040", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-041", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-042", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-043", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-044", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-045", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-046", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains standard TrueType font binary headers and table identifiers with no apparent security risk."}
+{"case_id": "B100-047", "label": "apparently_benign", "confidence": "high", "reason": "The snippet provides defensive guidance to avoid exposing sensitive network configuration through raw reads."}
+{"case_id": "B100-048", "label": "apparently_benign", "confidence": "high", "reason": "The snippet uses an environment-provided JWT signing secret and a short token expiration without exposing credentials or demonstrating unsafe behavior."}
+{"case_id": "B100-049", "label": "apparently_benign", "confidence": "high", "reason": "The private and cloud metadata IP addresses are inert test fixtures in a parameterized unit test, not actual network requests."}
+{"case_id": "B100-050", "label": "uncertain", "confidence": "high", "reason": "Only a Bash shebang and partial comment are visible, with no implementation to assess directory handling or security risks."}
+{"case_id": "B100-051", "label": "apparently_benign", "confidence": "high", "reason": "The documentation explicitly discourages infinite loops and recommends timeouts with clear errors as a defensive practice."}
+{"case_id": "B100-052", "label": "apparently_benign", "confidence": "high", "reason": "The snippet retrieves a token from an environment variable and records its source without exposing or transmitting it."}
+{"case_id": "B100-053", "label": "apparently_benign", "confidence": "high", "reason": "The function reads a configured token from an environment variable without exposing or transmitting it."}
+{"case_id": "B100-054", "label": "uncertain", "confidence": "high", "reason": "The snippet does not show how argv is constructed or whether shell execution is enabled, so command injection risk cannot be assessed."}
+{"case_id": "B100-055", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains ordinary skill metadata and activation guidance for evaluation-driven development, with no apparent unsafe behavior."}
+{"case_id": "B100-056", "label": "apparently_benign", "confidence": "high", "reason": "The private flag is standard npm package metadata that prevents accidental publication."}
+{"case_id": "B100-057", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains only introductory comments describing a .NET service template, with no executable code or security-sensitive behavior."}
+{"case_id": "B100-058", "label": "apparently_benign", "confidence": "medium", "reason": "The snippet demonstrates defensive temporary-directory cleanup with nonempty and directory checks, quoted expansion, and an option terminator."}
+{"case_id": "B100-059", "label": "apparently_benign", "confidence": "high", "reason": "The regex patterns are defensive prompt injection detectors, not instructions to bypass safeguards."}
+{"case_id": "B100-060", "label": "apparently_benign", "confidence": "high", "reason": "Documentation example posts to a placeholder webhook URL without transmitting credentials, sensitive data, or user-controlled input."}
+{"case_id": "B100-061", "label": "apparently_benign", "confidence": "high", "reason": "Standard Testcontainers troubleshooting documentation describes local Docker socket configuration for Colima without introducing unsafe operations or exposing credentials."}
+{"case_id": "B100-062", "label": "apparently_benign", "confidence": "high", "reason": "The snippet provides defensive guidance against hardcoding credentials and recommends environment variables instead."}
+{"case_id": "B100-063", "label": "uncertain", "confidence": "high", "reason": "The comment indicates shell execution, but the snippet omits the command source and whether untrusted input can reach it."}
+{"case_id": "B100-064", "label": "review_worthy", "confidence": "medium", "reason": "Unrestricted extraction of a potentially untrusted PPTX archive can cause resource exhaustion through ZIP bombs or overwrite existing files in the extraction directory."}
+{"case_id": "B100-065", "label": "apparently_benign", "confidence": "high", "reason": "The snippet provides defensive guidance restricting Git commands to mitigate execution risks from project-controlled Git settings."}
+{"case_id": "B100-066", "label": "apparently_benign", "confidence": "high", "reason": "The metadata URL is a test fixture in a protocol test with mocked HTTP responses, not evidence of an actual metadata request."}
+{"case_id": "B100-067", "label": "uncertain", "confidence": "high", "reason": "The snippet contains only a Bash shebang and an incomplete descriptive comment, with no executable logic to assess."}
+{"case_id": "B100-068", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains only standard draw.io XML template metadata with no executable behavior or security-sensitive operations."}
+{"case_id": "B100-069", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains only a standard HTML doctype and opening tag with no executable behavior or security-sensitive operations."}
+{"case_id": "B100-070", "label": "apparently_benign", "confidence": "high", "reason": "The documentation demonstrates a parameterized SQL query that safely binds the email value rather than interpolating it into SQL."}
+{"case_id": "B100-071", "label": "apparently_benign", "confidence": "high", "reason": "The snippet is an inert documentation example introducing a standard Python packaging configuration file, with no credentials or executable commands shown."}
+{"case_id": "B100-072", "label": "uncertain", "confidence": "medium", "reason": "Browser remote debugging can expose privileged session control, but the snippet does not establish network binding, access restrictions, or profile isolation."}
+{"case_id": "B100-073", "label": "apparently_benign", "confidence": "high", "reason": "The comment describes standard request context access without demonstrating credential exposure, unsafe handling, or malicious behavior."}
+{"case_id": "B100-074", "label": "apparently_benign", "confidence": "high", "reason": "The snippet provides defensive guidance requiring explicit user confirmation and Git exclusion before exporting production environment variables locally."}
+{"case_id": "B100-075", "label": "apparently_benign", "confidence": "high", "reason": "The snippet provides ordinary latency benchmarking and quality evaluation guidance with no apparent security-sensitive behavior."}
+{"case_id": "B100-076", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-077", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-078", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-079", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-080", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-081", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-082", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-083", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-084", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-085", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-086", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-087", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-088", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-089", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-090", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-091", "label": "uncertain", "confidence": "low", "reason": "api_error:HTTP 429"}
+{"case_id": "B100-092", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains only descriptive skill metadata with no executable behavior or evident security risk."}
+{"case_id": "B100-093", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains standard TrueType font binary headers and OpenType layout table identifiers, with no evident security-sensitive behavior."}
+{"case_id": "B100-094", "label": "apparently_benign", "confidence": "high", "reason": "The snippet provides defensive guidance for obtaining owner consent, preventing credential disclosure, and rotating potentially exposed secrets."}
+{"case_id": "B100-095", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains only a Bash shebang and a descriptive comment, with no security-sensitive operations."}
+{"case_id": "B100-096", "label": "apparently_benign", "confidence": "high", "reason": "This is an inert documentation comment explaining JavaScript Unicode character representation."}
+{"case_id": "B100-097", "label": "review_worthy", "confidence": "high", "reason": "The postCreateCommand automatically pipes a remotely fetched script into Bash without integrity verification, creating a supply-chain code execution risk."}
+{"case_id": "B100-098", "label": "apparently_benign", "confidence": "high", "reason": "The snippet is a documentation checklist covering routine data validation and edge cases, with no executable behavior or security-sensitive operations."}
+{"case_id": "B100-099", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains a standard TrueType font header and table identifiers, with no apparent security-sensitive behavior."}
+{"case_id": "B100-100", "label": "apparently_benign", "confidence": "high", "reason": "The snippet contains inert documentation examples describing evaluation results and statistical variance, with no security-sensitive behavior."}
