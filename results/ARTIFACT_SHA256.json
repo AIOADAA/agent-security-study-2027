@@ -1,0 +1,30 @@
+{
+  "schema": "agent-security-study-2027-artifact-manifest-v1",
+  "rule_delta_sum": -44,
+  "files": {
+    "results/summary_v430.json": {
+      "sha256": "41ef961b8b93791ee01ad4e6e3ae6128b9c7d53e1d1b644e734ee345347a6170",
+      "bytes": 27868
+    },
+    "results/summary.json": {
+      "sha256": "994fac106930618c0ca630fe94e4866bf21fab8b2ea219d5c3209b0009330c13",
+      "bytes": 27874
+    },
+    "results/by_rule_v430.csv": {
+      "sha256": "5a75e89da76cafa035a685264673ba5ddbd1a85441d306d43450467443098816",
+      "bytes": 3058
+    },
+    "results/by_rule.csv": {
+      "sha256": "fa2e275665645e438791db344b9848215b6cd638742ae5dfbac432f2642be3bb",
+      "bytes": 3057
+    },
+    "results/ablation_v430_vs_v440.json": {
+      "sha256": "8b09707ba70b735765bbf15ff066a61db7eab8df6826a642c7da1d1b6cda9155",
+      "bytes": 3676
+    },
+    "results/blind_review_30.jsonl": {
+      "sha256": "a61dea6905c48bf59e43b86ac209497788c7e976b6e19c407d981ae0688a8603",
+      "bytes": 8618
+    }
+  }
+}

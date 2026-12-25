@@ -4,8 +4,8 @@
 
 **저자:** 김도현 (Dohyeon Kim, `@AIOADAA`) · 조선대학교 정보보안전공 (Dept. of Information Security, Chosun University) · **2026 호남지역 정보보호 해커톤 대회 광주정보보호지원센터장상 수상** (Team `0xDEADBEEF`, 2026.11.07)  
 **작성일:** 2026-12-20  
-**분석 엔진:** `skill-audit-guard v4.3.0` (베이스라인) → `v4.4.0` (오탐 보정 절제 실험, 70규칙, 정적 전용·무실행)  
-**연계 런타임 방어:** `mcp-runtime-guard v0.2.0` (양방향 stdio JSON-RPC 프록시)  
+**분석 엔진:** `skill-audit-guard v4.3.0` (베이스라인) → `v4.4.0` (튜닝 전후 짝비교, 70규칙, 정적 전용·무실행)  
+**연계 런타임 방어:** `mcp-runtime-guard v0.4.1` (양방향 stdio JSON-RPC 프록시 — 본 정적 연구의 평가 범위 밖)  
 **재현 데이터:** 커밋 해시 [`data/corpus_manifest.json`](data/corpus_manifest.json) · 집계 결과 [`results/summary.json`](results/summary.json) · [`results/by_repo.csv`](results/by_repo.csv) · [`results/by_rule.csv`](results/by_rule.csv) · [`results/by_standard.csv`](results/by_standard.csv)
 
 ---
@@ -67,19 +67,20 @@
   3. JS `regex.exec(markdown)`이 `child_process.exec(`와 동일 패턴으로 오탐
   4. 문서 예제용 `export ANTHROPIC_API_KEY="..."` 플레이스홀더
 
-### 4.5 실제 개선 절제 실험 (`v4.3.0` → `v4.4.0`)
+### 4.5 고정 버전 정책 민감도 및 튜닝 전후 짝비교 (`v4.3.0` → `v4.4.0`)
 
-위 4대 오탐 원인을 `skill-audit-guard v4.4.0`에 실제 구현(184/184 테스트 + 15 서브테스트 + 40/40 벤치마크 + Ruff 0 오류)한 뒤 **동일한 8개 저장소(커밋 해시 동일 · 1,340유닛 · 4,308파일)**를 재스캔했습니다 ([`results/ablation_v430_vs_v440.json`](results/ablation_v430_vs_v440.json)):
+정책 프리셋의 효과와 엔진 규칙 변경을 분리해 보여주기 위해, **고정된** `v4.3.0` 버전에서 위생 규칙 제외 효과를 먼저 비교한 뒤 동일한 8개 저장소(커밋 해시 동일 · 1,340유닛 · 4,308파일)의 `v4.4.0` 재스캔 결과를 제시합니다. 규칙별 변화 합계는 정확히 **`-44`**(`cross-file-kill-chain: 45 → 42 [-3]` 포함)로 정산됩니다 ([`results/CASE_LEVEL_DIFF_REPORT.md`](results/CASE_LEVEL_DIFF_REPORT.md) · [`results/ARTIFACT_SHA256.json`](results/ARTIFACT_SHA256.json)):
 
-| 지표 | `v4.3.0` | `v4.4.0` | 변화 |
-|---|---:|---:|---:|
-| 보안 시그널 탐지 수 | 2,010 | **1,966** | **-44건 (-2.2%)** |
-| 보안 시그널 `BLOCK` 유닛 | 208 (15.5%) | **199 (14.9%)** | **-9유닛 (-4.3%)** |
-| 보안 시그널 `PASS` 유닛 | 1,086 (81.0%) | **1,092 (81.5%)** | **+6유닛** |
-| `hardcoded-secret` 탐지 / 유닛 | 99 / 32 | **55 / 18** | **-44건 (-44.4%) / -14유닛** |
-| `dynamic-execution` 영향 유닛 | 63 | **58** | **-5유닛** *(전체 +5는 512건 상한 여유 효과)* |
-| `ssrf-internal-network` 테스트 등급 | `BLOCK` | **`WARN`** | 단위 테스트 오차단 제거 |
-| **확인된 실제 위험 재현율 (`BLOCK`)** | **4 / 4** | **4 / 4 (100%)** | **탐지 손실 0건** |
+| 구성 | 탐지 수 | `BLOCK` 유닛 | `WARN` 유닛 | `PASS` 유닛 | `BLOCK` 비중 |
+|---|---:|---:|---:|---:|---:|
+| `v4.3.0` 기본 정책 (위생 포함) | 11,191 | 829 | 500 | 11 | 61.9% |
+| `v4.3.0` 필터 정책 (보안 시그널만) | 2,010 | 208 | 46 | 1,086 | 15.5% |
+| `v4.4.0` 기본 정책 (위생 포함) | 11,147 | 829 | 500 | 11 | 61.9% |
+| `v4.4.0` 필터 정책 (보안 시그널만) | **1,966** | **199** | **49** | **1,092** | **14.9%** |
+
+규칙별 증감(합계 **`-44`**): `hardcoded-secret` `99 → 55 (-44)`, `dynamic-execution` `537 → 542 (+5)` (`63 → 58`유닛), `cross-file-kill-chain`(번들 내 기능 공존 휴리스틱) `45 → 42 (-3)`, `remote-shell` `11 → 10 (-1)`, `reveal` `25 → 24 (-1)`, `ssrf-internal-network` `3 → 3 (0, BLOCK → WARN)`.
+
+**선별 검토 예시 유지 여부:** 저자 선별 검토 예시 **4/4건**(`with_server.py:71`, `server.cjs:540`, `stop-server.sh:114`, `docx SKILL.md extractall()`)이 모두 `v4.4.0`에서도 `BLOCK`을 유지했습니다. 다만 이는 비무작위 소표본이므로 전체 재현율이나 미탐률 0건을 입증하지 않으며, 독립 블라인드 검토용으로 판정·심각도를 제거한 [`results/blind_review_30.jsonl`](results/blind_review_30.jsonl)을 함께 제공합니다.
 
 **권장 방어 아키텍처:**
 1. CI에서는 위생 규칙과 실제 익스플로잇 시그널을 분리하고, 허용 도메인 베이스라인을 먼저 지정한다.

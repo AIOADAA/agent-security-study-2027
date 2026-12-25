@@ -4,8 +4,8 @@
 
 **Author:** Dohyeon Kim (`@AIOADAA`) · Dept. of Information Security, Chosun University · Recipient, Gwangju Information Security Support Center Director's Award (2026 Honam Regional Information Security Hackathon, Team `0xDEADBEEF`, Nov 2026)  
 **Date:** December 20, 2026  
-**Scanner:** `skill-audit-guard v4.3.0` (baseline) → `v4.4.0` (FP-calibrated ablation, 70 rules, static-only, non-executing)  
-**Companion Runtime Defense:** `mcp-runtime-guard v0.2.0` (bidirectional stdio JSON-RPC proxy)  
+**Scanner:** `skill-audit-guard v4.3.0` (baseline) → `v4.4.0` (paired tuning comparison, 70 rules, static-only, non-executing)  
+**Companion Runtime Defense:** `mcp-runtime-guard v0.4.1` (bidirectional stdio JSON-RPC proxy — evaluated separately, outside this static study)  
 **Reproducibility:** Exact commit SHAs in [`data/corpus_manifest.json`](data/corpus_manifest.json); raw aggregates in [`results/summary.json`](results/summary.json), [`results/by_repo.csv`](results/by_repo.csv), [`results/by_rule.csv`](results/by_rule.csv), and [`results/by_standard.csv`](results/by_standard.csv).
 
 ---
@@ -102,22 +102,20 @@ Rather than reporting raw alert counts as "vulnerabilities," the author qualitat
 3. **Regex Method-Name Collisions:** `regex.exec(markdown)` (`obra/superpowers/skills/writing-skills/render-graphs.js:25`) triggered `dynamic-execution` because `.exec(` matched identically to `child_process.exec(`.
 4. **Placeholder Redaction Documentation:** `export ANTHROPIC_API_KEY="..."` in curl docs triggered `hardcoded-secret` despite containing placeholder strings.
 
-### 5.5 Empirical Ablation Study: `skill-audit-guard v4.3.0` → `v4.4.0`
+### 5.5 Fixed-Version Policy Sensitivity & Paired Comparison (`v4.3.0` → `v4.4.0`)
 
-We implemented the four targeted FP-calibration guards directly in `skill-audit-guard v4.4.0` (184/184 tests + 15 subtests + 40/40 benchmarks + Ruff 0) and re-scanned the **exact same 8-repo corpus (1,340 units, 4,308 files, identical commit SHAs)** — full diff in [`results/ablation_v430_vs_v440.json`](results/ablation_v430_vs_v440.json):
+To separate verdict-policy effects from engine rule changes, the table below compares policy presets on a **fixed** scanner version (`v4.3.0`) before showing the paired `v4.3.0 → v4.4.0` rescan on the **exact same 8-repo corpus (1,340 units, 4,308 files, identical commit SHAs)**. Every rule count change reconciles cleanly to `sum(rule_deltas) == -44` (including `cross-file-kill-chain: 45 → 42 [-3]`, full CSV diff in [`results/CASE_LEVEL_DIFF_REPORT.md`](results/CASE_LEVEL_DIFF_REPORT.md) and [`results/ablation_v430_vs_v440.json`](results/ablation_v430_vs_v440.json)):
 
-| Metric | `v4.3.0` Baseline | `v4.4.0` Calibrated | Delta |
-|---|---:|---:|---:|
-| Security-signal findings | 2,010 | **1,966** | **-44 (-2.2%)** |
-| Security-signal `BLOCK` units | 208 (15.5%) | **199 (14.9%)** | **-9 (-4.3%)** |
-| Security-signal `PASS` units | 1,086 (81.0%) | **1,092 (81.5%)** | **+6** |
-| `hardcoded-secret` hits / units | 99 / 32 | **55 / 18** | **-44 (-44.4%) / -14 units** |
-| `dynamic-execution` affected units | 63 | **58** | **-5 units** *(total +5 due to 512-hit cap headroom)* |
-| `ssrf-internal-network` severity | `BLOCK` | **`WARN`** | Test-fixture calibrated |
-| `remote-shell` / `reveal` hits | 11 / 25 | **10 / 24** | -1 / -1 (negated/prose suppressed) |
-| **Confirmed true positives retained (`BLOCK`)** | **4 / 4** | **4 / 4 (100%)** | **Zero recall loss** |
+| Configuration | Findings | `BLOCK` Units | `WARN` Units | `PASS` Units | `BLOCK` Share |
+|---|---:|---:|---:|---:|---:|
+| `v4.3.0` default (incl. hygiene) | 11,191 | 829 | 500 | 11 | 61.9% |
+| `v4.3.0` filtered (security-signal only) | 2,010 | 208 | 46 | 1,086 | 15.5% |
+| `v4.4.0` default (incl. hygiene) | 11,147 | 829 | 500 | 11 | 61.9% |
+| `v4.4.0` filtered (security-signal only) | **1,966** | **199** | **49** | **1,092** | **14.9%** |
 
-*(All 4 confirmed true risks — `with_server.py:71 shell=True`, `server.cjs:540 cp.exec`, `stop-server.sh:114 rm -rf`, and `docx SKILL.md extractall()` — remain `BLOCK` in `v4.4.0`.)*
+Rule-level deltas (`v4.3.0 → v4.4.0`, summing to exact **`-44`**): `hardcoded-secret` `99 → 55 (-44)`, `dynamic-execution` `537 → 542 (+5)` (`63 → 58` units; hit delta reflects 512-hit cap headroom), `cross-file-kill-chain` (bundle capability co-occurrence heuristic) `45 → 42 (-3)`, `remote-shell` `11 → 10 (-1)`, `reveal` `25 → 24 (-1)`, `ssrf-internal-network` `3 → 3 (0, BLOCK → WARN)`.
+
+**Selected Review Examples Retained (`BLOCK`):** All **4/4** author-selected review examples (`with_server.py:71 shell=True`, `server.cjs:540 cp.exec`, `stop-server.sh:114 rm -rf`, and `docx SKILL.md extractall()`) remained flagged at `BLOCK` in `v4.4.0`. Because these four examples are nonrandom author-selected patterns, this retention check does **not** establish corpus-wide recall or zero false negatives. Use [`results/blind_review_30.jsonl`](results/blind_review_30.jsonl) (verdicts & severities stripped) for independent blind review.
 
 ---
 

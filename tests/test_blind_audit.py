@@ -41,6 +41,13 @@ def test_rule_deltas_reconcile_to_exact_minus_44() -> None:
     assert by_rule["ssrf-internal-network"]["v440_severity"] == "WARN"
 
 
+def test_repro_manifest_sha256_and_delta() -> None:
+    import verify_repro_manifest as vm
+
+    errors = vm.verify_manifest()
+    assert errors == []
+
+
 def test_export_blind_jsonl_strips_verdict_and_severity(tmp_path: Path) -> None:
     sample = [
         {
