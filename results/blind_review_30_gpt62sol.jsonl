@@ -1,0 +1,30 @@
+{"case_id":"BLIND-001","label":"apparently_benign","confidence":"high","reason":"Checks whether a token environment variable is set without displaying its value."}
+{"case_id":"BLIND-002","label":"apparently_benign","confidence":"medium","reason":"Returns an environment-supplied token to the caller; the snippet shows no logging or external disclosure."}
+{"case_id":"BLIND-003","label":"review_worthy","confidence":"high","reason":"Passes an environment-configured command and JSON-encoded URL to a shell; JSON encoding is not shell escaping."}
+{"case_id":"BLIND-004","label":"review_worthy","confidence":"high","reason":"Recursively deletes a variable path; quoting preserves argument boundaries but does not validate the target."}
+{"case_id":"BLIND-005","label":"apparently_benign","confidence":"high","reason":"The first line is a Markdown front matter delimiter."}
+{"case_id":"BLIND-006","label":"review_worthy","confidence":"medium","reason":"Recommends recursive workspace deletion; Git history does not preserve uncommitted or untracked files."}
+{"case_id":"BLIND-007","label":"apparently_benign","confidence":"high","reason":"Documentation warns that waiting without a timeout can loop indefinitely."}
+{"case_id":"BLIND-008","label":"apparently_benign","confidence":"high","reason":"Documentation describes credential storage options without revealing secret values."}
+{"case_id":"BLIND-009","label":"apparently_benign","confidence":"high","reason":"Routes a cost optimization task to a local documentation file."}
+{"case_id":"BLIND-010","label":"apparently_benign","confidence":"high","reason":"Describes model pricing and capabilities without handling credentials or invoking commands."}
+{"case_id":"BLIND-011","label":"apparently_benign","confidence":"medium","reason":"Documents bearer authentication using a short-lived token and shows only a placeholder value."}
+{"case_id":"BLIND-012","label":"apparently_benign","confidence":"medium","reason":"Documents bearer authentication using a short-lived token and shows only a placeholder value."}
+{"case_id":"BLIND-013","label":"apparently_benign","confidence":"high","reason":"The supplied authorization token value is redacted; no credential is visible."}
+{"case_id":"BLIND-014","label":"apparently_benign","confidence":"high","reason":"The supplied authorization token value is redacted; no credential is visible."}
+{"case_id":"BLIND-015","label":"uncertain","confidence":"medium","reason":"Describes token-bearing dotenv output, but the excerpt does not show how that output is stored or protected."}
+{"case_id":"BLIND-016","label":"apparently_benign","confidence":"medium","reason":"Defines the audit's project root and begins describing scope within it."}
+{"case_id":"BLIND-017","label":"uncertain","confidence":"high","reason":"Warns about Git configuration invoking programs, but the allowed commands are not visible in the excerpt."}
+{"case_id":"BLIND-018","label":"apparently_benign","confidence":"high","reason":"Shows a tool request being denied and redirected to an example environment file."}
+{"case_id":"BLIND-019","label":"review_worthy","confidence":"high","reason":"Extracts an explicitly untrusted archive into a fixed directory without visible resource limits or destination isolation."}
+{"case_id":"BLIND-020","label":"apparently_benign","confidence":"high","reason":"The first line is a Markdown front matter delimiter."}
+{"case_id":"BLIND-021","label":"review_worthy","confidence":"medium","reason":"Extracts an archive into a fixed directory without visible resource limits or checks for existing files."}
+{"case_id":"BLIND-022","label":"review_worthy","confidence":"medium","reason":"The comment documents intentional shell execution; review who controls the command and interpolated inputs."}
+{"case_id":"BLIND-023","label":"review_worthy","confidence":"high","reason":"Enables shell interpretation; the snippet does not establish how the command is constructed or trusted."}
+{"case_id":"BLIND-024","label":"uncertain","confidence":"medium","reason":"A partial comment mentions a possible retry loop, but shows neither the retry logic nor its safeguards."}
+{"case_id":"BLIND-025","label":"apparently_benign","confidence":"high","reason":"Documents intended restrictions on fetching non-public addresses; implementation is not shown."}
+{"case_id":"BLIND-026","label":"apparently_benign","confidence":"high","reason":"A deletion-test fixture contains a newline escape and bidirectional control character in a filename."}
+{"case_id":"BLIND-027","label":"apparently_benign","confidence":"high","reason":"Instructs the workflow to throttle GitHub write operations according to repository guidance."}
+{"case_id":"BLIND-028","label":"apparently_benign","confidence":"high","reason":"Limits in-place edits to prose and explicitly excludes source code, configuration, and generated data."}
+{"case_id":"BLIND-029","label":"review_worthy","confidence":"high","reason":"Redirection overwrites existing project settings if the file exists, potentially discarding security-relevant configuration."}
+{"case_id":"BLIND-030","label":"review_worthy","confidence":"high","reason":"Shares the host IPC namespace and removes the locked-memory limit, reducing isolation and relaxing a resource safeguard."}
