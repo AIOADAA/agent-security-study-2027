@@ -149,3 +149,14 @@ Rule-level deltas (`v4.3.0 → v4.4.0`, summing to exact **`-44`**): `hardcoded-
 **Label quality and researcher involvement.** The author maintains the scanner and reviewed 30 selected, sanitized `BLOCK` examples. The review surfaced test data, defensive language, and ambiguous method names. Selection and redaction can affect interpretation. Without independently adjudicated labels, representative sampling, and inspection of unflagged material, we cannot estimate corpus-wide precision, false-positive rate, or recall. The companion runtime tool (`mcp-runtime-guard v0.2.0`) was not evaluated.
 
 **Future work.** We plan to release a revision-pinned sampling frame, selection order, exclusion log, rule configuration, and sanitized unit-level transitions. We will compare capped and uncapped results where feasible, stratify by artifact type, and assess sensitivity to duplicated content and individual rule families. Independent reviewers will label alerts and unflagged material using explicit rule contracts. We will compare context-aware changes against the frozen baseline on held-out repositories, report uncertain cases and lost signals, and retain an audit trail for every downgrade. Runtime evaluation would require a separate study.
+
+## 9. Dual-Model Blind Review & Inter-Rater Agreement (`n=30`)
+
+To examine label stability on the blinded `n=30` sample (`results/blind_review_30.jsonl`, rule names withheld) without over-claiming human ground truth, we independently queried two distinct frontier models (`gpt-6.2-sol` and `gpt-6.3-astra`) under identical rubric labels (`apparently_benign`, `review_worthy`, `uncertain`). Full outputs and the confusion matrix live in `results/INTER_RATER_AGREEMENT_30.md` and `results/inter_rater_kappa.json`.
+
+- **3-class agreement:** `27/30` exact matches (`p_o = 0.9000`, `p_e = 0.5100`, **Cohen's κ = `0.7959`**).
+- **Binary agreement (`review_worthy` vs other):** `30/30` exact matches (`p_o = 1.0000`, `p_e = 0.5800`, **Cohen's κ = `1.0000`**; all `9` `review_worthy` cases matched identically).
+- **Label counts:** `gpt-6.2-sol` = `{apparently_benign: 18, review_worthy: 9, uncertain: 3}`; `gpt-6.3-astra` = `{apparently_benign: 21, review_worthy: 9}`.
+- **Disagreements (`3`):** `BLIND-015`, `BLIND-017`, and `BLIND-024` — in all three cases, `gpt-6.2-sol` conservatively chose `uncertain` due to missing surrounding context while `gpt-6.3-astra` labeled them `apparently_benign` as documentation/comments.
+
+> **Validity disclaimer:** These metrics measure *inter-model consistency* between two LLM reviewers on a purposive `n=30` excerpt set. They are **not** human ground-truth precision/recall estimates and do not generalize to the full 1,340-unit corpus.

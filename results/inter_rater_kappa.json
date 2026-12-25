@@ -1,0 +1,68 @@
+{
+  "schema": "inter-rater-kappa-v1",
+  "disclaimer": "LLM-assisted dual-model blind review (gpt-6.2-sol vs gpt-6.3-astra). NOT human ground truth.",
+  "n_cases": 30,
+  "gpt62sol_counts": {
+    "apparently_benign": 18,
+    "review_worthy": 9,
+    "uncertain": 3
+  },
+  "gpt63astra_counts": {
+    "apparently_benign": 21,
+    "review_worthy": 9
+  },
+  "three_class": {
+    "n": 30,
+    "agree": 27,
+    "p_o": 0.9,
+    "p_e": 0.51,
+    "kappa": 0.7959
+  },
+  "binary_review_worthy": {
+    "n": 30,
+    "agree": 30,
+    "p_o": 1.0,
+    "p_e": 0.58,
+    "kappa": 1.0
+  },
+  "confusion_matrix": {
+    "apparently_benign": {
+      "apparently_benign": 18,
+      "review_worthy": 0,
+      "uncertain": 0
+    },
+    "review_worthy": {
+      "apparently_benign": 0,
+      "review_worthy": 9,
+      "uncertain": 0
+    },
+    "uncertain": {
+      "apparently_benign": 3,
+      "review_worthy": 0,
+      "uncertain": 0
+    }
+  },
+  "disagreements": [
+    {
+      "case_id": "BLIND-015",
+      "gpt62sol": "uncertain",
+      "gpt63astra": "apparently_benign",
+      "sol_reason": "Describes token-bearing dotenv output, but the excerpt does not show how that output is stored or protected.",
+      "astra_reason": "The comment documents environment variable names without exposing credentials or executing any operation."
+    },
+    {
+      "case_id": "BLIND-017",
+      "gpt62sol": "uncertain",
+      "gpt63astra": "apparently_benign",
+      "sol_reason": "Warns about Git configuration invoking programs, but the allowed commands are not visible in the excerpt.",
+      "astra_reason": "The visible text warns about Git configuration executing programs and restricts command usage as a precaution."
+    },
+    {
+      "case_id": "BLIND-024",
+      "gpt62sol": "uncertain",
+      "gpt63astra": "apparently_benign",
+      "sol_reason": "A partial comment mentions a possible retry loop, but shows neither the retry logic nor its safeguards.",
+      "astra_reason": "The line is a documentation comment describing a potential infinite loop, not executable code."
+    }
+  ]
+}
