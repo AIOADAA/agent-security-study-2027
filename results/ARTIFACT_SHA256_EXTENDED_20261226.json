@@ -14,6 +14,7 @@
       "bytes": 23670
     },
     "docs/DUAL_KEY_ADVERSARIAL_AUDIT_WAVE5_20261227.md": "9e35d492d97733a20f1c018a443c625eedc2b75dec355a49f1bd23eebcd1032b",
+    "docs/DUAL_KEY_ADVERSARIAL_AUDIT_WAVE6_20261227.md": "49c660d7c347cf2afb3bcd6faa2a2d5245d4d1571cdbace66e16085bffe319a7",
     "docs/dual_key_audit_wave3_results_20261226.jsonl": {
       "sha256": "550fb876ce0533a41c80587a6ad0e226f2e8c8f16aa06c5900471de2e128fe7c",
       "bytes": 36340
@@ -110,6 +111,7 @@
       "bytes": 1134
     },
     "results/dual_key_audit_wave5_results_20261227.jsonl": "c0b36f40b8b5550c483f31e2a00d9924e349495d503904d466470cf90c98bda9",
+    "results/dual_key_audit_wave6_results_20261227.jsonl": "20b477fba7532c2decaaee561475ea07544ec49143a8916f960378bd55242746",
     "results/inter_rater_kappa_600.json": {
       "sha256": "35d3e36bf4ead4a6749e4fdbf4ee92857f00d189ff4f9c064dc174aee8ab6c69",
       "bytes": 14633
@@ -126,6 +128,7 @@
     "scripts/compute_fleiss_v470_600.py": "2978362f3d104345e5bf7da483ea2236e3b8616a92fe49d8891828a1f4b63bc3",
     "scripts/run_3model_blind_v470_300b_oracle.py": "bfe535f2cf589fc864c9404a02883ead82dda161504baba613d14a19c1260fba",
     "scripts/run_dual_key_wave5_oracle.py": "4903886e32d50581f269ab410862fe0d07b18efbc8d480d8210fa716abe694f3",
+    "scripts/run_dual_key_wave6_oracle.py": "fe135ebbb6dc16634b44eceea733bcf92831498b29327d339bc8f7ff4a2305b3",
     "scripts/sample_v470_300b.py": "163cb9d24a01136673e7001546aa6243ca7f78916ce1fe25ef96ea881c0870a0"
   },
   "count": 39
