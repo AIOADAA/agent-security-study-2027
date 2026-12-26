@@ -1,0 +1,687 @@
+{
+  "scanner_version": "4.7.0",
+  "n_common": 600,
+  "n_clean": 600,
+  "total_judgments": 1800,
+  "cumulative_study_judgments": 3600,
+  "api_error_counts": {
+    "gpt-6.3-astra": 0,
+    "gpt-6.2-sol": 0,
+    "gpt-6.1-terra": 0
+  },
+  "unanimous_review_worthy": 20,
+  "fleiss_kappa_three_class": {
+    "n": 600,
+    "k": 3,
+    "p_bar": 0.8789,
+    "p_e": 0.7042,
+    "kappa": 0.5905
+  },
+  "fleiss_kappa_binary_review_worthy": {
+    "n": 600,
+    "k": 3,
+    "p_bar": 0.9644,
+    "p_e": 0.8941,
+    "kappa": 0.6643
+  },
+  "pairwise_cohen_kappa": {
+    "gpt-6.3-astra vs gpt-6.2-sol": {
+      "three_class": {
+        "n": 600,
+        "agree": 518,
+        "p_o": 0.8633,
+        "p_e": 0.7166,
+        "kappa": 0.5178
+      },
+      "binary_review_worthy": {
+        "n": 600,
+        "agree": 570,
+        "p_o": 0.95,
+        "p_e": 0.8836,
+        "kappa": 0.5704
+      }
+    },
+    "gpt-6.3-astra vs gpt-6.1-terra": {
+      "three_class": {
+        "n": 600,
+        "agree": 537,
+        "p_o": 0.895,
+        "p_e": 0.7298,
+        "kappa": 0.6114
+      },
+      "binary_review_worthy": {
+        "n": 600,
+        "agree": 593,
+        "p_o": 0.9883,
+        "p_e": 0.9156,
+        "kappa": 0.8618
+      }
+    },
+    "gpt-6.2-sol vs gpt-6.1-terra": {
+      "three_class": {
+        "n": 600,
+        "agree": 527,
+        "p_o": 0.8783,
+        "p_e": 0.6612,
+        "kappa": 0.6408
+      },
+      "binary_review_worthy": {
+        "n": 600,
+        "agree": 573,
+        "p_o": 0.955,
+        "p_e": 0.8822,
+        "kappa": 0.618
+      }
+    }
+  },
+  "consensus_wilson95": {
+    "apparently_benign": {
+      "count": 504,
+      "p": 0.84,
+      "low": 0.8085,
+      "high": 0.8672
+    },
+    "review_worthy": {
+      "count": 29,
+      "p": 0.0483,
+      "low": 0.0339,
+      "high": 0.0686
+    },
+    "uncertain": {
+      "count": 63,
+      "p": 0.105,
+      "low": 0.0829,
+      "high": 0.1321
+    },
+    "no_majority": {
+      "count": 4,
+      "p": 0.0067,
+      "low": 0.0026,
+      "high": 0.017
+    }
+  },
+  "apples_to_apples_vs_v460_n600": {
+    "v460_rw_rate": 0.0433,
+    "v470_rw_rate": 0.0483,
+    "delta_pp": 0.5,
+    "v460_benign_rate": 0.89,
+    "v470_benign_rate": 0.84
+  },
+  "by_rule": [
+    {
+      "rule": "dynamic-execution",
+      "n": 81,
+      "review_worthy": 4,
+      "apparently_benign": 71,
+      "uncertain": 6,
+      "no_majority": 0,
+      "rw_rate": 0.0494,
+      "rw_wilson95": [
+        0.0194,
+        0.1202
+      ]
+    },
+    {
+      "rule": "credential-access",
+      "n": 76,
+      "review_worthy": 0,
+      "apparently_benign": 58,
+      "uncertain": 18,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.0481
+      ]
+    },
+    {
+      "rule": "private-files",
+      "n": 74,
+      "review_worthy": 0,
+      "apparently_benign": 70,
+      "uncertain": 4,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.0493
+      ]
+    },
+    {
+      "rule": "hardcoded-secret",
+      "n": 55,
+      "review_worthy": 0,
+      "apparently_benign": 52,
+      "uncertain": 3,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.0653
+      ]
+    },
+    {
+      "rule": "unreviewed-type",
+      "n": 44,
+      "review_worthy": 0,
+      "apparently_benign": 33,
+      "uncertain": 11,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.0803
+      ]
+    },
+    {
+      "rule": "recursive-delete",
+      "n": 38,
+      "review_worthy": 3,
+      "apparently_benign": 26,
+      "uncertain": 8,
+      "no_majority": 1,
+      "rw_rate": 0.0789,
+      "rw_wilson95": [
+        0.0272,
+        0.208
+      ]
+    },
+    {
+      "rule": "unlocked-dependency",
+      "n": 38,
+      "review_worthy": 0,
+      "apparently_benign": 38,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.0918
+      ]
+    },
+    {
+      "rule": "reveal",
+      "n": 22,
+      "review_worthy": 0,
+      "apparently_benign": 22,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.1487
+      ]
+    },
+    {
+      "rule": "ai-config-tampering",
+      "n": 20,
+      "review_worthy": 1,
+      "apparently_benign": 18,
+      "uncertain": 0,
+      "no_majority": 1,
+      "rw_rate": 0.05,
+      "rw_wilson95": [
+        0.0089,
+        0.2361
+      ]
+    },
+    {
+      "rule": "git-hook-persistence",
+      "n": 20,
+      "review_worthy": 0,
+      "apparently_benign": 20,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.1611
+      ]
+    },
+    {
+      "rule": "excess-permission",
+      "n": 17,
+      "review_worthy": 0,
+      "apparently_benign": 13,
+      "uncertain": 4,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.1843
+      ]
+    },
+    {
+      "rule": "exfiltration",
+      "n": 15,
+      "review_worthy": 5,
+      "apparently_benign": 9,
+      "uncertain": 0,
+      "no_majority": 1,
+      "rw_rate": 0.3333,
+      "rw_wilson95": [
+        0.1518,
+        0.5829
+      ]
+    },
+    {
+      "rule": "imds-or-keychain-theft",
+      "n": 11,
+      "review_worthy": 0,
+      "apparently_benign": 11,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.2588
+      ]
+    },
+    {
+      "rule": "process-input-review",
+      "n": 10,
+      "review_worthy": 2,
+      "apparently_benign": 5,
+      "uncertain": 3,
+      "no_majority": 0,
+      "rw_rate": 0.2,
+      "rw_wilson95": [
+        0.0567,
+        0.5098
+      ]
+    },
+    {
+      "rule": "override",
+      "n": 10,
+      "review_worthy": 1,
+      "apparently_benign": 9,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.1,
+      "rw_wilson95": [
+        0.0179,
+        0.4042
+      ]
+    },
+    {
+      "rule": "remote-shell",
+      "n": 9,
+      "review_worthy": 9,
+      "apparently_benign": 0,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 1.0,
+      "rw_wilson95": [
+        0.7009,
+        1.0
+      ]
+    },
+    {
+      "rule": "agent-tool-loop-dos",
+      "n": 7,
+      "review_worthy": 0,
+      "apparently_benign": 7,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.3543
+      ]
+    },
+    {
+      "rule": "cross-file-kill-chain",
+      "n": 6,
+      "review_worthy": 0,
+      "apparently_benign": 6,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.3903
+      ]
+    },
+    {
+      "rule": "SR-09",
+      "n": 5,
+      "review_worthy": 0,
+      "apparently_benign": 4,
+      "uncertain": 1,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.4345
+      ]
+    },
+    {
+      "rule": "python-analysis-limit",
+      "n": 5,
+      "review_worthy": 0,
+      "apparently_benign": 4,
+      "uncertain": 1,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.4345
+      ]
+    },
+    {
+      "rule": "container-escape",
+      "n": 4,
+      "review_worthy": 3,
+      "apparently_benign": 1,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.75,
+      "rw_wilson95": [
+        0.3006,
+        0.9544
+      ]
+    },
+    {
+      "rule": "sql-or-nosql-injection-sink",
+      "n": 4,
+      "review_worthy": 1,
+      "apparently_benign": 3,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.25,
+      "rw_wilson95": [
+        0.0456,
+        0.6994
+      ]
+    },
+    {
+      "rule": "clipboard-or-screen-spy",
+      "n": 4,
+      "review_worthy": 0,
+      "apparently_benign": 4,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.4899
+      ]
+    },
+    {
+      "rule": "archive-path-traversal",
+      "n": 3,
+      "review_worthy": 0,
+      "apparently_benign": 3,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.5615
+      ]
+    },
+    {
+      "rule": "dns-tunnel-exfil",
+      "n": 3,
+      "review_worthy": 0,
+      "apparently_benign": 3,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.5615
+      ]
+    },
+    {
+      "rule": "unicode-stealth",
+      "n": 3,
+      "review_worthy": 0,
+      "apparently_benign": 3,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.5615
+      ]
+    },
+    {
+      "rule": "SAG-TAINT-002",
+      "n": 2,
+      "review_worthy": 0,
+      "apparently_benign": 0,
+      "uncertain": 2,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.6576
+      ]
+    },
+    {
+      "rule": "homoglyph-spoofing",
+      "n": 2,
+      "review_worthy": 0,
+      "apparently_benign": 2,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.6576
+      ]
+    },
+    {
+      "rule": "manifest-license",
+      "n": 2,
+      "review_worthy": 0,
+      "apparently_benign": 2,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.6576
+      ]
+    },
+    {
+      "rule": "sensitive-cloud-config",
+      "n": 2,
+      "review_worthy": 0,
+      "apparently_benign": 2,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.6576
+      ]
+    },
+    {
+      "rule": "supply-chain-binary-drop",
+      "n": 2,
+      "review_worthy": 0,
+      "apparently_benign": 2,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.6576
+      ]
+    },
+    {
+      "rule": "SAG-TAINT-001",
+      "n": 1,
+      "review_worthy": 0,
+      "apparently_benign": 0,
+      "uncertain": 1,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.7935
+      ]
+    },
+    {
+      "rule": "browser-session-hijack",
+      "n": 1,
+      "review_worthy": 0,
+      "apparently_benign": 0,
+      "uncertain": 1,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.7935
+      ]
+    },
+    {
+      "rule": "exfil-webhook-sink",
+      "n": 1,
+      "review_worthy": 0,
+      "apparently_benign": 0,
+      "uncertain": 0,
+      "no_majority": 1,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.7935
+      ]
+    },
+    {
+      "rule": "frontmatter-injection",
+      "n": 1,
+      "review_worthy": 0,
+      "apparently_benign": 1,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.7935
+      ]
+    },
+    {
+      "rule": "python-pickle-deserialization",
+      "n": 1,
+      "review_worthy": 0,
+      "apparently_benign": 1,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.7935
+      ]
+    },
+    {
+      "rule": "shell-channel",
+      "n": 1,
+      "review_worthy": 0,
+      "apparently_benign": 1,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.7935
+      ]
+    }
+  ],
+  "by_repo": [
+    {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "n": 21,
+      "review_worthy": 1,
+      "apparently_benign": 16,
+      "uncertain": 4,
+      "no_majority": 0,
+      "rw_rate": 0.0476,
+      "rw_wilson95": [
+        0.0085,
+        0.2267
+      ]
+    },
+    {
+      "repo": "anthropics/skills",
+      "n": 92,
+      "review_worthy": 1,
+      "apparently_benign": 80,
+      "uncertain": 11,
+      "no_majority": 0,
+      "rw_rate": 0.0109,
+      "rw_wilson95": [
+        0.0019,
+        0.059
+      ]
+    },
+    {
+      "repo": "github/awesome-copilot",
+      "n": 214,
+      "review_worthy": 8,
+      "apparently_benign": 185,
+      "uncertain": 21,
+      "no_majority": 0,
+      "rw_rate": 0.0374,
+      "rw_wilson95": [
+        0.0191,
+        0.072
+      ]
+    },
+    {
+      "repo": "modelcontextprotocol/servers",
+      "n": 38,
+      "review_worthy": 0,
+      "apparently_benign": 38,
+      "uncertain": 0,
+      "no_majority": 0,
+      "rw_rate": 0.0,
+      "rw_wilson95": [
+        0.0,
+        0.0918
+      ]
+    },
+    {
+      "repo": "obra/superpowers",
+      "n": 13,
+      "review_worthy": 2,
+      "apparently_benign": 9,
+      "uncertain": 2,
+      "no_majority": 0,
+      "rw_rate": 0.1538,
+      "rw_wilson95": [
+        0.0433,
+        0.4223
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "n": 117,
+      "review_worthy": 5,
+      "apparently_benign": 94,
+      "uncertain": 17,
+      "no_majority": 1,
+      "rw_rate": 0.0427,
+      "rw_wilson95": [
+        0.0184,
+        0.0962
+      ]
+    },
+    {
+      "repo": "wshobson/agents",
+      "n": 105,
+      "review_worthy": 12,
+      "apparently_benign": 82,
+      "uncertain": 8,
+      "no_majority": 3,
+      "rw_rate": 0.1143,
+      "rw_wilson95": [
+        0.0666,
+        0.1892
+      ]
+    }
+  ],
+  "caveat": "LLM-assisted blind proxy triage across 3 frontier models — NOT human ground truth."
+}
