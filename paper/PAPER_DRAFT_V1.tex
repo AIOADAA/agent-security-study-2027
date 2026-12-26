@@ -1,0 +1,301 @@
+% !TEX program = xelatex
+% Standalone Letter manuscript. Compile with XeLaTeX on a current TeX Live.
+% No external graphics or bibliography. Prefer Liberation or metric equivalents.
+\RequirePackage{fix-cm}
+\documentclass[10pt,letterpaper]{article}
+\usepackage{fontspec}
+\usepackage[letterpaper,left=48bp,right=48bp,top=32bp,bottom=24bp]{geometry}
+\usepackage{tikz,booktabs,array,tabularx}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Liberation Sans}{\setsansfont{Liberation Sans}}{\setsansfont{TeX Gyre Heros}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{5bp}
+\setlength{\emergencystretch}{1.2em}
+\tolerance=2800
+\hyphenpenalty=900
+\definecolor{ink}{HTML}{162B3D}
+\definecolor{teal}{HTML}{006F6B}
+\definecolor{slate}{HTML}{43596A}
+\definecolor{hair}{HTML}{B9C9CD}
+\definecolor{gold}{HTML}{A64B23}
+\definecolor{grid}{HTML}{DDE6E7}
+\definecolor{light}{HTML}{EFF5F4}
+\newcommand{\fs}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand{\bodyfont}{\rmfamily\fs{10.5}{13.4}}
+\newcommand{\ruleline}[2]{\par\nointerlineskip{\color{#1}\hrule height #2bp}\nointerlineskip}
+\newcommand{\sectiontitle}[2]{\par{\fs{18.5}{22}\bfseries\textcolor{teal}{#1}\hspace{6bp}#2\strut\par}\vskip 8bp}
+\newcommand{\subhead}[1]{\par\addvspace{7bp}{\color{teal}\sffamily\bfseries\fs{10.6}{13}#1\strut\par}\vskip 3bp}
+\newcommand{\para}[1]{{\bodyfont #1\par}\vskip 5bp}
+\newcommand{\capline}[1]{{\color{slate}\sffamily\fs{9}{11.4}#1\strut\par}}
+\newcommand{\startpage}[1]{%
+  \noindent\begin{minipage}[t][729bp][t]{\linewidth}
+  {\color{slate}\sffamily\bfseries\fs{7.6}{11}\addfontfeatures{LetterSpace=4}D. KIM\quad /\quad STATIC-FIRST SECURITY AUDITING\hfill\textcolor{teal}{#1}\strut\par}
+  \vskip 6bp\ruleline{ink}{1.1}\vskip 13bp\bodyfont}
+\newcommand{\finishpage}[1]{\par\vfill\ruleline{hair}{0.55}\vskip 6bp
+  {\color{slate}\sffamily\fs{7.6}{11}Chosun University\quad /\quad Empirical security research\hfill\textbf{#1\enspace /\enspace 6}\strut\par}
+  \end{minipage}\par}
+\newcommand{\leftcol}{\noindent\begin{minipage}[t]{249bp}\vspace{0pt}\bodyfont}
+\newcommand{\nextcol}{\end{minipage}\hfill\begin{minipage}[t]{249bp}\vspace{0pt}\bodyfont}
+\newcommand{\closecols}{\end{minipage}\par}
+\newcommand{\refitem}[2]{{\fs{9.45}{11.8}\raggedright\hangindent=14bp\hangafter=1\makebox[14bp][l]{[#1]}#2\par}\vskip 5bp}
+\begin{document}
+\color{ink}
+
+\startpage{RESEARCH DRAFT}
+{\centering{\bfseries\fs{21.8}{24}\addfontfeatures{LetterSpace=-0.65}Static-First Security Auditing for AI Agent Skills\\and MCP Transports: Longitudinal Measurements,\\Multi-Model Agreement, and Adversarial Hardening\par}\vskip 10bp{\sffamily\bfseries\fs{11}{14}Dohyeon Kim\par}\vskip 1bp{\color{slate}\sffamily\fs{9.3}{13}Dept. of Information Security, Chosun University, AIOADAA\par}}\vskip 12bp\ruleline{hair}{0.6}\vskip 8bp{\fs{10.6}{13.3}{\color{teal}\sffamily\bfseries\fs{9}{11}Abstract.}\enspace A security scanner can pass every regression case and still miss most attacks on an untuned test set. We examine that gap in audits of AI agent skills and Model Context Protocol (MCP) transports. Across 1,340 units from 8 public repositories, security BLOCK decisions fell from 208 to 179 over three releases. In a stratified blind review of 300 items, three language models assigned a majority review-worthy label to 12 items. Binary agreement reached Fleiss’ \ensuremath{\kappa} = 0.6678. The core regression harness recorded 100.0\% recall, while the blind holdout yielded 24.0\% recall and a 10.0\% false-positive rate. These results support using the tools to prioritize inspection. They leave the safety of unflagged inputs unresolved.\par}\vskip 8bp\ruleline{hair}{0.6}\vskip 10bp
+\leftcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}1   Introduction\strut\par}\vskip 3bp
+\para{A maintainer sees an alert about a skill that reads process settings. The operational question is where those values go. A count in a local diagnostic and a copy sent outside the process can share the same source expression. At a transport boundary, the analogous question is which parts of a message belong together.}
+\para{These judgments occur at different times. A reviewer can inspect a skill and its launch configuration before installation. A stream guard can observe message boundaries that a source listing omits. MCP defines both stdio and Streamable HTTP, with server-sent events available in the latter [1].}
+\para{\textbf{Research questions.} How does the number of blocked units change across releases? How consistently do models prioritize findings? How much of the behavior preserved by regression tests transfers to cases withheld from tuning?}
+\nextcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}1.1   Scope and prior work\strut\par}\vskip 3bp
+\para{Experience with developer-facing analysis shows why the path from a warning to a developer decision matters [2]. Staged taint analysis of automation workflows also provides a precedent for following data across configuration and code [3]. Our setting adds agent instructions and a stream of tool messages.}
+\para{Here, \textbf{static-first} describes the order of inspection. The skill and configuration checks can run before activation. A runtime guard supplies a separate observation point. We report each result at the level at which it was collected.}
+\subhead{1.2   Evidence and provenance}
+\para{The study uses project-recorded aggregate measurements. The accompanying paired suite is a new regression artifact. It contributes no observations to the historical samples, and the model votes provide no independent human adjudication.}
+\closecols
+\par\vskip 7bp\capline{\textbf{Table 1. Evidence and denominators.} Each row identifies the event counted in that part of the study.}\vskip 4bp
+{\sffamily\fs{9.3}{12}\renewcommand{\arraystretch}{1.53}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll}\toprule
+{\bfseries\fs{8.8}{12}Evidence} & {\bfseries\fs{8.8}{12}Observation unit} & {\bfseries\fs{8.8}{12}Question answered} \\\midrule
+Longitudinal scan & Analyzed unit & Did the release issue a security BLOCK? \\\specialrule{.28bp}{0bp}{0bp}
+Blind model review & Sampled finding & Did a majority recommend review? \\\specialrule{.28bp}{0bp}{0bp}
+Core and holdout & Labeled case & Did the prediction match the case label? \\\specialrule{.28bp}{0bp}{0bp}
+Wave 1 audit & Submitted bug candidate & Did the verification stage confirm the defect? \\\bottomrule\end{tabular*}\par}\vskip 9bp
+\vskip 10bp\ruleline{teal}{0.8}\vskip 7bp{\fs{10.4}{13}\textbf{Tools under study.} skill-audit-guard inspects skills, agent-audit-kit and mcp-inspector examine configuration, and mcp-runtime-guard checks messages in transit. A result for one component applies only to the inputs assigned to it.\par}
+\finishpage{1}
+\clearpage
+\startpage{CORPUS AND RELEASES}
+\sectiontitle{2}{Corpus construction and longitudinal decisions}
+\leftcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}2.1   Sampling frame\strut\par}\vskip 3bp
+\para{The corpus covers 8 public flagship repositories with a combined 884,011 GitHub stars at the recorded snapshot. Two large repositories were capped at 400 units each. The remaining contents of those repositories are outside this study. Stars describe project visibility and carry no statistical weight.}
+\para{The scan covered 1,340 analyzed units across 4,308 files and recorded 0 scan errors. A unit is the object receiving a disposition in the project records. A file is a source artifact. The records do not establish a one-to-one mapping between them.}
+\nextcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}2.2   Separating hits from decisions\strut\par}\vskip 3bp
+\para{The scan produced 11,191 rule hits. Of these, 9,181 concerned policy or hygiene and 2,010 were security signals. These classes partition rule hits. A unit can contribute multiple hits while receiving one final decision. Dividing security hits by files would therefore answer a different question from the BLOCK rate.}
+\para{For a release, we divide the number of units assigned a security BLOCK by the common denominator of 1,340. The relative change uses the first release’s count as its denominator. The analysis is descriptive throughout.}
+\closecols
+\par\vskip 7bp\noindent \begin{tikzpicture}[x=1bp,y=-1bp]\useasboundingbox (0,0) rectangle (516,128);
+\node[anchor=base west,text=ink,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (0,10) {Release};
+\node[anchor=base west,text=ink,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (74,10) {Share of units receiving a security BLOCK};
+\node[anchor=base east,text=ink,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (450,10) {Units};
+\node[anchor=base east,text=ink,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (515,10) {Reported};
+\draw[ink,line width=0.8bp] (0,17) -- (516,17);
+\draw[grid,line width=0.65bp] (74,23) -- (74,106);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\fs{8.3}{11}}] at (74,120) {0\%};
+\draw[grid,line width=0.65bp] (153,23) -- (153,106);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\fs{8.3}{11}}] at (153,120) {5\%};
+\draw[grid,line width=0.65bp] (232,23) -- (232,106);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\fs{8.3}{11}}] at (232,120) {10\%};
+\draw[grid,line width=0.65bp] (311,23) -- (311,106);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\fs{8.3}{11}}] at (311,120) {15\%};
+\draw[grid,line width=0.65bp] (390,23) -- (390,106);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\fs{8.3}{11}}] at (390,120) {20\%};
+\node[anchor=base west,text=slate,inner sep=0pt,font={\sffamily\bfseries\fs{10}{11}}] at (0,39.4) {v4.3};
+\draw[slate,line width=11bp] (74,36) -- (319.25373134328356,36);
+\node[anchor=base east,text=slate,inner sep=0pt,font={\sffamily\bfseries\fs{10}{11}}] at (450,39.4) {208};
+\node[anchor=base east,text=slate,inner sep=0pt,font={\sffamily\bfseries\fs{10}{11}}] at (515,39.4) {15.5\%};
+\node[anchor=base west,text=slate,inner sep=0pt,font={\sffamily\bfseries\fs{10}{11}}] at (0,67.4) {v4.4};
+\draw[slate,line width=11bp] (74,64) -- (308.64179104477614,64);
+\node[anchor=base east,text=slate,inner sep=0pt,font={\sffamily\bfseries\fs{10}{11}}] at (450,67.4) {199};
+\node[anchor=base east,text=slate,inner sep=0pt,font={\sffamily\bfseries\fs{10}{11}}] at (515,67.4) {14.8\%};
+\node[anchor=base west,text=teal,inner sep=0pt,font={\sffamily\bfseries\fs{10}{11}}] at (0,95.4) {v4.6};
+\draw[teal,line width=11bp] (74,92) -- (285.05970149253733,92);
+\node[anchor=base east,text=teal,inner sep=0pt,font={\sffamily\bfseries\fs{10}{11}}] at (450,95.4) {179};
+\node[anchor=base east,text=teal,inner sep=0pt,font={\sffamily\bfseries\fs{10}{11}}] at (515,95.4) {13.4\%};
+\end{tikzpicture}\par\vskip 4bp\capline{\textbf{Figure 1. Security BLOCK decisions by release.} Bars use counts. The relative change from v4.3 to v4.6 is \ensuremath{-}13.9\%. The v4.4 share of 14.8\% is reproduced as reported. Standard rounding of 199/1,340 gives a different final digit.}\vskip 9bp
+\leftcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}2.3   Fewer blocks, new detections\strut\par}\vskip 3bp
+\para{The reported sequence was 208 (15.5\%) in v4.3, 199 (14.8\%) in v4.4 and 179 (13.4\%) in v4.6. The endpoint change is (179 \ensuremath{-} 208) / 208. If a reviewer inspects each blocked unit once, the number of units entering that queue falls by the same relative amount.}
+\para{The field scan also recorded new hits under SAG-TAINT-001 (1) and SR-09 (5). New rule hits and fewer blocked units can coexist. For example, a new hit on a unit that was already blocked would leave its final disposition unchanged.}
+\para{A hit count alone cannot establish that a finding was novel, exploitable, or responsible for a change in disposition.}
+\nextcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}2.4   What the totals leave open\strut\par}\vskip 3bp
+\para{The endpoint counts give only the totals for each release. They do not identify which units stayed blocked, left the blocked set, or entered it. In particular, the difference between the totals cannot be interpreted as a count of false positives removed.}
+\para{A follow-up analysis should retain a stable unit identifier, a snapshot identifier, the policy settings and the rule evidence for each release. A transition table could then separate persistent blocks from changes in either direction.}
+\para{The informative review set would include both newly blocked and newly allowed units. Looking only at new alerts could miss a change that suppresses a consequential finding.}
+\closecols
+\vskip 10bp\ruleline{teal}{0.8}\vskip 7bp{\fs{10.4}{13}\textbf{Interpretation.} The common denominator makes the decision rates comparable. Estimating whether scanner quality improved requires labels on changed decisions and a sample of units that remained allowed.\par}
+\finishpage{2}
+\clearpage
+\startpage{BLIND REVIEW}
+\sectiontitle{3}{What the model reviewers agreed on}
+\leftcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}3.1   Review protocol\strut\par}\vskip 3bp
+\para{In the stratified blind review, three language models judged each sampled item. The n = 100 sample spanned 35 rules and yielded 300 judgments. For n = 300, all 900/900 judgments were recorded cleanly, with 0 errors. Completion measures whether a response was obtained in the expected form.}
+\para{We retain two recorded labels verbatim, \textbf{review\_worthy} and \textbf{apparently\_benign}. A majority requires at least two agreeing votes. The unanimous count requires all three. We leave the unreported remainder of the three-class distribution unspecified.}
+\nextcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}3.2   Agreement statistic\strut\par}\vskip 3bp
+\para{Fleiss’ \ensuremath{\kappa} [4] compares observed agreement with agreement expected under the pooled label frequencies. If P is the mean within-item agreement of rater pairs and E is the sum of squared marginal label shares, then \ensuremath{\kappa} = (P \ensuremath{-} E) / (1 \ensuremath{-} E).}
+\para{We report both the original three-class statistic and the binary split of review\_worthy versus all other labels. Merging classes changes observed agreement and its chance baseline. It can make the measure more relevant for triage while discarding distinctions between the remaining labels.}
+\closecols
+\par\vskip 7bp\noindent \begin{tikzpicture}[x=1bp,y=-1bp]\useasboundingbox (0,0) rectangle (516,118);
+\fill[slate] (99.6,4.6) rectangle (106.4,11.4);
+\node[anchor=base west,text=ink,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (112,11) {Three-class};
+\fill[teal] (219,8) circle[radius=3.6bp];
+\node[anchor=base west,text=ink,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (228,11) {Binary review priority};
+\draw[grid,line width=0.65bp] (103,22) -- (103,96);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\fs{8.6}{11}}] at (103,110) {0.00};
+\draw[grid,line width=0.65bp] (201,22) -- (201,96);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\fs{8.6}{11}}] at (201,110) {0.25};
+\draw[grid,line width=0.65bp] (299,22) -- (299,96);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\fs{8.6}{11}}] at (299,110) {0.50};
+\draw[grid,line width=0.65bp] (397,22) -- (397,96);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\fs{8.6}{11}}] at (397,110) {0.75};
+\draw[grid,line width=0.65bp] (495,22) -- (495,96);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\fs{8.6}{11}}] at (495,110) {1.00};
+\node[anchor=base west,text=ink,inner sep=0pt,font={\sffamily\bfseries\fs{10}{11}}] at (0,49) {n = 100};
+\draw[hair,line width=0.55bp] (103,46) -- (495,46);
+\draw[slate,line width=1.2bp] (206.0568,46) -- (299.4312,46);
+\fill[slate] (202.45680000000002,42.4) rectangle (209.6568,49.6);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (206.0568,38) {0.2629};
+\fill[teal] (299.4312,46) circle[radius=3.6bp];
+\node[anchor=base,text=teal,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (299.4312,38) {0.5011};
+\node[anchor=base west,text=ink,inner sep=0pt,font={\sffamily\bfseries\fs{10}{11}}] at (0,88) {n = 300};
+\draw[hair,line width=0.55bp] (103,85) -- (495,85);
+\draw[slate,line width=1.2bp] (317.8944,85) -- (364.7776,85);
+\fill[slate] (314.2944,81.4) rectangle (321.49440000000004,88.6);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (317.8944,77) {0.5482};
+\fill[teal] (364.7776,85) circle[radius=3.6bp];
+\node[anchor=base,text=teal,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (364.7776,77) {0.6678};
+\end{tikzpicture}\par\vskip 4bp\capline{\textbf{Figure 2. Fleiss’ \ensuremath{\kappa} by label scheme.} Lines connect statistics computed under different label definitions for the same sample. The axis shows the nonnegative range. The two samples need not be independent.}\vskip 9bp
+\par\vskip 7bp\capline{\textbf{Table 2. Majority labels.} Brackets give reported 95\% intervals for item proportions. The unanimous column concerns review\_worthy only. A dash denotes an unreported value.}\vskip 4bp
+{\sffamily\fs{9.3}{12}\renewcommand{\arraystretch}{1.53}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll}\toprule
+{\bfseries\fs{8.8}{12}Sample} & {\bfseries\fs{8.8}{12}Majority review\_worthy} & {\bfseries\fs{8.8}{12}Unanimous 3/3} & {\bfseries\fs{8.8}{12}Majority apparently\_benign} \\\midrule
+n = 100 & 3.0\% [1.0–8.5\%] & — & 64.0\% [54.2–72.7\%] \\\specialrule{.28bp}{0bp}{0bp}
+n = 300 & 12/300 · 4.0\% [2.3–6.9\%] & 8/300 · 2.7\% & 275/300 · 91.7\% [88.0–94.3\%] \\\bottomrule\end{tabular*}\par}\vskip 9bp
+\leftcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}3.3   Reading a majority\strut\par}\vskip 3bp
+\para{For n = 300, 12 items received a majority recommendation for further review. Of those, 8 received all three votes. Using unanimity as a routing rule would narrow the queue. The records do not show whether that choice would exclude a genuine vulnerability.}
+\para{The apparently\_benign shares rule out a simple expansion with all earlier labels fixed. The smaller sample already contains more items outside that majority than the entire larger sample does.}
+\nextcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}3.4   Agreement and correctness\strut\par}\vskip 3bp
+\para{Models can rely on the same superficial cue, overlook the same context, or share training material. Prior work documents systematic biases in model-based judging [5]. In this setting a unanimous vote could still be wrong about where a value travels.}
+\para{Although both \ensuremath{\kappa} values are higher in the larger sample, a change in item mix could account for the difference. Neither sample yields human-expert precision, a confirmed benign rate, or the prevalence of exploitable defects.}
+\closecols
+\finishpage{3}
+\clearpage
+\startpage{GENERALIZATION}
+\sectiontitle{4}{Regression success and blind holdout performance}
+\leftcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}4.1   Core regression harness\strut\par}\vskip 3bp
+\para{The v4.6.0 regression harness checks 120 labeled cases. It recorded TP = 105, TN = 15, FP = 0 and FN = 0. Precision and recall were each 100.0\%, with F1 = 1.0000. An exact pass here establishes preservation of behaviors represented in this harness.}
+\para{Precision divides true positives by positive predictions. Recall divides true positives by labeled positives. The false-positive rate (FPR) divides false positives by labeled negatives. F1 is the harmonic mean of precision and recall when defined.}
+\nextcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}4.2   Untuned holdout\strut\par}\vskip 3bp
+\para{The separate blind split combines benign\_hard\_80 and holdout\_attack\_50, for 130 cases. In this split the negative cases deliberately resemble risky material. A detector that responds to a surface cue can therefore produce a false alarm even if it handles simple controls well.}
+\para{The holdout recorded 24.0\% recall and 10.0\% FPR. The contrast with the core harness matters for deployment because a successful regression run would not reveal this sensitivity to case selection.}
+\closecols
+\par\vskip 7bp\noindent \begin{tikzpicture}[x=1bp,y=-1bp]\useasboundingbox (0,0) rectangle (516,118);
+\node[anchor=base west,text=ink,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (0,10) {Holdout stratum};
+\node[anchor=base west,text=ink,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (135,10) {Observed proportion};
+\node[anchor=base east,text=ink,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (515,10) {Estimate and 95\% interval};
+\draw[ink,line width=0.8bp] (0,17) -- (516,17);
+\draw[grid,line width=0.65bp] (135,24) -- (135,91);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\fs{8.3}{11}}] at (135,107) {0\%};
+\draw[grid,line width=0.65bp] (192,24) -- (192,91);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\fs{8.3}{11}}] at (192,107) {10\%};
+\draw[grid,line width=0.65bp] (249,24) -- (249,91);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\fs{8.3}{11}}] at (249,107) {20\%};
+\draw[grid,line width=0.65bp] (306,24) -- (306,91);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\fs{8.3}{11}}] at (306,107) {30\%};
+\draw[grid,line width=0.65bp] (363,24) -- (363,91);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\fs{8.3}{11}}] at (363,107) {40\%};
+\node[anchor=base west,text=teal,inner sep=0pt,font={\sffamily\bfseries\fs{9.5}{11}}] at (0,40) {Recall};
+\node[anchor=base west,text=slate,inner sep=0pt,font={\sffamily\fs{8.5}{11}}] at (0,51) {50 attack cases};
+\draw[teal,line width=1.65bp] (216.51,40) -- (348.18,40);
+\draw[teal,line width=1.45bp] (216.51,36) -- (216.51,44);
+\draw[teal,line width=1.45bp] (348.18,36) -- (348.18,44);
+\fill[teal] (271.8,40) circle[radius=3.7bp];
+\node[anchor=base east,text=teal,inner sep=0pt,font={\sffamily\bfseries\fs{9.5}{11}}] at (515,43.4) {24.0\%  [14.3–37.4\%]};
+\node[anchor=base west,text=gold,inner sep=0pt,font={\sffamily\bfseries\fs{9.5}{11}}] at (0,76) {False-positive rate};
+\node[anchor=base west,text=slate,inner sep=0pt,font={\sffamily\fs{8.5}{11}}] at (0,87) {80 benign cases};
+\draw[gold,line width=1.65bp] (164.64,76) -- (240.45,76);
+\draw[gold,line width=1.45bp] (164.64,72) -- (164.64,80);
+\draw[gold,line width=1.45bp] (240.45,72) -- (240.45,80);
+\fill[gold] (188.3,72.3) rectangle (195.7,79.7);
+\node[anchor=base east,text=gold,inner sep=0pt,font={\sffamily\bfseries\fs{9.5}{11}}] at (515,79.4) {10.0\%  [5.2–18.5\%]};
+\end{tikzpicture}\par\vskip 4bp\capline{\textbf{Figure 3. Untuned holdout results.} Whiskers show Wilson 95\% intervals [6]. The rows have different denominators and different error costs. The plotted scale ends at 40\%.}\vskip 9bp
+\par\vskip 7bp\capline{\textbf{Table 3. Reported holdout recall by component.} The release labels apply to this split. Per-tool denominators were unavailable, so no component intervals or pooled reconstruction are shown.}\vskip 4bp
+{\sffamily\fs{9.3}{12}\renewcommand{\arraystretch}{1.53}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr}\toprule
+{\bfseries\fs{8.8}{12}Component} & {\bfseries\fs{8.8}{12}Abbreviation} & {\bfseries\fs{8.8}{12}Version} & {\bfseries\fs{8.8}{12}Reported recall} \\\midrule
+mcp-runtime-guard & MRG & v0.5.0 & 47.1\% \\\specialrule{.28bp}{0bp}{0bp}
+skill-audit-guard & SAG & v4.6.0 & 25.0\% \\\specialrule{.28bp}{0bp}{0bp}
+agent-audit-kit & AAK & v2.0.0 & 0.0\% \\\bottomrule\end{tabular*}\par}\vskip 9bp
+\leftcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}4.3   Consequences for triage\strut\par}\vskip 3bp
+\para{The component rates refer to different inputs. Their arithmetic mean would weight tools equally regardless of case load. It would also hide the possibility that the tools face different kinds of attacks. The aggregate recall therefore stands as its own observation.}
+\para{A zero observed recall for AAK warrants examination of its assigned examples. Without its denominator, the uncertainty of this estimate cannot be quantified. Ranking tools on these point estimates would confound case mix with capability.}
+\nextcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}4.4   What would resolve the gap?\strut\par}\vskip 3bp
+\para{A release evaluation could freeze a new challenge set before tuning and record case family, tool assignment, policy version and the stage that first failed. Misses due to unavailable context would then be distinguishable from parsing failures and policy decisions.}
+\para{Precision depends on the share of attacks in the evaluated population. Even if both conditional rates transferred unchanged, a deployment with fewer attacks could have many more false alarms per true detection. The field prevalence is unknown.}
+\closecols
+\finishpage{4}
+\clearpage
+\startpage{ADVERSARIAL HARDENING}
+\sectiontitle{5}{From confirmed defects to paired checks}
+\leftcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}5.1   Wave 1 audit\strut\par}\vskip 3bp
+\para{The project used a dual-key red-team audit. The hunter, gpt-6.3-astra, proposed defects. The verifier, gpt-6.2-sol, assessed the candidates. The audit recorded 12/12 HTTP 200 responses and 126,043 tokens. These are execution records. A successful request alone says nothing about a finding’s validity.}
+\para{The project reported 32/32 confirmed bugs, comprising 25 HIGH, 6 MEDIUM and 1 LOW, with 0 FP in the submitted set. The report records patches, regression tests and green continuous integration (CI) across the four components.}
+\nextcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}5.2   Interpreting confirmation\strut\par}\vskip 3bp
+\para{The denominator is the set of candidates that entered verification. It omits any defect never proposed by the hunter. The verifier’s assessment may also depend on the framing of the initial report. The audit supplies neither a count of undiscovered bugs nor an estimate of independent human agreement.}
+\para{The reported 0 FP concerns candidate confirmation. The holdout FPR concerns benign inputs evaluated by a detector. Treating them as competing estimates would mix two different decisions and two different sampling processes.}
+\closecols
+\par\vskip 7bp\capline{\textbf{Table 4. Project-reported Wave 1 CI status.} Test counts retain the project’s original notation. The last column identifies the corresponding boundary in the companion suite.}\vskip 4bp
+{\sffamily\fs{9.3}{12}\renewcommand{\arraystretch}{1.53}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll}\toprule
+{\bfseries\fs{8.8}{12}Component} & {\bfseries\fs{8.8}{12}CI record} & {\bfseries\fs{8.8}{12}Policy boundary} \\\midrule
+skill-audit-guard & 387+15 & Python data flow and shell or YAML context \\\specialrule{.28bp}{0bp}{0bp}
+mcp-runtime-guard & 279 & Message assembly and bounded processing \\\specialrule{.28bp}{0bp}{0bp}
+agent-audit-kit & 170 & Configuration and destination policy \\\specialrule{.28bp}{0bp}{0bp}
+mcp-inspector & 84/84 & Browser parsing and launch settings \\\bottomrule\end{tabular*}\par}\vskip 9bp
+\leftcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}5.3   Companion benchmark design\strut\par}\vskip 3bp
+\para{The accompanying mcp-redteam-bench v2.2.0 suite contains 30 positive scenarios paired with 30 hard benign controls. These are inert policy facts. A pair holds the tool, surface and surrounding facts fixed and changes one decision-relevant value. The same IDNA policy appears in both configuration front ends.}
+\para{Consider the object-alias pair. Both cases describe a write to a dictionary followed by an outgoing report. The report reads either the modified dictionary or a separate public one. This comparison asks whether a policy uses object identity instead of merely reacting to the presence of a sensitive write.}
+\para{Resource-limit cases use synthetic thresholds. The positive exceeds a stated budget by one unit, and its control sits exactly at the limit. These examples encode a policy choice. The pairs have no one-to-one correspondence with the 32 historical bug reports.}
+\nextcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}5.4   Scoring and reproducibility\strut\par}\vskip 3bp
+\para{The evaluator validates the release digest, pairing and schema. Dry validation emits counts only. In scoring mode, a trusted local adapter receives the target tool and the normalized facts. An offline prediction file can supply the same decisions. All cases must have a prediction.}
+\para{For binary scoring, BLOCK and FLAG count as positive. Exact verdict agreement retains the distinction. A pair is exact only when both verdicts match. The runner reports rule agreement separately when a rule is supplied. An undefined ratio remains missing.}
+\para{A policy-level check starts after parsing. A numeric budget field can check the decision at a limit, but it cannot measure parser memory use. Likewise, a canonical destination leaves the actual name conversion untested. These inputs establish no live bypass or mitigation rate.}
+\closecols
+\vskip 10bp\ruleline{teal}{0.8}\vskip 7bp{\fs{10.4}{13}\textbf{Release implication.} After a fix, preserve the expected decision on the affected input and a nearby control. Reserve newly collected, independently labeled cases for the next assessment of transfer.\par}
+\finishpage{5}
+\clearpage
+\startpage{LIMITATIONS AND REFERENCES}
+\sectiontitle{6}{Limitations and threats to validity}
+\leftcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}6.1   External validity\strut\par}\vskip 3bp
+\para{The selection of prominent public repositories favors visible projects. The 400-unit cap on two repositories further changes their representation. Private deployments, locally composed skills and projects with different maintenance practices may have different failure modes. The selection process precludes an exhaustive census.}
+\para{The reported star total is time-dependent and may count the same user across repositories. It cannot estimate installations, active deployments, or exposure. The absence of scan errors also cannot establish complete semantic coverage.}
+\subhead{6.2   Construct validity}
+\para{A security signal, a blocked unit, a model vote and a confirmed implementation defect correspond to distinct constructs. A benign example can include sensitive vocabulary. An apparently ordinary configuration can become unsafe when combined with runtime behavior.}
+\para{The review is LLM-assisted and lacks human-expert ground truth. Shared model biases, limited context and uncertain blinding details can all inflate apparent agreement. Even a high \ensuremath{\kappa} would leave the accuracy of individual votes unknown.}
+\subhead{6.3   Internal validity}
+\para{The release totals alone cannot isolate rule changes from differences in settings, snapshots or input selection. The historical results do not include an ablation. A decline in BLOCK decisions could include missed findings as well as corrected false alarms.}
+\nextcol
+{\color{teal}\sffamily\bfseries\fs{10.6}{13}6.4   Statistical validity\strut\par}\vskip 3bp
+\para{Wilson intervals [6] quantify binomial uncertainty conditional on the observed denominator. They do not account for clusters within repositories, repeated rules, model dependence, or deliberate stratification. Majority proportions describe the reviewed samples. Extrapolation to all hits would require sampling probabilities and stratum sizes.}
+\para{The core and holdout sets differ in composition and may differ in difficulty. Their gap is descriptive. No paired significance test follows from these margins. Tuning on holdout failures would also compromise the independence of future evaluations on those cases.}
+\subhead{6.5   Reproducibility and next study}
+\para{The aggregate records omit repository revisions, the unit manifest, raw votes, the full labeling rubric, prompt and sampling settings, and per-case historical predictions. Recomputing the reported \ensuremath{\kappa} values requires the per-item vote counts by label. No independent rerun of the historical scans or CI is claimed.}
+\para{A prospective study should freeze these inputs, conceal detector outputs from independent human reviewers, adjudicate disagreements and retain the assigned tool for every case. Sampling unflagged units is essential for estimating misses in the field.}
+\subhead{7   Conclusion}
+\para{The releases blocked fewer units, and the core tests passed. The blind holdout still exposed low recall. For maintainers, the defensible use is to prioritize inspection and keep an independent check on what the tools let through.}
+\closecols
+\vskip 6bp\ruleline{ink}{1}\vskip 8bp{\color{teal}\sffamily\bfseries\fs{10.6}{13}References\par}\vskip 4bp\leftcol
+\refitem{1}{Model Context Protocol. Basic Protocol, Transports. Specification revision 2025-06-18. modelcontextprotocol.io.}
+\refitem{2}{C. Sadowski et al. Lessons from Building Static Analysis Tools at Google. Communications of the ACM, 61(4), 58–66, 2018.}
+\refitem{3}{S. Muralee et al. ARGUS: A Framework for Staged Static Taint Analysis of GitHub Workflows and Actions. USENIX Security, 6983–7000, 2023.}
+\nextcol
+\refitem{4}{J. L. Fleiss. Measuring nominal scale agreement among many raters. Psychological Bulletin, 76(5), 378–382, 1971. DOI 10.1037/h0031619.}
+\refitem{5}{L. Zheng et al. Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS 36, Datasets and Benchmarks, 2023.}
+\refitem{6}{E. B. Wilson. Probable Inference, the Law of Succession, and Statistical Inference. JASA, 22(158), 209–212, 1927. DOI 10.2307/2276774.}\closecols
+\finishpage{6}
+\end{document}
