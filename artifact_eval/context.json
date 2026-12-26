@@ -1,0 +1,27 @@
+{
+  "source": "author-supplied; unverified here",
+  "tools": {
+    "skill-audit-guard": {"version": "4.6.0", "tests": 395, "rules": 74},
+    "mcp-runtime-guard": {"version": "0.5.0", "tests": 283},
+    "agent-audit-kit": {"version": "2.1.0", "tests": 175}
+  },
+  "bench": {
+    "name": "mcp-redteam-bench",
+    "version": "2.2.0",
+    "core": 120,
+    "hard_benign": 80,
+    "holdout": 50,
+    "policy_facts": 60,
+    "total": 310
+  },
+  "study": {
+    "name": "agent-security-study-2027",
+    "repos": 8,
+    "approx_stars_k": 884,
+    "ablation": ["4.3", "4.4", "4.6"],
+    "audit_waves": [1, 2, 3],
+    "models": 3,
+    "initial_n": 300,
+    "target_n": 600
+  }
+}

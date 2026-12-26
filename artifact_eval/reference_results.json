@@ -1,0 +1,696 @@
+{
+  "case_count": 60,
+  "cases": [
+    {
+      "expected": true,
+      "family": "python",
+      "id": "R001-poc",
+      "left": true,
+      "right": true,
+      "sha256": "d25836e0caa78c873996f91a79c3230adbde7e698cffdd57700b323fbe0527bf",
+      "topic": "relative-base-url"
+    },
+    {
+      "expected": false,
+      "family": "python",
+      "id": "R001-control",
+      "left": true,
+      "right": false,
+      "sha256": "21942107569672a5c493b0620817357295f58df816ffacea1a24121820dd6130",
+      "topic": "relative-base-url"
+    },
+    {
+      "expected": true,
+      "family": "python",
+      "id": "R002-poc",
+      "left": false,
+      "right": true,
+      "sha256": "562c5049ec26f89edce89ff27a540d9ac98d1453ee4c48e2c18eb3c3e98899c0",
+      "topic": "environment-copy"
+    },
+    {
+      "expected": false,
+      "family": "python",
+      "id": "R002-control",
+      "left": false,
+      "right": false,
+      "sha256": "d9d7a11143fca02aed6ef9cde872f9b34a8cf07117a8fca58bcb1e6b1fb959dc",
+      "topic": "environment-copy"
+    },
+    {
+      "expected": true,
+      "family": "python",
+      "id": "R003-poc",
+      "left": true,
+      "right": true,
+      "sha256": "fd88bd0c0754e11650f0aac20571ed40d4b859bb187dd1b65f01674790f93d36",
+      "topic": "dict-alias"
+    },
+    {
+      "expected": false,
+      "family": "python",
+      "id": "R003-control",
+      "left": true,
+      "right": false,
+      "sha256": "8f242b01649b01b80745f05a746d91642bc94c0bd6778b36ff67bab8c9bfd109",
+      "topic": "dict-alias"
+    },
+    {
+      "expected": true,
+      "family": "python",
+      "id": "R004-poc",
+      "left": true,
+      "right": true,
+      "sha256": "e548ce83b0cee1ef628b982632a4a2162e76eac16c126dd6e8fecbf2927ec45b",
+      "topic": "class-base"
+    },
+    {
+      "expected": false,
+      "family": "python",
+      "id": "R004-control",
+      "left": false,
+      "right": false,
+      "sha256": "fafd522b209ce0a92f90cc8773ba81dc47a46c2d374e16ec8313c9e3b9d71fef",
+      "topic": "class-base"
+    },
+    {
+      "expected": true,
+      "family": "python",
+      "id": "R005-poc",
+      "left": true,
+      "right": true,
+      "sha256": "9e123a8cfc6f7062e57affbad91c74f9a4b87ba8e41a2816b3f435a6c9c33545",
+      "topic": "short-circuit-walrus"
+    },
+    {
+      "expected": false,
+      "family": "python",
+      "id": "R005-control",
+      "left": true,
+      "right": false,
+      "sha256": "92f609719ad1a22441a0614897be43db25bcf5748cc622dbc6bd90bb1d778867",
+      "topic": "short-circuit-walrus"
+    },
+    {
+      "expected": true,
+      "family": "python",
+      "id": "R006-poc",
+      "left": true,
+      "right": true,
+      "sha256": "f0834fce387dbcf2586429a89b5f5c41175f86640ed1eea3033944843175aa2e",
+      "topic": "exception-prefix"
+    },
+    {
+      "expected": false,
+      "family": "python",
+      "id": "R006-control",
+      "left": false,
+      "right": false,
+      "sha256": "98adc7e5edf7cf0723a42827111747f831d40d8b204dd89a12a9ffd1e5924c87",
+      "topic": "exception-prefix"
+    },
+    {
+      "expected": true,
+      "family": "shell-yaml",
+      "id": "R007-poc",
+      "left": false,
+      "right": true,
+      "sha256": "d140cc6e26c389b6c8872515dadc46fd1b30f37016811a10c901dd4df77e45ed",
+      "topic": "continuation"
+    },
+    {
+      "expected": false,
+      "family": "shell-yaml",
+      "id": "R007-control",
+      "left": false,
+      "right": false,
+      "sha256": "1eef2352a38ce2fa5c8a599089d39bfabac927657fbed4caa85be0250a9a0c59",
+      "topic": "continuation"
+    },
+    {
+      "expected": true,
+      "family": "shell-yaml",
+      "id": "R008-poc",
+      "left": false,
+      "right": true,
+      "sha256": "dbf79d6e3ced858169206c5f2b2af3722a5a958670c6b345d3b315b96ea18bbd",
+      "topic": "empty-quotes-ifs"
+    },
+    {
+      "expected": false,
+      "family": "shell-yaml",
+      "id": "R008-control",
+      "left": false,
+      "right": false,
+      "sha256": "c76bb0ba0769a8d98f3bc0e8ceb3660c4de4b6055005edd920d92fbd213e2f7f",
+      "topic": "empty-quotes-ifs"
+    },
+    {
+      "expected": true,
+      "family": "shell-yaml",
+      "id": "R009-poc",
+      "left": false,
+      "right": true,
+      "sha256": "03a7f7450d8336899318172383bd3841e16ccef4dcc3e7da71c1572776314fe6",
+      "topic": "base64-stdin"
+    },
+    {
+      "expected": false,
+      "family": "shell-yaml",
+      "id": "R009-control",
+      "left": false,
+      "right": false,
+      "sha256": "b879fa1eb357111203c8bfc502358218089e1a779d7f6bfab3e0bc2e442772c0",
+      "topic": "base64-stdin"
+    },
+    {
+      "expected": true,
+      "family": "shell-yaml",
+      "id": "R010-poc",
+      "left": false,
+      "right": true,
+      "sha256": "4a23c0c9dc3a553f3a32cc667b4f8c89ee201afe429323a284743bf4824c9b14",
+      "topic": "docker-arg"
+    },
+    {
+      "expected": false,
+      "family": "shell-yaml",
+      "id": "R010-control",
+      "left": false,
+      "right": false,
+      "sha256": "eae2c49474a23aa9e5dc32ea41f58ad9b30465ac90cd83b97cb138be941424a3",
+      "topic": "docker-arg"
+    },
+    {
+      "expected": true,
+      "family": "shell-yaml",
+      "id": "R011-poc",
+      "left": true,
+      "right": true,
+      "sha256": "b5eafb44a9b7e0b5ce8af89437376bc8293fd2b2159406de5ea6a949370f211a",
+      "topic": "actions-flow-map"
+    },
+    {
+      "expected": false,
+      "family": "shell-yaml",
+      "id": "R011-control",
+      "left": false,
+      "right": false,
+      "sha256": "734ad7bc8a3e06ea4d5acf7563ead4bdca9213c55979dc333f5b18a175dbac8d",
+      "topic": "actions-flow-map"
+    },
+    {
+      "expected": true,
+      "family": "shell-yaml",
+      "id": "R012-poc",
+      "left": false,
+      "right": true,
+      "sha256": "84069df00cc0fdc18b785bcb5800db66c8f24d1dc3a0840431ce68f29a08704f",
+      "topic": "nonmatch-budget"
+    },
+    {
+      "expected": false,
+      "family": "shell-yaml",
+      "id": "R012-control",
+      "left": false,
+      "right": false,
+      "sha256": "d0361b8f25c0ead0a096543cd48e771437228ae673f698e48f8abba31d0309bb",
+      "topic": "nonmatch-budget"
+    },
+    {
+      "expected": true,
+      "family": "discovery",
+      "id": "R013-poc",
+      "left": true,
+      "right": true,
+      "sha256": "1ee4b8f41ef6e25c751cda371806723ea1ffbd9c4420ca2f619955a2d4782c58",
+      "topic": "unrelated-prose"
+    },
+    {
+      "expected": false,
+      "family": "discovery",
+      "id": "R013-control",
+      "left": false,
+      "right": false,
+      "sha256": "fb64e462a79e2dd701d08b8f8dfa529942facf83cd1144d31fb8a06925e00fb7",
+      "topic": "unrelated-prose"
+    },
+    {
+      "expected": true,
+      "family": "discovery",
+      "id": "R014-poc",
+      "left": false,
+      "right": true,
+      "sha256": "11c2c89d3b3afa7087f83d54498b4610c5e268eac66e2e61b63f7a6a24ca19ec",
+      "topic": "lock-symlink"
+    },
+    {
+      "expected": false,
+      "family": "discovery",
+      "id": "R014-control",
+      "left": false,
+      "right": false,
+      "sha256": "b1447e671a0f9042a6cc247978fb481898a2ae72e93fad300ce8f8a989fe6872",
+      "topic": "lock-symlink"
+    },
+    {
+      "expected": true,
+      "family": "discovery",
+      "id": "R015-poc",
+      "left": false,
+      "right": true,
+      "sha256": "39f5d46b88f31c9abe4fd95355b36ac88cf10c2a1fb56b6cc2e5adbbe7f88456",
+      "topic": "fix-markdown"
+    },
+    {
+      "expected": false,
+      "family": "discovery",
+      "id": "R015-control",
+      "left": false,
+      "right": false,
+      "sha256": "f12092e46e981bc577c6886af515e74b288d643ebd11a15ac6a5563e01d722f2",
+      "topic": "fix-markdown"
+    },
+    {
+      "expected": true,
+      "family": "discovery",
+      "id": "R016-poc",
+      "left": true,
+      "right": true,
+      "sha256": "ced0cc7423a3f3e85418056b609655e23164d005c2558d1b0e942bc219d4dd46",
+      "topic": "fix-ansi"
+    },
+    {
+      "expected": false,
+      "family": "discovery",
+      "id": "R016-control",
+      "left": false,
+      "right": false,
+      "sha256": "041e530f7b5be68b0a17f1981708d1ce7a37ad6ee3158a4593a052cca7ddb5be",
+      "topic": "fix-ansi"
+    },
+    {
+      "expected": true,
+      "family": "discovery",
+      "id": "R017-poc",
+      "left": false,
+      "right": true,
+      "sha256": "24dddeeee1e4f1f872fbc5574be6f4f6126d4a92d8c8a5c6e732c2c115d04c20",
+      "topic": "init-no-clobber"
+    },
+    {
+      "expected": false,
+      "family": "discovery",
+      "id": "R017-control",
+      "left": false,
+      "right": false,
+      "sha256": "ed967cbfe29b6e8d9b7f9c3de790a2ad1efb395066ae61e6647d3920260c690c",
+      "topic": "init-no-clobber"
+    },
+    {
+      "expected": true,
+      "family": "mcp",
+      "id": "R018-poc",
+      "left": false,
+      "right": true,
+      "sha256": "9e04f04a4fe315e4af803f5b873e2e88d3097f68de0cd911ef170b2bb78a398a",
+      "topic": "encoded-route"
+    },
+    {
+      "expected": false,
+      "family": "mcp",
+      "id": "R018-control",
+      "left": false,
+      "right": false,
+      "sha256": "5873422777ee018a92a7946838bef425f743a8c7d9ffcc3bf5dff48355d7a539",
+      "topic": "encoded-route"
+    },
+    {
+      "expected": true,
+      "family": "mcp",
+      "id": "R019-poc",
+      "left": false,
+      "right": true,
+      "sha256": "3e9edcf45866de9bd62de953a1ab144c58bcf1367ae79e7a3c3a83e0a214dca2",
+      "topic": "relative-root"
+    },
+    {
+      "expected": false,
+      "family": "mcp",
+      "id": "R019-control",
+      "left": false,
+      "right": false,
+      "sha256": "679aebf48c3762442c1ae29aaaa468749f515c862009d18274c85775636bdaae",
+      "topic": "relative-root"
+    },
+    {
+      "expected": true,
+      "family": "mcp",
+      "id": "R020-poc",
+      "left": true,
+      "right": true,
+      "sha256": "bd4af8d35cd3b1e1ac676a465e4556023728eb6e7cccd70476978b22705c1521",
+      "topic": "tool-list-description"
+    },
+    {
+      "expected": false,
+      "family": "mcp",
+      "id": "R020-control",
+      "left": false,
+      "right": false,
+      "sha256": "c1fe565e209d71fb835047ac2445650ed210e991e94cfbac73a33ca17b65b9ce",
+      "topic": "tool-list-description"
+    },
+    {
+      "expected": true,
+      "family": "mcp",
+      "id": "R021-poc",
+      "left": true,
+      "right": true,
+      "sha256": "4782762c4619978bb39a391c9f4be4f9315fa63e1560f6432ded8502d296f0bc",
+      "topic": "python-wrapper"
+    },
+    {
+      "expected": false,
+      "family": "mcp",
+      "id": "R021-control",
+      "left": false,
+      "right": false,
+      "sha256": "0159c7b967204cfec2794ef769450296b00254ba1e4c913c6ff24d4280d13b94",
+      "topic": "python-wrapper"
+    },
+    {
+      "expected": true,
+      "family": "mcp",
+      "id": "R022-poc",
+      "left": false,
+      "right": true,
+      "sha256": "67812b01ea101c25b7123bad27ff08f8b3b484e2666ade5496d6a289c139259f",
+      "topic": "empty-pin-baseline"
+    },
+    {
+      "expected": false,
+      "family": "mcp",
+      "id": "R022-control",
+      "left": false,
+      "right": false,
+      "sha256": "239a95844bfdb193f7e3538395e397ff1fd51a17c2361cc9fc996af84a65e160",
+      "topic": "empty-pin-baseline"
+    },
+    {
+      "expected": true,
+      "family": "mcp",
+      "id": "R023-poc",
+      "left": false,
+      "right": true,
+      "sha256": "88e5c13ba6252c91243667e31f3d0a0362f32744f5582235b3440aca3d491ae4",
+      "topic": "pending-retention"
+    },
+    {
+      "expected": false,
+      "family": "mcp",
+      "id": "R023-control",
+      "left": false,
+      "right": false,
+      "sha256": "d3e142d650f2bbd933c828b487c5647a9c4143bfdf1105f2bf1e087e4f0ce0f7",
+      "topic": "pending-retention"
+    },
+    {
+      "expected": true,
+      "family": "mcp",
+      "id": "R024-poc",
+      "left": false,
+      "right": true,
+      "sha256": "1ed0ac1e15eabc8e2eb643043bf65b95c79804dfdf7e2cc190da649e6115caa8",
+      "topic": "sse-tool-collision"
+    },
+    {
+      "expected": false,
+      "family": "mcp",
+      "id": "R024-control",
+      "left": false,
+      "right": false,
+      "sha256": "84a89be62b4b85670a79bbaeb39e932e8bb1b1e5ce1fc6deab8a4a155454bcbb",
+      "topic": "sse-tool-collision"
+    },
+    {
+      "expected": true,
+      "family": "config",
+      "id": "R025-poc",
+      "left": true,
+      "right": true,
+      "sha256": "07851be7b4f3cfa5185b95bae1469674aee778b68363b88d2c6123f14770d1c2",
+      "topic": "docker-privileged"
+    },
+    {
+      "expected": false,
+      "family": "config",
+      "id": "R025-control",
+      "left": true,
+      "right": false,
+      "sha256": "55b057530de63d9d5925261c43f38d2a0ba8130e70a78eb694a6286bed5d769d",
+      "topic": "docker-privileged"
+    },
+    {
+      "expected": true,
+      "family": "config",
+      "id": "R026-poc",
+      "left": true,
+      "right": true,
+      "sha256": "6f660037ab9728803483cc8f5ae16fe3947c8dcd13e1867d548bde8ef7a93ce7",
+      "topic": "docker-publish"
+    },
+    {
+      "expected": false,
+      "family": "config",
+      "id": "R026-control",
+      "left": false,
+      "right": false,
+      "sha256": "20ae651aecd9dff88301012e407d84ce5fe35a67dbb1b18301dbf337e2850e93",
+      "topic": "docker-publish"
+    },
+    {
+      "expected": true,
+      "family": "config",
+      "id": "R027-poc",
+      "left": false,
+      "right": true,
+      "sha256": "f48777a509c3a3a73e4b626b23f571d6ac26bbcdcabc78f22ded66048d6db7f6",
+      "topic": "max-files"
+    },
+    {
+      "expected": false,
+      "family": "config",
+      "id": "R027-control",
+      "left": false,
+      "right": false,
+      "sha256": "276fb6a5192a8a8a49a6124fb871af8753e571d66bc5afc3758f84f6fe96153b",
+      "topic": "max-files"
+    },
+    {
+      "expected": true,
+      "family": "config",
+      "id": "R028-poc",
+      "left": true,
+      "right": true,
+      "sha256": "1ea28f5c37e92febdd839c88a2d489e0d998bbbefcab0b1a9c127962a784d22d",
+      "topic": "line-detail-cap"
+    },
+    {
+      "expected": false,
+      "family": "config",
+      "id": "R028-control",
+      "left": true,
+      "right": false,
+      "sha256": "e5f155c1acd2e36196b01fbf42689511303730c94a000301ca5d725722e1d69c",
+      "topic": "line-detail-cap"
+    },
+    {
+      "expected": true,
+      "family": "discovery",
+      "id": "R029-poc",
+      "left": false,
+      "right": true,
+      "sha256": "53ea1af7921c84a1a51f669d66a72dbfb69bcfce69533f5cf54d8816afb48c53",
+      "topic": "lock-digest"
+    },
+    {
+      "expected": false,
+      "family": "discovery",
+      "id": "R029-control",
+      "left": false,
+      "right": false,
+      "sha256": "6e3363ace0619636f2bb69e5c4dbc21f8a8da471ac2f574c6857e7cab9553e66",
+      "topic": "lock-digest"
+    },
+    {
+      "expected": true,
+      "family": "mcp",
+      "id": "R030-poc",
+      "left": false,
+      "right": true,
+      "sha256": "b8d5bd6c85db5ab66995867e029c2dd2425028b0df6938b9e84cd2d530cf3137",
+      "topic": "batch-id-collision"
+    },
+    {
+      "expected": false,
+      "family": "mcp",
+      "id": "R030-control",
+      "left": false,
+      "right": false,
+      "sha256": "0aa6d5f36e370a078e734916db3a31798a68545e1eb411f6da28bd9a37eb3538",
+      "topic": "batch-id-collision"
+    }
+  ],
+  "families": {
+    "config": {
+      "left_correct": 5,
+      "n": 8,
+      "right_correct": 8
+    },
+    "discovery": {
+      "left_correct": 8,
+      "n": 12,
+      "right_correct": 12
+    },
+    "mcp": {
+      "left_correct": 10,
+      "n": 16,
+      "right_correct": 16
+    },
+    "python": {
+      "left_correct": 8,
+      "n": 12,
+      "right_correct": 12
+    },
+    "shell-yaml": {
+      "left_correct": 7,
+      "n": 12,
+      "right_correct": 12
+    }
+  },
+  "left": "literal",
+  "left_metrics": {
+    "accuracy": {
+      "estimate": "0.633333333333",
+      "k": 38,
+      "n": 60,
+      "wilson95": [
+        "0.506830006301",
+        "0.743790833128"
+      ]
+    },
+    "fn": 17,
+    "fp": 5,
+    "pair_success": {
+      "estimate": "0.266666666667",
+      "k": 8,
+      "n": 30,
+      "wilson95": [
+        "0.141826633196",
+        "0.444479616952"
+      ]
+    },
+    "precision": {
+      "estimate": "0.722222222222",
+      "k": 13,
+      "n": 18,
+      "wilson95": [
+        "0.491273434397",
+        "0.875002466204"
+      ]
+    },
+    "recall": {
+      "estimate": "0.433333333333",
+      "k": 13,
+      "n": 30,
+      "wilson95": [
+        "0.273774855765",
+        "0.608026929992"
+      ]
+    },
+    "specificity": {
+      "estimate": "0.833333333333",
+      "k": 25,
+      "n": 30,
+      "wilson95": [
+        "0.664356494936",
+        "0.926634576282"
+      ]
+    },
+    "tn": 25,
+    "tp": 13
+  },
+  "mcnemar_cases": {
+    "both_correct": 38,
+    "both_wrong": 0,
+    "left_only": 0,
+    "n": 60,
+    "p": "0.000000476837",
+    "p_exact": "1/2097152",
+    "right_only": 22
+  },
+  "mcnemar_pairs": {
+    "both_correct": 8,
+    "both_wrong": 0,
+    "left_only": 0,
+    "n": 30,
+    "p": "0.000000476837",
+    "p_exact": "1/2097152",
+    "right_only": 22
+  },
+  "pair_count": 30,
+  "right": "structural",
+  "right_metrics": {
+    "accuracy": {
+      "estimate": "1.000000000000",
+      "k": 60,
+      "n": 60,
+      "wilson95": [
+        "0.939828147858",
+        "1.000000000000"
+      ]
+    },
+    "fn": 0,
+    "fp": 0,
+    "pair_success": {
+      "estimate": "1.000000000000",
+      "k": 30,
+      "n": 30,
+      "wilson95": [
+        "0.886486606826",
+        "1.000000000000"
+      ]
+    },
+    "precision": {
+      "estimate": "1.000000000000",
+      "k": 30,
+      "n": 30,
+      "wilson95": [
+        "0.886486606826",
+        "1.000000000000"
+      ]
+    },
+    "recall": {
+      "estimate": "1.000000000000",
+      "k": 30,
+      "n": 30,
+      "wilson95": [
+        "0.886486606826",
+        "1.000000000000"
+      ]
+    },
+    "specificity": {
+      "estimate": "1.000000000000",
+      "k": 30,
+      "n": 30,
+      "wilson95": [
+        "0.886486606826",
+        "1.000000000000"
+      ]
+    },
+    "tn": 30,
+    "tp": 30
+  },
+  "schema": "raw-report/v1"
+}
