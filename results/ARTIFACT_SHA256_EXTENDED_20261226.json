@@ -104,6 +104,14 @@
     "results/INTER_RATER_AGREEMENT_V470_300.md": {
       "sha256": "b476542e594cd304d38aa55fe3369f1d275158f04350d076074d26af6d9ad009",
       "bytes": 3478
+    },
+    "docs/DUAL_KEY_ADVERSARIAL_AUDIT_WAVE4_20261227.md": {
+      "sha256": "3aeb8c43abcef50846d82b1ad58f933e4e53ff78dcec8478595023384b8db470",
+      "bytes": 23670
+    },
+    "docs/dual_key_audit_wave4_results_20261227.jsonl": {
+      "sha256": "90aaf694185d8979da0320b1a12c8e5bb6f84cf192f412971f57f3f48f6f9364",
+      "bytes": 26383
     }
   }
 }
