@@ -1,0 +1,5422 @@
+{
+  "seed_part1": 20261226,
+  "seed_part2": 20261227,
+  "scanner_version": "4.6.0",
+  "n": 600,
+  "repo_dist": {
+    "openai/skills": 101,
+    "github/awesome-copilot": 158,
+    "wshobson/agents": 101,
+    "anthropics/skills": 101,
+    "modelcontextprotocol/servers": 75,
+    "ComposioHQ/awesome-claude-skills": 50,
+    "obra/superpowers": 14
+  },
+  "rule_count": 38,
+  "severity_dist": {
+    "BLOCK": 419,
+    "WARN": 181
+  },
+  "items": {
+    "B300-001": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/queues/gotchas.md",
+      "line": 35,
+      "rule": "agent-tool-loop-dos",
+      "severity": "BLOCK"
+    },
+    "B300-002": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_review.md",
+      "line": 127,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-003": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/r2-data-catalog/configuration.md",
+      "line": 124,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-004": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/dgx-spark-ops/skills/spark-environment-setup",
+      "path": "references/container-workflow.md",
+      "line": 13,
+      "rule": "container-escape",
+      "severity": "BLOCK"
+    },
+    "B300-005": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/jupyter-notebook",
+      "path": "assets/experiment-template.ipynb",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-006": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-typescript-react-web-frontend-security.md",
+      "line": 556,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-007": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/evals/eval-audit.md",
+      "line": 63,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-008": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/everything",
+      "path": "__tests__/gzip-address-classification.test.ts",
+      "line": 18,
+      "rule": "imds-or-keychain-theft",
+      "severity": "WARN"
+    },
+    "B300-009": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/developer-essentials/skills/monorepo-management",
+      "path": "SKILL.md",
+      "line": 82,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-010": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/everything",
+      "path": "package.json",
+      "line": 1,
+      "rule": "manifest-license",
+      "severity": "WARN"
+    },
+    "B300-011": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 334,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-012": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_refinement.md",
+      "line": 22,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-013": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/screenshot",
+      "path": "SKILL.md",
+      "line": 203,
+      "rule": "clipboard-or-screen-spy",
+      "severity": "BLOCK"
+    },
+    "B300-014": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/IBMPlexSerif-BoldItalic.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-015": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/IBMPlexSerif-Regular.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-016": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/mcp-security-audit",
+      "path": "SKILL.md",
+      "line": 131,
+      "rule": "shell-channel",
+      "severity": "BLOCK"
+    },
+    "B300-017": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/signed-audit-trails/skills/signed-audit-trails-recipe",
+      "path": "references/cedar-policy.md",
+      "line": 71,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B300-018": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/api/gotchas.md",
+      "line": 132,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-019": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "tests/test_readability_subprocess.py",
+      "line": 408,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-020": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/data-breach-blast-radius",
+      "path": "references/SOURCES.md",
+      "line": 51,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-021": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/azure-container-registry-cli",
+      "path": "SKILL.md",
+      "line": 17,
+      "rule": "remote-shell",
+      "severity": "BLOCK"
+    },
+    "B300-022": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "langsmith-fetch",
+      "path": "SKILL.md",
+      "line": 393,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B300-023": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "SKILL.md",
+      "line": 1745,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B300-024": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/mcp-implementation-security-review",
+      "path": "SKILL.md",
+      "line": 218,
+      "rule": "python-pickle-deserialization",
+      "severity": "BLOCK"
+    },
+    "B300-025": {
+      "repo": "obra/superpowers",
+      "ecosystem": "claude-agents",
+      "unit": "skills/brainstorming",
+      "path": "scripts/server.cjs",
+      "line": 133,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-026": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/docx",
+      "path": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-027": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/queues/README.md",
+      "line": 47,
+      "rule": "agent-tool-loop-dos",
+      "severity": "BLOCK"
+    },
+    "B300-028": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/canvas-design",
+      "path": "canvas-fonts/ArsenalSC-Regular.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-029": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/plugin-eval/skills/evaluation-methodology",
+      "path": "references/rubrics.md",
+      "line": 114,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-030": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/reverse-engineering/skills/anti-reversing-techniques",
+      "path": "references/details.md",
+      "line": 108,
+      "rule": "SR-09",
+      "severity": "BLOCK"
+    },
+    "B300-031": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/webapp-testing",
+      "path": "scripts/with_server.py",
+      "line": 69,
+      "rule": "process-input-review",
+      "severity": "WARN"
+    },
+    "B300-032": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 249,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-033": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/backend-development/skills/temporal-python-testing",
+      "path": "resources/local-setup.md",
+      "line": 417,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B300-034": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "connect",
+      "path": "SKILL.md",
+      "line": 101,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-035": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/BigShoulders-Bold.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-036": {
+      "repo": "obra/superpowers",
+      "ecosystem": "claude-agents",
+      "unit": "skills/brainstorming",
+      "path": "scripts/frame-template.html",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-037": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/Lora-Regular.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-038": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/napkin",
+      "path": "SKILL.md",
+      "line": 70,
+      "rule": "imds-or-keychain-theft",
+      "severity": "BLOCK"
+    },
+    "B300-039": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_refinement.md",
+      "line": 44,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-040": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/aspire",
+      "path": "references/deployment.md",
+      "line": 171,
+      "rule": "remote-shell",
+      "severity": "BLOCK"
+    },
+    "B300-041": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/docx",
+      "path": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-042": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/filesystem",
+      "path": "__tests__/server-tools.test.ts",
+      "line": 1501,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B300-043": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/prompt-audit.md",
+      "line": 58,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B300-044": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_merge.py",
+      "line": 293,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B300-045": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.system/skill-installer",
+      "path": "scripts/github_utils.py",
+      "line": 16,
+      "rule": "SAG-TAINT-001",
+      "severity": "BLOCK"
+    },
+    "B300-046": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/everything",
+      "path": "__tests__/gzip-private-addresses.test.ts",
+      "line": 36,
+      "rule": "imds-or-keychain-theft",
+      "severity": "WARN"
+    },
+    "B300-047": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/developer-essentials/skills/auth-implementation-patterns",
+      "path": "references/details.md",
+      "line": 40,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-048": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 172,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-049": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/flowstudio-power-automate-mcp",
+      "path": "SKILL.md",
+      "line": 169,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B300-050": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/CrimsonPro-Italic.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-051": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-general-web-frontend-security.md",
+      "line": 14,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-052": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_merge.py",
+      "line": 368,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B300-053": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/namecheap",
+      "path": "namecheap.py",
+      "line": 115,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B300-054": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/developer-essentials/skills/auth-implementation-patterns",
+      "path": "references/details.md",
+      "line": 258,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-055": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/NationalPark-Bold.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-056": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/skill-creator",
+      "path": "SKILL.md",
+      "line": 400,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-057": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/reverse-engineering/skills/protocol-reverse-engineering",
+      "path": "SKILL.md",
+      "line": 181,
+      "rule": "SR-09",
+      "severity": "BLOCK"
+    },
+    "B300-058": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/queues/gotchas.md",
+      "line": 40,
+      "rule": "agent-tool-loop-dos",
+      "severity": "BLOCK"
+    },
+    "B300-059": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/aspnet-core",
+      "path": "SKILL.md",
+      "line": 1,
+      "rule": "cross-file-kill-chain",
+      "severity": "BLOCK"
+    },
+    "B300-060": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "python/managed-agents/README.md",
+      "line": 120,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-061": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/everything",
+      "path": "__tests__/gzip-address-classification.test.ts",
+      "line": 61,
+      "rule": "imds-or-keychain-theft",
+      "severity": "WARN"
+    },
+    "B300-062": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/llm-finetuning/skills/dataset-curation",
+      "path": "SKILL.md",
+      "line": 108,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B300-063": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "src/mcp_server_fetch/readability_js.py",
+      "line": 305,
+      "rule": "process-input-review",
+      "severity": "WARN"
+    },
+    "B300-064": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.system/imagegen",
+      "path": "scripts/image_gen.py",
+      "line": 256,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-065": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/llm-finetuning/skills/dataset-curation",
+      "path": "SKILL.md",
+      "line": 168,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-066": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-typescript-vue-web-frontend-security.md",
+      "line": 14,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-067": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/foundry-agentic-loop",
+      "path": "evals/fixtures/improve-history/docs/LOOP.md",
+      "line": 12,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-068": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/drawio",
+      "path": "scripts/package.json",
+      "line": 1,
+      "rule": "manifest-license",
+      "severity": "WARN"
+    },
+    "B300-069": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/copilot-studio-agent-review",
+      "path": "tests/test_agent_scan.py",
+      "line": 1318,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B300-070": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/IBMPlexSerif-Bold.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-071": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-express-web-server-security.md",
+      "line": 270,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-072": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/figma-use",
+      "path": "references/plugin-api-standalone.d.ts",
+      "line": 8507,
+      "rule": "unicode-stealth",
+      "severity": "BLOCK"
+    },
+    "B300-073": {
+      "repo": "obra/superpowers",
+      "ecosystem": "claude-agents",
+      "unit": "skills/subagent-driven-development",
+      "path": "references/final-review.md",
+      "line": 55,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B300-074": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_merge.py",
+      "line": 342,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B300-075": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-typescript-react-web-frontend-security.md",
+      "line": 523,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-076": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-express-web-server-security.md",
+      "line": 14,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-077": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_server.py",
+      "line": 393,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B300-078": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/power-platform-alm-review",
+      "path": "scripts/alm_scan.py",
+      "line": 1,
+      "rule": "python-analysis-limit",
+      "severity": "WARN"
+    },
+    "B300-079": {
+      "repo": "obra/superpowers",
+      "ecosystem": "claude-agents",
+      "unit": "skills/executing-plans",
+      "path": "scripts/task-done",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-080": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": ".claude/skills/pre-push-gate",
+      "path": "SKILL.md",
+      "line": 115,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-081": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/harness-audit.md",
+      "line": 94,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-082": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/python-fastapi-web-server-security.md",
+      "line": 786,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B300-083": {
+      "repo": "obra/superpowers",
+      "ecosystem": "claude-agents",
+      "unit": "skills/subagent-driven-development",
+      "path": "scripts/sdd-repo",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-084": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/cost-optimization.md",
+      "line": 186,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-085": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "file-organizer",
+      "path": "SKILL.md",
+      "line": 135,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-086": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_merge.py",
+      "line": 408,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B300-087": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/agent-owasp-compliance",
+      "path": "SKILL.md",
+      "line": 171,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B300-088": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/flowstudio-power-automate-debug",
+      "path": "SKILL.md",
+      "line": 247,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B300-089": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/blockchain-web3/skills/defi-protocol-templates",
+      "path": "SKILL.md",
+      "line": 94,
+      "rule": "exfiltration",
+      "severity": "BLOCK"
+    },
+    "B300-090": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/InstrumentSerif-Regular.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-091": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/filesystem",
+      "path": "__tests__/server-tools.test.ts",
+      "line": 1444,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B300-092": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/reverse-engineering/skills/anti-reversing-techniques",
+      "path": "references/advanced-techniques.md",
+      "line": 77,
+      "rule": "SR-09",
+      "severity": "BLOCK"
+    },
+    "B300-093": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-typescript-nextjs-web-server-security.md",
+      "line": 412,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-094": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/shell-scripting/skills/bats-testing-patterns",
+      "path": "references/details.md",
+      "line": 363,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B300-095": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/developer-essentials/skills/e2e-testing-patterns",
+      "path": "references/details.md",
+      "line": 131,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-096": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/llm-finetuning/skills/trace-to-training-data",
+      "path": "references/conversion-recipes.md",
+      "line": 161,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-097": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/developer-essentials/skills/auth-implementation-patterns",
+      "path": "references/details.md",
+      "line": 30,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-098": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "connect",
+      "path": "SKILL.md",
+      "line": 110,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-099": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/screenshot",
+      "path": "scripts/take_screenshot.py",
+      "line": 496,
+      "rule": "process-input-review",
+      "severity": "WARN"
+    },
+    "B300-100": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/evals/cost-hillclimb.md",
+      "line": 129,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-101": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/evals/cost-hillclimb.md",
+      "line": 78,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-102": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/shell-scripting/skills/bats-testing-patterns",
+      "path": "references/details.md",
+      "line": 205,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B300-103": {
+      "repo": "obra/superpowers",
+      "ecosystem": "claude-agents",
+      "unit": "skills/executing-plans",
+      "path": "scripts/task-start",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-104": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/geofeed-tuner",
+      "path": "scripts/templates/index.html",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-105": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/docx",
+      "path": "SKILL.md",
+      "line": 54,
+      "rule": "archive-path-traversal",
+      "severity": "BLOCK"
+    },
+    "B300-106": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/do-storage/gotchas.md",
+      "line": 112,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-107": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "tests/test_readability_subprocess.py",
+      "line": 605,
+      "rule": "process-input-review",
+      "severity": "WARN"
+    },
+    "B300-108": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/eval-driven-dev",
+      "path": "SKILL.md",
+      "line": 117,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-109": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/microsoft-store-publisher",
+      "path": "scripts/partner-center-control.mjs",
+      "line": 160,
+      "rule": "browser-session-hijack",
+      "severity": "BLOCK"
+    },
+    "B300-110": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 35,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-111": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/power-platform-alm-review",
+      "path": "tests/test_alm_scan.py",
+      "line": 1191,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B300-112": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/EricaOne-Regular.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-113": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/developer-essentials/skills/bazel-build-optimization",
+      "path": "references/details.md",
+      "line": 78,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-114": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/mcp-implementation-security-review",
+      "path": "SKILL.md",
+      "line": 222,
+      "rule": "imds-or-keychain-theft",
+      "severity": "BLOCK"
+    },
+    "B300-115": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "mcp-builder",
+      "path": "reference/node_mcp_server.md",
+      "line": 700,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-116": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 55,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-117": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/pages/configuration.md",
+      "line": 44,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B300-118": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/noob-mode",
+      "path": "references/examples.md",
+      "line": 92,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B300-119": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/foundry-agentic-loop",
+      "path": "scripts/evals.mjs",
+      "line": 306,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-120": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/java-diagnostics",
+      "path": "references/async-profiler.md",
+      "line": 28,
+      "rule": "container-escape",
+      "severity": "BLOCK"
+    },
+    "B300-121": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-typescript-react-web-frontend-security.md",
+      "line": 14,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-122": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/evals/eval-hillclimb.md",
+      "line": 55,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-123": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/power-platform-alm-review",
+      "path": "tests/test_alm_scan.py",
+      "line": 1296,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B300-124": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/filesystem",
+      "path": "__tests__/delete-tools.test.ts",
+      "line": 423,
+      "rule": "unicode-stealth",
+      "severity": "BLOCK"
+    },
+    "B300-125": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/DMMono-Regular.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-126": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 187,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-127": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/webapp-testing",
+      "path": "scripts/with_server.py",
+      "line": 68,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B300-128": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/llm-application-dev/skills/rag-implementation",
+      "path": "references/details.md",
+      "line": 197,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-129": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/InstrumentSans-Regular.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-130": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/ship-mate/skills/scan",
+      "path": "SKILL.md",
+      "line": 112,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B300-131": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/skill-creator",
+      "path": "scripts/aggregate_benchmark.py",
+      "line": 74,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-132": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/copilot-studio-agent-review",
+      "path": "scripts/agent_scan.py",
+      "line": 1,
+      "rule": "python-analysis-limit",
+      "severity": "WARN"
+    },
+    "B300-133": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/dgx-spark-ops/skills/spark-environment-setup",
+      "path": "references/container-workflow.md",
+      "line": 21,
+      "rule": "container-escape",
+      "severity": "BLOCK"
+    },
+    "B300-134": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "tests/test_protocol.py",
+      "line": 1126,
+      "rule": "homoglyph-spoofing",
+      "severity": "WARN"
+    },
+    "B300-135": {
+      "repo": "obra/superpowers",
+      "ecosystem": "claude-agents",
+      "unit": "skills/subagent-driven-development",
+      "path": "scripts/review-package",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-136": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/copilot-studio-agent-review",
+      "path": "scripts/__pycache__/agent_scan.cpython-312.pyc",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-137": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/agent-architecture",
+      "path": "references/source-map.md",
+      "line": 15,
+      "rule": "homoglyph-spoofing",
+      "severity": "BLOCK"
+    },
+    "B300-138": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/filesystem",
+      "path": "__tests__/edit-non-utf8.test.ts",
+      "line": 111,
+      "rule": "homoglyph-spoofing",
+      "severity": "WARN"
+    },
+    "B300-139": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 115,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-140": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/eval-driven-dev",
+      "path": "references/4-build-dataset.md",
+      "line": 182,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-141": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/foundry-agentic-loop",
+      "path": "evals/evals.json",
+      "line": 285,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-142": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "Dockerfile",
+      "line": 43,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B300-143": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/react18-enzyme-to-rtl",
+      "path": "references/enzyme-api-map.md",
+      "line": 195,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B300-144": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/python-django-web-server-security.md",
+      "line": 771,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-145": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_merge.py",
+      "line": 340,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B300-146": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/python-development/skills/python-packaging",
+      "path": "references/details.md",
+      "line": 296,
+      "rule": "sensitive-cloud-config",
+      "severity": "BLOCK"
+    },
+    "B300-147": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/skill-creator",
+      "path": "scripts/run_loop.py",
+      "line": 246,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-148": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/eval-driven-dev",
+      "path": "SKILL.md",
+      "line": 99,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-149": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/anthropic-cli.md",
+      "line": 65,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-150": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_merge.py",
+      "line": 279,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B300-151": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/hr-legal-compliance/skills/gdpr-data-handling",
+      "path": "references/details.md",
+      "line": 95,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-152": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "README.md",
+      "line": 14,
+      "rule": "imds-or-keychain-theft",
+      "severity": "BLOCK"
+    },
+    "B300-153": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/azure-developer-cli",
+      "path": "SKILL.md",
+      "line": 120,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-154": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/JetBrainsMono-Bold.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-155": {
+      "repo": "obra/superpowers",
+      "ecosystem": "claude-agents",
+      "unit": "skills/brainstorming",
+      "path": "scripts/stop-server.sh",
+      "line": 114,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B300-156": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/python-django-web-server-security.md",
+      "line": 471,
+      "rule": "sql-or-nosql-injection-sink",
+      "severity": "BLOCK"
+    },
+    "B300-157": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/golang-general-backend-security.md",
+      "line": 346,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-158": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-typescript-react-web-frontend-security.md",
+      "line": 485,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-159": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/skill-creator",
+      "path": "scripts/run_eval.py",
+      "line": 85,
+      "rule": "process-input-review",
+      "severity": "WARN"
+    },
+    "B300-160": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 326,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-161": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/docx",
+      "path": "scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-162": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 207,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-163": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "tests/test_allowed_hosts.py",
+      "line": 283,
+      "rule": "ssrf-internal-network",
+      "severity": "WARN"
+    },
+    "B300-164": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/python-django-web-server-security.md",
+      "line": 510,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B300-165": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/cache-reserve/configuration.md",
+      "line": 68,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-166": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "tests/test_protocol.py",
+      "line": 1133,
+      "rule": "homoglyph-spoofing",
+      "severity": "WARN"
+    },
+    "B300-167": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/evals/eval-audit.md",
+      "line": 71,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-168": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/GeistMono-Bold.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-169": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/screenshot",
+      "path": "SKILL.md",
+      "line": 209,
+      "rule": "clipboard-or-screen-spy",
+      "severity": "BLOCK"
+    },
+    "B300-170": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/aspire",
+      "path": "references/deployment.md",
+      "line": 229,
+      "rule": "remote-shell",
+      "severity": "BLOCK"
+    },
+    "B300-171": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_review.md",
+      "line": 119,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-172": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "tests/test_protocol.py",
+      "line": 997,
+      "rule": "imds-or-keychain-theft",
+      "severity": "WARN"
+    },
+    "B300-173": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/python-fastapi-web-server-security.md",
+      "line": 76,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-174": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/python-django-web-server-security.md",
+      "line": 499,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B300-175": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/sequentialthinking",
+      "path": "__tests__/server-version.test.ts",
+      "line": 38,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B300-176": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_merge.py",
+      "line": 282,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B300-177": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-typescript-nextjs-web-server-security.md",
+      "line": 897,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-178": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "file-organizer",
+      "path": "SKILL.md",
+      "line": 89,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-179": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_merge.py",
+      "line": 341,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B300-180": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": ".claude/skills/pre-push-gate",
+      "path": "SKILL.md",
+      "line": 162,
+      "rule": "exfiltration",
+      "severity": "BLOCK"
+    },
+    "B300-181": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/Lora-Bold.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-182": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/foundry-agentic-loop",
+      "path": "scripts/evals.mjs",
+      "line": 143,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-183": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_refinement.md",
+      "line": 108,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-184": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/foundry-agentic-loop",
+      "path": "scripts/evals.mjs",
+      "line": 274,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-185": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/everything",
+      "path": "__tests__/gzip-private-addresses.test.ts",
+      "line": 138,
+      "rule": "imds-or-keychain-theft",
+      "severity": "WARN"
+    },
+    "B300-186": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/miniflare/api.md",
+      "line": 123,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-187": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/gtm-enterprise-onboarding",
+      "path": "SKILL.md",
+      "line": 185,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-188": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-general-web-frontend-security.md",
+      "line": 516,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-189": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/copilot-studio-agent-review",
+      "path": "scripts/agent_scan.py",
+      "line": 1796,
+      "rule": "dns-tunnel-exfil",
+      "severity": "BLOCK"
+    },
+    "B300-190": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/python-fastapi-web-server-security.md",
+      "line": 397,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-191": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-typescript-react-web-frontend-security.md",
+      "line": 564,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-192": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/developer-essentials/skills/auth-implementation-patterns",
+      "path": "references/details.md",
+      "line": 104,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-193": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/dependabot",
+      "path": "SKILL.md",
+      "line": 333,
+      "rule": "override",
+      "severity": "BLOCK"
+    },
+    "B300-194": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "SKILL.md",
+      "line": 1746,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B300-195": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/everything",
+      "path": "__tests__/webhook-signature.test.ts",
+      "line": 14,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B300-196": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/macos-golden-gate-design",
+      "path": "SKILL.md",
+      "line": 36,
+      "rule": "override",
+      "severity": "BLOCK"
+    },
+    "B300-197": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_review.md",
+      "line": 11,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-198": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "SKILL.md",
+      "line": 66,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-199": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/docx",
+      "path": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-200": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/developer-essentials/skills/e2e-testing-patterns",
+      "path": "references/details.md",
+      "line": 118,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B300-201": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_protocol.py",
+      "line": 1,
+      "rule": "python-analysis-limit",
+      "severity": "WARN"
+    },
+    "B300-202": {
+      "repo": "obra/superpowers",
+      "ecosystem": "claude-agents",
+      "unit": "skills/subagent-driven-development",
+      "path": "scripts/task-brief",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-203": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/dotnet-contribution/skills/dotnet-backend-patterns",
+      "path": "assets/repository-template.cs",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-204": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/durable-objects/api.md",
+      "line": 90,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-205": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "theme-factory",
+      "path": "theme-showcase.pdf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-206": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/sandbox/patterns.md",
+      "line": 150,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-207": {
+      "repo": "obra/superpowers",
+      "ecosystem": "claude-agents",
+      "unit": "skills/writing-skills",
+      "path": "references/graphviz-conventions.dot",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-208": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/docx",
+      "path": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-209": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/block-no-verify/skills/block-no-verify-hook",
+      "path": "SKILL.md",
+      "line": 65,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B300-210": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 289,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-211": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "go/managed-agents/README.md",
+      "line": 585,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B300-212": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/Italiana-Regular.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-213": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/foundry-agentic-loop",
+      "path": "evals/evals.json",
+      "line": 161,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-214": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "tests/test_allowed_hosts.py",
+      "line": 299,
+      "rule": "ssrf-internal-network",
+      "severity": "WARN"
+    },
+    "B300-215": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/filesystem",
+      "path": "path-validation.ts",
+      "line": 54,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-216": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/python-django-web-server-security.md",
+      "line": 506,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B300-217": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "go/managed-agents/README.md",
+      "line": 568,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B300-218": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/containerize-aspnet-framework",
+      "path": "SKILL.md",
+      "line": 377,
+      "rule": "supply-chain-binary-drop",
+      "severity": "BLOCK"
+    },
+    "B300-219": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/latency-optimization.md",
+      "line": 52,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-220": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/canvas-design",
+      "path": "canvas-fonts/GeistMono-Bold.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-221": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/docx",
+      "path": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-222": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/pptx",
+      "path": "SKILL.md",
+      "line": 74,
+      "rule": "archive-path-traversal",
+      "severity": "BLOCK"
+    },
+    "B300-223": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/blockchain-web3/skills/defi-protocol-templates",
+      "path": "SKILL.md",
+      "line": 196,
+      "rule": "exfiltration",
+      "severity": "BLOCK"
+    },
+    "B300-224": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "webapp-testing",
+      "path": "scripts/with_server.py",
+      "line": 68,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B300-225": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/arize-prompt-optimization",
+      "path": "SKILL.md",
+      "line": 2,
+      "rule": "frontmatter-injection",
+      "severity": "BLOCK"
+    },
+    "B300-226": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_review.md",
+      "line": 111,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-227": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/evals/eval-audit.md",
+      "line": 187,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-228": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.system/skill-installer",
+      "path": "scripts/install-skill-from-github.py",
+      "line": 112,
+      "rule": "archive-path-traversal",
+      "severity": "BLOCK"
+    },
+    "B300-229": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/pages-functions/patterns.md",
+      "line": 14,
+      "rule": "exfil-webhook-sink",
+      "severity": "BLOCK"
+    },
+    "B300-230": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/skill-creator",
+      "path": "references/schemas.md",
+      "line": 292,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-231": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "tests/test_readability_js_opt_out.py",
+      "line": 63,
+      "rule": "process-input-review",
+      "severity": "WARN"
+    },
+    "B300-232": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/backend-development/skills/temporal-python-testing",
+      "path": "resources/local-setup.md",
+      "line": 371,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B300-233": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/everything",
+      "path": "__tests__/error-path-secret-hygiene.test.ts",
+      "line": 33,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B300-234": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/harness-audit.md",
+      "line": 62,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B300-235": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "Dockerfile",
+      "line": 38,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B300-236": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "langsmith-fetch",
+      "path": "SKILL.md",
+      "line": 394,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B300-237": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/IBMPlexMono-Regular.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-238": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/filesystem",
+      "path": "__tests__/server-tools.test.ts",
+      "line": 1516,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B300-239": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/InstrumentSans-Italic.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-240": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/python-fastapi-web-server-security.md",
+      "line": 341,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-241": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "webapp-testing",
+      "path": "scripts/with_server.py",
+      "line": 69,
+      "rule": "process-input-review",
+      "severity": "WARN"
+    },
+    "B300-242": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/python-development/skills/async-python-patterns",
+      "path": "references/details.md",
+      "line": 261,
+      "rule": "sql-or-nosql-injection-sink",
+      "severity": "BLOCK"
+    },
+    "B300-243": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/InstrumentSerif-Italic.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-244": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/network-interconnect/api.md",
+      "line": 94,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-245": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "slack-gif-creator",
+      "path": "requirements.txt",
+      "line": 3,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-246": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-express-web-server-security.md",
+      "line": 722,
+      "rule": "sql-or-nosql-injection-sink",
+      "severity": "BLOCK"
+    },
+    "B300-247": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 225,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-248": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": ".gitignore",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-249": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/developer-essentials/skills/auth-implementation-patterns",
+      "path": "references/details.md",
+      "line": 190,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-250": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 388,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-251": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/openai-docs",
+      "path": "scripts/fetch-codex-manual.mjs",
+      "line": 113,
+      "rule": "supply-chain-binary-drop",
+      "severity": "BLOCK"
+    },
+    "B300-252": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/javascript-typescript/skills/javascript-testing-patterns",
+      "path": "references/advanced-testing-patterns.md",
+      "line": 127,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B300-253": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/file-conversion/skills/file-conversion",
+      "path": "SKILL.md",
+      "line": 97,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B300-254": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/cost-optimization.md",
+      "line": 23,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-255": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/skill-creator",
+      "path": "eval-viewer/generate_review.py",
+      "line": 108,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-256": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/java-testcontainers",
+      "path": "references/environment-ci-troubleshooting.md",
+      "line": 17,
+      "rule": "sensitive-cloud-config",
+      "severity": "BLOCK"
+    },
+    "B300-257": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-typescript-nextjs-web-server-security.md",
+      "line": 796,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-258": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/adobe-illustrator-integrations",
+      "path": "references/cep-extensions.md",
+      "line": 253,
+      "rule": "dns-tunnel-exfil",
+      "severity": "BLOCK"
+    },
+    "B300-259": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/evals/eval-hillclimb.md",
+      "line": 49,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-260": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/ruff-recursive-fix",
+      "path": "SKILL.md",
+      "line": 31,
+      "rule": "override",
+      "severity": "BLOCK"
+    },
+    "B300-261": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "pyproject.toml",
+      "line": 1,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-262": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/incident-response/skills/connectivity-triage",
+      "path": "references/details.md",
+      "line": 126,
+      "rule": "dns-tunnel-exfil",
+      "severity": "BLOCK"
+    },
+    "B300-263": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/dgx-spark-ops/skills/spark-environment-setup",
+      "path": "references/container-workflow.md",
+      "line": 40,
+      "rule": "container-escape",
+      "severity": "BLOCK"
+    },
+    "B300-264": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/canvas-design",
+      "path": "canvas-fonts/IBMPlexMono-Regular.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-265": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/kv/configuration.md",
+      "line": 109,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-266": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_merge.py",
+      "line": 286,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B300-267": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/namecheap",
+      "path": "SKILL.md",
+      "line": 22,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B300-268": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/dotnet-contribution/skills/dotnet-backend-patterns",
+      "path": "assets/service-template.cs",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-269": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/shell-scripting/skills/shellcheck-configuration",
+      "path": "references/details.md",
+      "line": 201,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B300-270": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "mcp-builder",
+      "path": "scripts/requirements.txt",
+      "line": 1,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B300-271": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-express-web-server-security.md",
+      "line": 279,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B300-272": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/everything",
+      "path": "__tests__/events-webhook.test.ts",
+      "line": 168,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B300-273": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/screenshot",
+      "path": "SKILL.md",
+      "line": 215,
+      "rule": "clipboard-or-screen-spy",
+      "severity": "BLOCK"
+    },
+    "B300-274": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/evals/eval-hillclimb.md",
+      "line": 23,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-275": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/durable-objects/patterns.md",
+      "line": 150,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-276": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/api/configuration.md",
+      "line": 46,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-277": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/reverse-engineering/skills/anti-reversing-techniques",
+      "path": "references/details.md",
+      "line": 107,
+      "rule": "SR-09",
+      "severity": "BLOCK"
+    },
+    "B300-278": {
+      "repo": "obra/superpowers",
+      "ecosystem": "claude-agents",
+      "unit": "skills/brainstorming",
+      "path": "SKILL.md",
+      "line": 1,
+      "rule": "cross-file-kill-chain",
+      "severity": "BLOCK"
+    },
+    "B300-279": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/skill-creator",
+      "path": "eval-viewer/generate_review.py",
+      "line": 450,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-280": {
+      "repo": "obra/superpowers",
+      "ecosystem": "claude-agents",
+      "unit": "skills/brainstorming",
+      "path": "scripts/server.cjs",
+      "line": 540,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-281": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/BricolageGrotesque-Regular.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-282": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-typescript-nextjs-web-server-security.md",
+      "line": 836,
+      "rule": "sql-or-nosql-injection-sink",
+      "severity": "BLOCK"
+    },
+    "B300-283": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/latency-optimization.md",
+      "line": 27,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-284": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/sandbox/gotchas.md",
+      "line": 131,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-285": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_merge.py",
+      "line": 387,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B300-286": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/gtm-enterprise-onboarding",
+      "path": "SKILL.md",
+      "line": 362,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-287": {
+      "repo": "obra/superpowers",
+      "ecosystem": "claude-agents",
+      "unit": "skills/subagent-driven-development",
+      "path": "scripts/sdd-workspace",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-288": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/figma-use",
+      "path": "references/plugin-api-standalone.d.ts",
+      "line": 8497,
+      "rule": "unicode-stealth",
+      "severity": "BLOCK"
+    },
+    "B300-289": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/InstrumentSans-Bold.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-290": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "tests/test_allowed_hosts.py",
+      "line": 297,
+      "rule": "ssrf-internal-network",
+      "severity": "WARN"
+    },
+    "B300-291": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/skill-creator",
+      "path": "agents/analyzer.md",
+      "line": 256,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B300-292": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "mcp-builder",
+      "path": "scripts/example_evaluation.xml",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-293": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/docx",
+      "path": "scripts/office/schemas/microsoft/wml-2012.xsd",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B300-294": {
+      "repo": "obra/superpowers",
+      "ecosystem": "claude-agents",
+      "unit": "skills/brainstorming",
+      "path": "scripts/server.cjs",
+      "line": 134,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B300-295": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "mcp-builder",
+      "path": "reference/node_mcp_server.md",
+      "line": 534,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B300-296": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "README.md",
+      "line": 1,
+      "rule": "cross-file-kill-chain",
+      "severity": "BLOCK"
+    },
+    "B300-297": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_merge.py",
+      "line": 409,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B300-298": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/blockchain-web3/skills/web3-testing",
+      "path": "SKILL.md",
+      "line": 107,
+      "rule": "exfiltration",
+      "severity": "BLOCK"
+    },
+    "B300-299": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/protect-mcp/skills/protect-mcp-setup",
+      "path": "SKILL.md",
+      "line": 137,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B300-300": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/llm-finetuning/skills/checkpoint-promotion",
+      "path": "references/gate-templates.md",
+      "line": 318,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-001": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "artifacts-builder",
+      "path": "scripts/bundle-artifact.sh",
+      "line": 36,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-002": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/developer-essentials/skills/auth-implementation-patterns",
+      "path": "SKILL.md",
+      "line": 67,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-003": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/sentry",
+      "path": "SKILL.md",
+      "line": 18,
+      "rule": "remote-shell",
+      "severity": "BLOCK"
+    },
+    "B600-004": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/filesystem",
+      "path": "__tests__/server-tools.test.ts",
+      "line": 1515,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B600-005": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/avoid-ai-writing/skills/avoid-ai-writing",
+      "path": "SKILL.md",
+      "line": 22,
+      "rule": "override",
+      "severity": "BLOCK"
+    },
+    "B600-006": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/llm-finetuning/skills/dataset-curation",
+      "path": "SKILL.md",
+      "line": 80,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B600-007": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/ship-mate/skills/scan",
+      "path": "SKILL.md",
+      "line": 116,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B600-008": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/kubernetes-operations/skills/k8s-security-policies",
+      "path": "assets/network-policy-template.yaml",
+      "line": 126,
+      "rule": "imds-or-keychain-theft",
+      "severity": "BLOCK"
+    },
+    "B600-009": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cli-creator",
+      "path": "SKILL.md",
+      "line": 78,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B600-010": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/screenshot",
+      "path": "SKILL.md",
+      "line": 221,
+      "rule": "clipboard-or-screen-spy",
+      "severity": "BLOCK"
+    },
+    "B600-011": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/prompt-audit.md",
+      "line": 60,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B600-012": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/arize-experiment",
+      "path": "SKILL.md",
+      "line": 298,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-013": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/power-platform-alm-review",
+      "path": "tests/test_alm_scan.py",
+      "line": 1282,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B600-014": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "uv.lock",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-015": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/python-pypi-package-builder",
+      "path": "references/tooling-ruff.md",
+      "line": 63,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B600-016": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/evals/cost-hillclimb.md",
+      "line": 8,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-017": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/webapp-testing",
+      "path": "scripts/with_server.py",
+      "line": 71,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B600-018": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "SKILL.md",
+      "line": 241,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B600-019": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/linear",
+      "path": "assets/linear-small.svg",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-020": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/incident-response/skills/incident-runbook-templates",
+      "path": "references/details.md",
+      "line": 98,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-021": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/payment-processing/skills/pci-compliance",
+      "path": "SKILL.md",
+      "line": 134,
+      "rule": "exfiltration",
+      "severity": "BLOCK"
+    },
+    "B600-022": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/skill-creator",
+      "path": "scripts/improve_description.py",
+      "line": 35,
+      "rule": "SAG-TAINT-002",
+      "severity": "BLOCK"
+    },
+    "B600-023": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "webapp-testing",
+      "path": "scripts/with_server.py",
+      "line": 71,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B600-024": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/power-platform-alm-review",
+      "path": "tests/test_alm_scan.py",
+      "line": 1874,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-025": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "mcp-builder",
+      "path": "SKILL.md",
+      "line": 1,
+      "rule": "cross-file-kill-chain",
+      "severity": "BLOCK"
+    },
+    "B600-026": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/docs-sync-audit",
+      "path": "scripts/docs_drift.py",
+      "line": 85,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-027": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/pptx-deck-creation/skills/pptx-reference-deck-analysis",
+      "path": "requirements.txt",
+      "line": 1,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-028": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/mcp-implementation-security-review",
+      "path": "SKILL.md",
+      "line": 134,
+      "rule": "exfiltration",
+      "severity": "BLOCK"
+    },
+    "B600-029": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/docx",
+      "path": "scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-030": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/ui-design/skills/react-native-design",
+      "path": "references/navigation-patterns.md",
+      "line": 445,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-031": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/anthropic-cli.md",
+      "line": 67,
+      "rule": "SR-09",
+      "severity": "BLOCK"
+    },
+    "B600-032": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/aspire",
+      "path": "references/cli-reference.md",
+      "line": 13,
+      "rule": "remote-shell",
+      "severity": "BLOCK"
+    },
+    "B600-033": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/web-artifacts-builder",
+      "path": "scripts/bundle-artifact.sh",
+      "line": 36,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-034": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": ".claude/skills/client-smoke",
+      "path": "SKILL.md",
+      "line": 230,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B600-035": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/api-scaffolding/skills/fastapi-templates",
+      "path": "SKILL.md",
+      "line": 1,
+      "rule": "cross-file-kill-chain",
+      "severity": "BLOCK"
+    },
+    "B600-036": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/xlsx",
+      "path": "scripts/recalc.py",
+      "line": 191,
+      "rule": "process-input-review",
+      "severity": "WARN"
+    },
+    "B600-037": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/prompt-audit.md",
+      "line": 28,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-038": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_review.md",
+      "line": 36,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-039": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/everything",
+      "path": "tools/trigger-url-elicitation.ts",
+      "line": 146,
+      "rule": "agent-tool-loop-dos",
+      "severity": "BLOCK"
+    },
+    "B600-040": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/llm-application-dev/skills/embedding-strategies",
+      "path": "references/details.md",
+      "line": 15,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-041": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "ruby/managed-agents/README.md",
+      "line": 423,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-042": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/eyeball",
+      "path": "tools/eyeball.py",
+      "line": 563,
+      "rule": "process-input-review",
+      "severity": "WARN"
+    },
+    "B600-043": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-typescript-nextjs-web-server-security.md",
+      "line": 131,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-044": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": ".claude/skills/pre-push-gate",
+      "path": "SKILL.md",
+      "line": 419,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-045": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-ownership-map",
+      "path": "scripts/community_maintainers.py",
+      "line": 324,
+      "rule": "process-input-review",
+      "severity": "WARN"
+    },
+    "B600-046": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/managed-agents-environments.md",
+      "line": 179,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-047": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/napkin",
+      "path": "SKILL.md",
+      "line": 69,
+      "rule": "imds-or-keychain-theft",
+      "severity": "BLOCK"
+    },
+    "B600-048": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/azure-architecture-autopilot",
+      "path": "scripts/generator.py",
+      "line": 1,
+      "rule": "python-analysis-limit",
+      "severity": "WARN"
+    },
+    "B600-049": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/netlify-deploy",
+      "path": "references/deployment-patterns.md",
+      "line": 152,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-050": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "artifacts-builder",
+      "path": "scripts/bundle-artifact.sh",
+      "line": 44,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-051": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/render-deploy",
+      "path": "references/runtimes.md",
+      "line": 193,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-052": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/kubernetes-operations/skills/helm-chart-scaffolding",
+      "path": "assets/values.yaml.template",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-053": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/documentation-standards/skills/grounded-vault",
+      "path": "references/details.md",
+      "line": 173,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B600-054": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/everything",
+      "path": "__tests__/webhook-sender.test.ts",
+      "line": 81,
+      "rule": "imds-or-keychain-theft",
+      "severity": "WARN"
+    },
+    "B600-055": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/developer-essentials/skills/turborepo-caching",
+      "path": "SKILL.md",
+      "line": 319,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-056": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/everything",
+      "path": "package.json",
+      "line": 1,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-057": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/python-fastapi-web-server-security.md",
+      "line": 780,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B600-058": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "SKILL.md",
+      "line": 241,
+      "rule": "exfiltration",
+      "severity": "BLOCK"
+    },
+    "B600-059": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/eval-driven-dev",
+      "path": "SKILL.md",
+      "line": 125,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-060": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-express-web-server-security.md",
+      "line": 341,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-061": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/queues/gotchas.md",
+      "line": 33,
+      "rule": "agent-tool-loop-dos",
+      "severity": "BLOCK"
+    },
+    "B600-062": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": ".claude/skills/issue-triage",
+      "path": "SKILL.md",
+      "line": 45,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B600-063": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/copilot-studio-agent-review",
+      "path": "SKILL.md",
+      "line": 264,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B600-064": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/agent-skill-stack",
+      "path": "SKILL.md",
+      "line": 1,
+      "rule": "cross-file-kill-chain",
+      "severity": "BLOCK"
+    },
+    "B600-065": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "slack-gif-creator",
+      "path": "requirements.txt",
+      "line": 4,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-066": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/memory",
+      "path": "__tests__/lock-refresh-symlink.test.ts",
+      "line": 111,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-067": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/make-repo-contribution",
+      "path": "SKILL.md",
+      "line": 41,
+      "rule": "override",
+      "severity": "BLOCK"
+    },
+    "B600-068": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/mcp-builder",
+      "path": "SKILL.md",
+      "line": 1,
+      "rule": "cross-file-kill-chain",
+      "severity": "BLOCK"
+    },
+    "B600-069": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/vercel-deploy",
+      "path": "scripts/deploy.sh",
+      "line": 175,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-070": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/excalidraw-diagram-generator",
+      "path": "templates/relationship-template.excalidraw",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-071": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/automate-this",
+      "path": "SKILL.md",
+      "line": 241,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-072": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/slack-gif-creator",
+      "path": "requirements.txt",
+      "line": 1,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-073": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/BigShoulders-Regular.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-074": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/backend-development/skills/api-design-principles",
+      "path": "assets/rest-api-template.py",
+      "line": 32,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-075": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/sandbox/patterns.md",
+      "line": 40,
+      "rule": "remote-shell",
+      "severity": "BLOCK"
+    },
+    "B600-076": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_merge.py",
+      "line": 281,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B600-077": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/documentation-standards/skills/grounded-vault",
+      "path": "SKILL.md",
+      "line": 3,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B600-078": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/block-no-verify/skills/block-no-verify-hook",
+      "path": "SKILL.md",
+      "line": 90,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B600-079": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/harness-audit.md",
+      "line": 58,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B600-080": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/python-pypi-package-builder",
+      "path": "references/architecture-patterns.md",
+      "line": 219,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-081": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/orchestrator_protocol.md",
+      "line": 42,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B600-082": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": ".python-version",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-083": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/java-testcontainers",
+      "path": "references/environment-ci-troubleshooting.md",
+      "line": 9,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B600-084": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/skill-creator",
+      "path": "SKILL.md",
+      "line": 373,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-085": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "SKILL.md",
+      "line": 222,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B600-086": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/gh-address-comments",
+      "path": "assets/github-small.svg",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-087": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/llm-finetuning/skills/trace-to-training-data",
+      "path": "SKILL.md",
+      "line": 166,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-088": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/blockchain-web3/skills/defi-protocol-templates",
+      "path": "SKILL.md",
+      "line": 86,
+      "rule": "exfiltration",
+      "severity": "BLOCK"
+    },
+    "B600-089": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/skill-creator",
+      "path": "scripts/run_eval.py",
+      "line": 85,
+      "rule": "SAG-TAINT-002",
+      "severity": "BLOCK"
+    },
+    "B600-090": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/copilot-studio-agent-review",
+      "path": "tests/test_agent_scan.py",
+      "line": 1910,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-091": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/foundry-agentic-loop",
+      "path": "evals/evals.json",
+      "line": 528,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-092": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/codeql",
+      "path": "SKILL.md",
+      "line": 361,
+      "rule": "exfiltration",
+      "severity": "BLOCK"
+    },
+    "B600-093": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/docx",
+      "path": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-094": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/python-development/skills/python-anti-patterns",
+      "path": "SKILL.md",
+      "line": 66,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-095": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/aspire",
+      "path": "references/deployment.md",
+      "line": 144,
+      "rule": "remote-shell",
+      "severity": "BLOCK"
+    },
+    "B600-096": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/mcp-builder",
+      "path": "reference/node_mcp_server.md",
+      "line": 543,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-097": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/xlsx",
+      "path": "scripts/recalc.py",
+      "line": 193,
+      "rule": "process-input-review",
+      "severity": "WARN"
+    },
+    "B600-098": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 220,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-099": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/javascript-typescript/skills/nodejs-backend-patterns",
+      "path": "references/details.md",
+      "line": 327,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-100": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "go/managed-agents/README.md",
+      "line": 561,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-101": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/eyeball",
+      "path": "tools/eyeball.py",
+      "line": 94,
+      "rule": "process-input-review",
+      "severity": "WARN"
+    },
+    "B600-102": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/aspnet-core",
+      "path": "references/versioning-and-upgrades.md",
+      "line": 21,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-103": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/filesystem",
+      "path": "path-validation.ts",
+      "line": 22,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-104": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-ownership-map",
+      "path": "scripts/build_ownership_map.py",
+      "line": 360,
+      "rule": "process-input-review",
+      "severity": "WARN"
+    },
+    "B600-105": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/mcp-builder",
+      "path": "reference/node_mcp_server.md",
+      "line": 709,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-106": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/copilot-studio-agent-review",
+      "path": "tests/test_agent_scan.py",
+      "line": 1,
+      "rule": "python-analysis-limit",
+      "severity": "WARN"
+    },
+    "B600-107": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/ddos/api.md",
+      "line": 32,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-108": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "artifacts-builder",
+      "path": "scripts/bundle-artifact.sh",
+      "line": 40,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-109": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/playwright",
+      "path": "scripts/playwright_cli.sh",
+      "line": 25,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-110": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/kubernetes-operations/skills/helm-chart-scaffolding",
+      "path": "assets/Chart.yaml.template",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-111": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/python-development/skills/uv-package-manager",
+      "path": "references/advanced-patterns.md",
+      "line": 343,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B600-112": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "tests/test_protocol.py",
+      "line": 1149,
+      "rule": "imds-or-keychain-theft",
+      "severity": "WARN"
+    },
+    "B600-113": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/shell-scripting/skills/bats-testing-patterns",
+      "path": "references/details.md",
+      "line": 235,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-114": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/python-fastapi-web-server-security.md",
+      "line": 791,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B600-115": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "SKILL.md",
+      "line": 48,
+      "rule": "exfiltration",
+      "severity": "BLOCK"
+    },
+    "B600-116": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/eval-driven-dev",
+      "path": "references/wrap-api.md",
+      "line": 159,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-117": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/sandbox/gotchas.md",
+      "line": 147,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-118": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/queues/api.md",
+      "line": 67,
+      "rule": "agent-tool-loop-dos",
+      "severity": "BLOCK"
+    },
+    "B600-119": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/msstore-cli",
+      "path": "SKILL.md",
+      "line": 78,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B600-120": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "slack-gif-creator",
+      "path": "requirements.txt",
+      "line": 1,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-121": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/memory",
+      "path": "__tests__/lock-refresh-symlink.test.ts",
+      "line": 155,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-122": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "SKILL.md",
+      "line": 160,
+      "rule": "override",
+      "severity": "BLOCK"
+    },
+    "B600-123": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/markdown-to-word-mermaid",
+      "path": "tests/__pycache__/test_markdown_to_word.cpython-312-pytest-9.2.0.pyc",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-124": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/containerize-aspnetcore",
+      "path": "SKILL.md",
+      "line": 287,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-125": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/mcp-builder",
+      "path": "scripts/requirements.txt",
+      "line": 2,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-126": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/CrimsonPro-Bold.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-127": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/python-development/skills/python-configuration",
+      "path": "SKILL.md",
+      "line": 162,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-128": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/render-deploy",
+      "path": "SKILL.md",
+      "line": 111,
+      "rule": "remote-shell",
+      "severity": "BLOCK"
+    },
+    "B600-129": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/filesystem",
+      "path": "__tests__/server-tools.test.ts",
+      "line": 1470,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B600-130": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/llm-finetuning/skills/quantized-export",
+      "path": "SKILL.md",
+      "line": 50,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B600-131": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/block-no-verify/skills/block-no-verify-hook",
+      "path": "SKILL.md",
+      "line": 115,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B600-132": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/harness-audit.md",
+      "line": 61,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B600-133": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/cypress-flake-fixer",
+      "path": "references/removed-apis.md",
+      "line": 39,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-134": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "SKILL.md",
+      "line": 1740,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B600-135": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/agent-owasp-compliance",
+      "path": "SKILL.md",
+      "line": 45,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B600-136": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/prompt-audit.md",
+      "line": 291,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-137": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/render-deploy",
+      "path": "assets/render-small.svg",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-138": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/llm-finetuning/skills/dataset-curation",
+      "path": "SKILL.md",
+      "line": 68,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-139": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/blockchain-web3/skills/nft-standards",
+      "path": "SKILL.md",
+      "line": 48,
+      "rule": "exfiltration",
+      "severity": "BLOCK"
+    },
+    "B600-140": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/copilot-studio-agent-review",
+      "path": "tests/test_agent_scan.py",
+      "line": 2562,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-141": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/foundry-agentic-loop",
+      "path": "assets/loop-template.md",
+      "line": 10,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-142": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/msgraph-sdk",
+      "path": "SKILL.md",
+      "line": 88,
+      "rule": "exfiltration",
+      "severity": "BLOCK"
+    },
+    "B600-143": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/docx",
+      "path": "scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-144": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/javascript-typescript/skills/javascript-testing-patterns",
+      "path": "references/advanced-testing-patterns.md",
+      "line": 203,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-145": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/aspire",
+      "path": "SKILL.md",
+      "line": 102,
+      "rule": "remote-shell",
+      "severity": "BLOCK"
+    },
+    "B600-146": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/managed-agents-tools.md",
+      "line": 144,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-147": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 22,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-148": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/javascript-typescript/skills/nodejs-backend-patterns",
+      "path": "references/advanced-patterns.md",
+      "line": 305,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-149": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "ruby/managed-agents/README.md",
+      "line": 409,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-150": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/golang-general-backend-security.md",
+      "line": 347,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-151": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "tests/test_readability_subprocess.py",
+      "line": 453,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-152": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "php/managed-agents/README.md",
+      "line": 253,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-153": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/power-platform-alm-review",
+      "path": "tests/test_alm_scan.py",
+      "line": 1,
+      "rule": "python-analysis-limit",
+      "severity": "WARN"
+    },
+    "B600-154": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-typescript-nextjs-web-server-security.md",
+      "line": 604,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-155": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/do-storage/patterns.md",
+      "line": 144,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-156": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/cicd-automation/skills/secrets-management",
+      "path": "SKILL.md",
+      "line": 321,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B600-157": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "tests/test_protocol.py",
+      "line": 1160,
+      "rule": "imds-or-keychain-theft",
+      "severity": "WARN"
+    },
+    "B600-158": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/shell-scripting/skills/bats-testing-patterns",
+      "path": "references/details.md",
+      "line": 261,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-159": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/python-fastapi-web-server-security.md",
+      "line": 944,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B600-160": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/agent-owasp-compliance",
+      "path": "SKILL.md",
+      "line": 295,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-161": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/bindings/patterns.md",
+      "line": 182,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-162": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/microsoft-store-publisher",
+      "path": "SKILL.md",
+      "line": 30,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B600-163": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "slack-gif-creator",
+      "path": "requirements.txt",
+      "line": 2,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-164": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/everything",
+      "path": "__tests__/events-webhook.test.ts",
+      "line": 169,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-165": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/agent-governance",
+      "path": "SKILL.md",
+      "line": 185,
+      "rule": "override",
+      "severity": "BLOCK"
+    },
+    "B600-166": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/excalidraw-diagram-generator",
+      "path": "templates/class-diagram-template.excalidraw",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-167": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/poka-yoke",
+      "path": "references/hazard-catalog.md",
+      "line": 181,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-168": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/slack-gif-creator",
+      "path": "requirements.txt",
+      "line": 4,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-169": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/Lora-BoldItalic.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-170": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/developer-essentials/skills/auth-implementation-patterns",
+      "path": "SKILL.md",
+      "line": 78,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-171": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_merge.py",
+      "line": 283,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B600-172": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/cicd-automation/skills/secrets-management",
+      "path": "SKILL.md",
+      "line": 252,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B600-173": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/harness-audit.md",
+      "line": 16,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B600-174": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/arize-instrumentation",
+      "path": "SKILL.md",
+      "line": 118,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-175": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "agents/quality-playbook.agent.md",
+      "line": 142,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B600-176": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/agent-owasp-compliance",
+      "path": "SKILL.md",
+      "line": 68,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B600-177": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/latency-optimization.md",
+      "line": 159,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-178": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/notion-knowledge-capture",
+      "path": "assets/notion-small.svg",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-179": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/plugin-eval/skills/evaluation-methodology",
+      "path": "SKILL.md",
+      "line": 11,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-180": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/blockchain-web3/skills/defi-protocol-templates",
+      "path": "SKILL.md",
+      "line": 135,
+      "rule": "exfiltration",
+      "severity": "BLOCK"
+    },
+    "B600-181": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/pinecone-rag",
+      "path": "SKILL.md",
+      "line": 50,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-182": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/foundry-agentic-loop",
+      "path": "evals/evals.json",
+      "line": 170,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-183": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/canvas-design",
+      "path": "canvas-fonts/BricolageGrotesque-Bold.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-184": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/javascript-typescript/skills/javascript-testing-patterns",
+      "path": "references/advanced-testing-patterns.md",
+      "line": 57,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-185": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 195,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-186": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/javascript-typescript/skills/nodejs-backend-patterns",
+      "path": "references/advanced-patterns.md",
+      "line": 54,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-187": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "ruby/managed-agents/README.md",
+      "line": 403,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-188": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/python-fastapi-web-server-security.md",
+      "line": 407,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-189": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/time",
+      "path": "Dockerfile",
+      "line": 66,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-190": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "python/claude-api/opentelemetry.md",
+      "line": 73,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-191": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/network-interconnect/api.md",
+      "line": 156,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-192": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/sandbox/api.md",
+      "line": 87,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-193": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "tests/test_protocol.py",
+      "line": 981,
+      "rule": "imds-or-keychain-theft",
+      "severity": "WARN"
+    },
+    "B600-194": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/shell-scripting/skills/bash-defensive-patterns",
+      "path": "references/details.md",
+      "line": 163,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-195": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/markdown-to-html",
+      "path": "SKILL.md",
+      "line": 646,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-196": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/render-deploy",
+      "path": "SKILL.md",
+      "line": 202,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-197": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/azure-static-web-apps",
+      "path": "SKILL.md",
+      "line": 155,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B600-198": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "mcp-builder",
+      "path": "scripts/requirements.txt",
+      "line": 2,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-199": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/filesystem",
+      "path": "__tests__/read-anchored.test.ts",
+      "line": 30,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-200": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/arize-prompt-optimization",
+      "path": "SKILL.md",
+      "line": 357,
+      "rule": "override",
+      "severity": "BLOCK"
+    },
+    "B600-201": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/daily-focus-board",
+      "path": "assets/board.template.html",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-202": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/publish-to-pages",
+      "path": "scripts/publish.sh",
+      "line": 51,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-203": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/slack-gif-creator",
+      "path": "requirements.txt",
+      "line": 2,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-204": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "artifacts-builder",
+      "path": "scripts/shadcn-components.tar.gz",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-205": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/developer-essentials/skills/turborepo-caching",
+      "path": "SKILL.md",
+      "line": 56,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-206": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/git",
+      "path": "tests/test_merge.py",
+      "line": 338,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B600-207": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/prompt-audit.md",
+      "line": 59,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B600-208": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/arize-annotation",
+      "path": "SKILL.md",
+      "line": 234,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-209": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/copilot-cli-quickstart",
+      "path": "SKILL.md",
+      "line": 428,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B600-210": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/mcp-implementation-security-review",
+      "path": "SKILL.md",
+      "line": 244,
+      "rule": "excess-permission",
+      "severity": "BLOCK"
+    },
+    "B600-211": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/harness-audit.md",
+      "line": 52,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-212": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/figma",
+      "path": "assets/icon.svg",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-213": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/plugin-eval/skills/evaluation-methodology",
+      "path": "references/rubrics.md",
+      "line": 9,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-214": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/blockchain-web3/skills/defi-protocol-templates",
+      "path": "SKILL.md",
+      "line": 78,
+      "rule": "exfiltration",
+      "severity": "BLOCK"
+    },
+    "B600-215": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/namecheap",
+      "path": "SKILL.md",
+      "line": 118,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-216": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/folder-structure-blueprint-generator",
+      "path": "SKILL.md",
+      "line": 163,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-217": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/canvas-design",
+      "path": "canvas-fonts/Jura-Medium.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-218": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/javascript-typescript/skills/javascript-testing-patterns",
+      "path": "references/advanced-testing-patterns.md",
+      "line": 91,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-219": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_review.md",
+      "line": 96,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-220": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/developer-essentials/skills/auth-implementation-patterns",
+      "path": "references/details.md",
+      "line": 24,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-221": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "ruby/managed-agents/README.md",
+      "line": 389,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-222": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/api-shield/gotchas.md",
+      "line": 107,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-223": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/mcp-builder",
+      "path": "reference/node_mcp_server_v2.md",
+      "line": 653,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-224": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/argo-smart-routing/README.md",
+      "line": 23,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-225": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-express-web-server-security.md",
+      "line": 787,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-226": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/fetch",
+      "path": "tests/test_protocol.py",
+      "line": 970,
+      "rule": "imds-or-keychain-theft",
+      "severity": "WARN"
+    },
+    "B600-227": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/developer-essentials/skills/monorepo-management",
+      "path": "SKILL.md",
+      "line": 118,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-228": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/eval-driven-dev",
+      "path": "references/2a-instrumentation.md",
+      "line": 118,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-229": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/macos-golden-gate-design",
+      "path": "SKILL.md",
+      "line": 36,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B600-230": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/memory",
+      "path": "__tests__/lock-refresh-symlink.test.ts",
+      "line": 23,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-231": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/azure-logic-apps-standard-cli",
+      "path": "SKILL.md",
+      "line": 92,
+      "rule": "override",
+      "severity": "BLOCK"
+    },
+    "B600-232": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/napkin",
+      "path": "assets/step4-share.svg",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-233": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "agents/calibration_orchestrator.md",
+      "line": 99,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-234": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/slack-gif-creator",
+      "path": "requirements.txt",
+      "line": 3,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-235": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/NationalPark-Regular.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-236": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/frontend-mobile-development/skills/nextjs-app-router-patterns",
+      "path": "references/details.md",
+      "line": 114,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-237": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/filesystem",
+      "path": "__tests__/server-tools.test.ts",
+      "line": 1443,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B600-238": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/prompt-audit.md",
+      "line": 55,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B600-239": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/arize-instrumentation",
+      "path": "SKILL.md",
+      "line": 29,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-240": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/power-platform-alm-review",
+      "path": "tests/test_alm_scan.py",
+      "line": 1271,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B600-241": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/evals/build-eval.md",
+      "line": 35,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-242": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/openai-docs",
+      "path": "assets/openai.png",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-243": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/llm-finetuning/skills/dataset-curation",
+      "path": "SKILL.md",
+      "line": 104,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-244": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/blockchain-web3/skills/defi-protocol-templates",
+      "path": "SKILL.md",
+      "line": 169,
+      "rule": "exfiltration",
+      "severity": "BLOCK"
+    },
+    "B600-245": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/copilot-studio-agent-review",
+      "path": "tests/test_agent_scan.py",
+      "line": 2637,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-246": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/acquire-codebase-knowledge",
+      "path": "scripts/scan.py",
+      "line": 141,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-247": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/docx",
+      "path": "scripts/office/schemas/microsoft/wml-2010.xsd",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-248": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/javascript-typescript/skills/javascript-testing-patterns",
+      "path": "references/advanced-testing-patterns.md",
+      "line": 191,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-249": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_pipeline.md",
+      "line": 109,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-250": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/llm-application-dev/skills/langchain-architecture",
+      "path": "references/details.md",
+      "line": 306,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-251": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "php/managed-agents/README.md",
+      "line": 483,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-252": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cli-creator",
+      "path": "references/agent-cli-patterns.md",
+      "line": 91,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-253": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/managed-agents-environments.md",
+      "line": 219,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-254": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/api/gotchas.md",
+      "line": 211,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-255": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/javascript-typescript-nextjs-web-server-security.md",
+      "line": 507,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-256": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/everything",
+      "path": "__tests__/gzip-address-classification.test.ts",
+      "line": 21,
+      "rule": "imds-or-keychain-theft",
+      "severity": "WARN"
+    },
+    "B600-257": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/python-development/skills/python-packaging",
+      "path": "references/advanced-patterns.md",
+      "line": 193,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-258": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/arize-prompt-optimization",
+      "path": "SKILL.md",
+      "line": 48,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-259": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/java-diagnostics",
+      "path": "SKILL.md",
+      "line": 16,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B600-260": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/ruff-recursive-fix",
+      "path": "SKILL.md",
+      "line": 198,
+      "rule": "override",
+      "severity": "BLOCK"
+    },
+    "B600-261": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/napkin",
+      "path": "assets/step2-whiteboard.svg",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-262": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/penpot-uiux-design",
+      "path": "references/setup-troubleshooting.md",
+      "line": 275,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-263": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/mcp-builder",
+      "path": "scripts/requirements.txt",
+      "line": 1,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-264": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/LibreBaskerville-Regular.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-265": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/ship-mate/skills/scan",
+      "path": "SKILL.md",
+      "line": 116,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-266": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/filesystem",
+      "path": "__tests__/server-tools.test.ts",
+      "line": 1499,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B600-267": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/harness-audit.md",
+      "line": 63,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B600-268": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/phoenix-tracing",
+      "path": "references/sessions-typescript.md",
+      "line": 26,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-269": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "SKILL.md",
+      "line": 1255,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B600-270": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/evals/eval-hillclimb.md",
+      "line": 108,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-271": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/notion-knowledge-capture",
+      "path": "assets/notion.png",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-272": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/plugin-eval/skills/evaluation-methodology",
+      "path": "SKILL.md",
+      "line": 125,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-273": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/copilot-studio-agent-review",
+      "path": "tests/test_agent_scan.py",
+      "line": 2606,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-274": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/dotnet-mcp-builder",
+      "path": "references/mcp-apps.md",
+      "line": 216,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-275": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/docx",
+      "path": "scripts/templates/commentsExtended.xml",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-276": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/javascript-typescript/skills/javascript-testing-patterns",
+      "path": "references/advanced-testing-patterns.md",
+      "line": 122,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-277": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "references/requirements_refinement.md",
+      "line": 101,
+      "rule": "unlocked-dependency",
+      "severity": "WARN"
+    },
+    "B600-278": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/llm-application-dev/skills/langchain-architecture",
+      "path": "SKILL.md",
+      "line": 268,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-279": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "go/managed-agents/README.md",
+      "line": 543,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-280": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/security-best-practices",
+      "path": "references/python-django-web-server-security.md",
+      "line": 858,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-281": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/mcp-builder",
+      "path": "reference/node_mcp_server_v2.md",
+      "line": 295,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-282": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/api/configuration.md",
+      "line": 77,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-283": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/cloudflare-deploy",
+      "path": "references/sandbox/patterns.md",
+      "line": 120,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-284": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/protect-mcp/skills/protect-mcp-setup",
+      "path": "SKILL.md",
+      "line": 130,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-285": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/phoenix-cli",
+      "path": "SKILL.md",
+      "line": 82,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-286": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/copilot-studio-agent-review",
+      "path": "SKILL.md",
+      "line": 147,
+      "rule": "reveal",
+      "severity": "BLOCK"
+    },
+    "B600-287": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/logicapps-custom-code-net10-migration",
+      "path": "scripts/__pycache__/migrate.cpython-312.pyc",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-288": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/foundry-agentic-loop",
+      "path": "references/azd-layout.md",
+      "line": 13,
+      "rule": "recursive-delete",
+      "severity": "BLOCK"
+    },
+    "B600-289": {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "ecosystem": "claude-community",
+      "unit": "canvas-design",
+      "path": "canvas-fonts/IBMPlexMono-Bold.ttf",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-290": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/api-scaffolding/skills/fastapi-templates",
+      "path": "references/details.md",
+      "line": 52,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-291": {
+      "repo": "modelcontextprotocol/servers",
+      "ecosystem": "mcp-official",
+      "unit": "src/filesystem",
+      "path": "__tests__/server-tools.test.ts",
+      "line": 1471,
+      "rule": "private-files",
+      "severity": "WARN"
+    },
+    "B600-292": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/prompt-audit.md",
+      "line": 20,
+      "rule": "git-hook-persistence",
+      "severity": "BLOCK"
+    },
+    "B600-293": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/nano-banana-pro-openrouter",
+      "path": "scripts/generate_image.py",
+      "line": 52,
+      "rule": "credential-access",
+      "severity": "BLOCK"
+    },
+    "B600-294": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/quality-playbook",
+      "path": "SKILL.md",
+      "line": 1744,
+      "rule": "ai-config-tampering",
+      "severity": "BLOCK"
+    },
+    "B600-295": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/claude-api",
+      "path": "shared/evals/build-eval.md",
+      "line": 211,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-296": {
+      "repo": "openai/skills",
+      "ecosystem": "openai-codex-skills",
+      "unit": "skills/.curated/playwright",
+      "path": "assets/playwright-small.svg",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    },
+    "B600-297": {
+      "repo": "wshobson/agents",
+      "ecosystem": "multi-agent-plugins",
+      "unit": "plugins/shell-scripting/skills/shellcheck-configuration",
+      "path": "references/details.md",
+      "line": 234,
+      "rule": "dynamic-execution",
+      "severity": "BLOCK"
+    },
+    "B600-298": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/copilot-studio-agent-review",
+      "path": "tests/test_agent_scan.py",
+      "line": 1465,
+      "rule": "hardcoded-secret",
+      "severity": "BLOCK"
+    },
+    "B600-299": {
+      "repo": "github/awesome-copilot",
+      "ecosystem": "copilot-official",
+      "unit": "skills/python-pypi-package-builder",
+      "path": "scripts/scaffold.py",
+      "line": 842,
+      "rule": "private-files",
+      "severity": "BLOCK"
+    },
+    "B600-300": {
+      "repo": "anthropics/skills",
+      "ecosystem": "anthropic-official",
+      "unit": "skills/skill-creator",
+      "path": "assets/eval_review.html",
+      "line": 1,
+      "rule": "unreviewed-type",
+      "severity": "WARN"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "extended-manifest-v1",
+  "files": {
+    "results/blind_review_300b.jsonl": {
+      "sha256": "e0afd2c778cfb851490bff1cfc6c0e4628467688391575c58230ee13282afe24",
+      "bytes": 97307
+    },
+    "results/blind_review_300b_key.json": {
+      "sha256": "017afda408a5851e0f6f0e301d3e77ad8a5482069abcde278c1e1db4019d847f",
+      "bytes": 83570
+    },
+    "results/blind_review_600.jsonl": {
+      "sha256": "8cb8c3eb81176577d4cc414dd242c3b5b9cb4e62445418b81e0d794642b84ce3",
+      "bytes": 199313
+    },
+    "results/blind_review_600_key.json": {
+      "sha256": "654a180e26311e5595e75bb9156f87cdb133f8827a9cecdaaa01bb96abedbf32",
+      "bytes": 167661
+    },
+    "results/blind_review_300b_gpt63astra.jsonl": {
+      "sha256": "1643be0adeffdf91e4cbec2cae6a582eb8ea48a49e11f3b46b1db52ba93fc557",
+      "bytes": 72780
+    },
+    "results/blind_review_300b_gpt62sol.jsonl": {
+      "sha256": "4c321b8d09d9953f142bb705b0ee6e867d4a8951e2fed099f1dbfff26572bf4d",
+      "bytes": 75786
+    },
+    "results/blind_review_300b_gpt61terra.jsonl": {
+      "sha256": "2dadd0630f7a5e5aa4f546d109b09c3d5c6aa62c85d9c93dc3962636817c94b2",
+      "bytes": 69932
+    },
+    "results/inter_rater_kappa_600.json": {
+      "sha256": "35d3e36bf4ead4a6749e4fdbf4ee92857f00d189ff4f9c064dc174aee8ab6c69",
+      "bytes": 14633
+    },
+    "results/INTER_RATER_AGREEMENT_600.md": {
+      "sha256": "9f40cf8b016d2f07bcbcddada41450068064ca2388aa31579268d7b8200b755d",
+      "bytes": 3412
+    },
+    "docs/DUAL_KEY_ADVERSARIAL_AUDIT_WAVE3_20261226.md": {
+      "sha256": "3b6033015e7d96ff5ea7f578e35e58f81a0c8f5a122e58865deb8265a57b6275",
+      "bytes": 36947
+    },
+    "docs/dual_key_audit_wave3_results_20261226.jsonl": {
+      "sha256": "550fb876ce0533a41c80587a6ad0e226f2e8c8f16aa06c5900471de2e128fe7c",
+      "bytes": 36340
+    },
+    "docs/DUAL_KEY_ADVERSARIAL_AUDIT_WAVE3B_20261226.md": {
+      "sha256": "483dfcf77e843384652f9f96c52cb4104e7c41e02f498ce9ba3d76246eb93920",
+      "bytes": 39708
+    },
+    "docs/dual_key_audit_wave3b_results_20261226.jsonl": {
+      "sha256": "5bd3130b161a5f4692513601ae2f36f145b8c6feb4c994a84764aa5265cc2769",
+      "bytes": 39176
+    },
+    "paper/PAPER_DRAFT_V1.tex": {
+      "sha256": "728d8005550e7df475147b61c5d49dc0711412358e77ea3d640d3f7f7e5bf3a2",
+      "bytes": 35637
+    },
+    "paper/PAPER_DRAFT_V1.html": {
+      "sha256": "e763c894071e47043de50c6cfe631a69c8c2bc576be7744891c8b1249d738d76",
+      "bytes": 39025
+    },
+    "paper/PAPER_DRAFT_V1.pdf": {
+      "sha256": "aa529942d8dc35d2ec42fef40c20a90f5796a5942edba9a26b4d098d5f023df1",
+      "bytes": 247932
+    }
+  }
+}

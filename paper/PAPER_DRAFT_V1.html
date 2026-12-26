@@ -45,7 +45,7 @@ main{width:auto}article{margin:0;box-shadow:none;break-after:page}article:last-c
 .cols{grid-template-columns:1fr;gap:10pt}p,.abstract{text-align:left}body{font-size:12pt;line-height:1.34}.tab,figure{overflow-x:auto}table,figure svg{min-width:620px}header{gap:8pt}h1{font-size:19pt;line-height:1.12}}
 </style></head><body><main>
 <article aria-label="Page 1"><header><span>D. KIM &nbsp; / &nbsp; STATIC-FIRST SECURITY AUDITING</span><span>RESEARCH DRAFT</span></header><div class="content">
-<h1>Static-First Security Auditing for AI Agent Skills <br>and MCP Transports: Longitudinal Measurements, <br>Multi-Model Agreement, and Adversarial Hardening</h1><div class="author">Dohyeon Kim</div><div class="affiliation">Dept. of Information Security, Chosun University, AIOADAA</div><div class="abstract"><strong>Abstract. &nbsp;</strong>A security scanner can pass every regression case and still miss most attacks on an untuned test set. We examine that gap in audits of AI agent skills and Model Context Protocol (MCP) transports. Across 1,340 units from 8 public repositories, security BLOCK decisions fell from 208 to 179 over three releases. In a stratified blind review of 300 items, three language models assigned a majority review-worthy label to 12 items. Binary agreement reached Fleiss’ κ = 0.6678. The core regression harness recorded 100.0% recall, while the blind holdout yielded 24.0% recall and a 10.0% false-positive rate. These results support using the tools to prioritize inspection. They leave the safety of unflagged inputs unresolved.</div>
+<h1>Static-First Security Auditing for AI Agent Skills <br>and MCP Transports: Longitudinal Measurements, <br>Multi-Model Agreement, and Adversarial Hardening</h1><div class="author">Dohyeon Kim</div><div class="affiliation">Dept. of Information Security, Chosun University, AIOADAA</div><div class="abstract"><strong>Abstract. &nbsp;</strong>A security scanner can pass every regression case and still miss most attacks on an untuned test set. We examine that gap in audits of AI agent skills and Model Context Protocol (MCP) transports. Across 1,340 units from 8 public repositories, security BLOCK decisions fell from 208 to 179 over three releases. In an expanded stratified blind review of 600 items (1,800 judgments, 0 errors), three language models assigned a majority review-worthy label to 26 items (4.3%, Wilson 95% CI [3.0–6.3%]), reaching 3-class Fleiss’ κ = 0.6113 and binary κ = 0.6933. Across three dual-key adversarial code-audit waves (including Wave 3b), 144 confirmed defects (0 rejected false positives among submitted candidates) drove patches, regression tests, and a read-only production backlog. The core regression harness recorded 100.0% recall, while the blind holdout yielded 24.0% recall and a 10.0% false-positive rate. These results support using the tools to prioritize inspection while leaving unflagged inputs unresolved.</div>
 <div class="cols"><div><h3>1   Introduction</h3>
 <p>A maintainer sees an alert about a skill that reads process settings. The operational question is where those values go. A count in a local diagnostic and a copy sent outside the process can share the same source expression. At a transport boundary, the analogous question is which parts of a message belong together.</p>
 <p>These judgments occur at different times. A reviewer can inspect a skill and its launch configuration before installation. A stream guard can observe message boundaries that a source listing omits. MCP defines both stdio and Streamable HTTP, with server-sent events available in the latter [1].</p>
@@ -104,42 +104,49 @@ main{width:auto}article{margin:0;box-shadow:none;break-after:page}article:last-c
 <article aria-label="Page 3"><header><span>D. KIM &nbsp; / &nbsp; STATIC-FIRST SECURITY AUDITING</span><span>BLIND REVIEW</span></header><div class="content">
 <h2><span>3</span>What the model reviewers agreed on</h2>
 <div class="cols"><div><h3>3.1   Review protocol</h3>
-<p>In the stratified blind review, three language models judged each sampled item. The n = 100 sample spanned 35 rules and yielded 300 judgments. For n = 300, all 900/900 judgments were recorded cleanly, with 0 errors. Completion measures whether a response was obtained in the expected form.</p>
+<p>In the stratified blind review, three language models judged each sampled item. The n = 100 sample spanned 35 rules (300 judgments), n = 300 recorded 900/900 clean judgments, and the disjoint-expanded n = 600 sample recorded 1,800/1,800 clean judgments with 0 API errors. Completion measures whether a response was obtained in the expected form.</p>
 <p>We retain two recorded labels verbatim, <strong>review_worthy</strong> and <strong>apparently_benign</strong>. A majority requires at least two agreeing votes. The unanimous count requires all three. We leave the unreported remainder of the three-class distribution unspecified.</p></div><div><h3>3.2   Agreement statistic</h3>
 <p>Fleiss’ κ [4] compares observed agreement with agreement expected under the pooled label frequencies. If P is the mean within-item agreement of rater pairs and E is the sum of squared marginal label shares, then κ = (P − E) / (1 − E).</p>
 <p>We report both the original three-class statistic and the binary split of review_worthy versus all other labels. Merging classes changes observed agreement and its chance baseline. It can make the measure more relevant for triage while discarding distinctions between the remaining labels.</p></div></div>
-<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 118" role="img" aria-label="Three-class and binary Fleiss kappa. n=100: 0.2629 and 0.5011. n=300: 0.5482 and 0.6678." font-family="Liberation Sans, Arial, sans-serif"><title>Three-class and binary Fleiss kappa. n=100: 0.2629 and 0.5011. n=300: 0.5482 and 0.6678.</title>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 516 144" role="img" aria-label="Three-class and binary Fleiss kappa. n=100: 0.2629 and 0.5011. n=300: 0.5482 and 0.6678. n=600: 0.6113 and 0.6933." font-family="Liberation Sans, Arial, sans-serif"><title>Three-class and binary Fleiss kappa across n=100, n=300, and n=600.</title>
 <rect x="99.6" y="4.6" width="6.8" height="6.8" fill="#43596A"/>
 <text x="112" y="11" text-anchor="start" font-weight="700" font-size="9" fill="#162B3D">Three-class</text>
 <circle cx="219" cy="8" r="3.6" fill="#006F6B"/>
 <text x="228" y="11" text-anchor="start" font-weight="700" font-size="9" fill="#162B3D">Binary review priority</text>
-<line x1="103" y1="22" x2="103" y2="96" stroke="#DDE6E7" stroke-width="0.65"/>
-<text x="103" y="110" text-anchor="middle" font-weight="400" font-size="8.6" fill="#43596A">0.00</text>
-<line x1="201" y1="22" x2="201" y2="96" stroke="#DDE6E7" stroke-width="0.65"/>
-<text x="201" y="110" text-anchor="middle" font-weight="400" font-size="8.6" fill="#43596A">0.25</text>
-<line x1="299" y1="22" x2="299" y2="96" stroke="#DDE6E7" stroke-width="0.65"/>
-<text x="299" y="110" text-anchor="middle" font-weight="400" font-size="8.6" fill="#43596A">0.50</text>
-<line x1="397" y1="22" x2="397" y2="96" stroke="#DDE6E7" stroke-width="0.65"/>
-<text x="397" y="110" text-anchor="middle" font-weight="400" font-size="8.6" fill="#43596A">0.75</text>
-<line x1="495" y1="22" x2="495" y2="96" stroke="#DDE6E7" stroke-width="0.65"/>
-<text x="495" y="110" text-anchor="middle" font-weight="400" font-size="8.6" fill="#43596A">1.00</text>
-<text x="0" y="49" text-anchor="start" font-weight="700" font-size="10" fill="#162B3D">n = 100</text>
-<line x1="103" y1="46" x2="495" y2="46" stroke="#B9C9CD" stroke-width="0.55"/>
-<line x1="206.0568" y1="46" x2="299.4312" y2="46" stroke="#43596A" stroke-width="1.2"/>
-<rect x="202.45680000000002" y="42.4" width="7.2" height="7.2" fill="#43596A"/>
-<text x="206.0568" y="38" text-anchor="middle" font-weight="700" font-size="9" fill="#43596A">0.2629</text>
-<circle cx="299.4312" cy="46" r="3.6" fill="#006F6B"/>
-<text x="299.4312" y="38" text-anchor="middle" font-weight="700" font-size="9" fill="#006F6B">0.5011</text>
-<text x="0" y="88" text-anchor="start" font-weight="700" font-size="10" fill="#162B3D">n = 300</text>
-<line x1="103" y1="85" x2="495" y2="85" stroke="#B9C9CD" stroke-width="0.55"/>
-<line x1="317.8944" y1="85" x2="364.7776" y2="85" stroke="#43596A" stroke-width="1.2"/>
-<rect x="314.2944" y="81.4" width="7.2" height="7.2" fill="#43596A"/>
-<text x="317.8944" y="77" text-anchor="middle" font-weight="700" font-size="9" fill="#43596A">0.5482</text>
-<circle cx="364.7776" cy="85" r="3.6" fill="#006F6B"/>
-<text x="364.7776" y="77" text-anchor="middle" font-weight="700" font-size="9" fill="#006F6B">0.6678</text></svg><figcaption><strong>Figure 2. Fleiss’ κ by label scheme.</strong> Lines connect statistics computed under different label definitions for the same sample. The axis shows the nonnegative range. The two samples need not be independent.</figcaption></figure>
-<div class="tab"><div class="caption"><strong>Table 2. Majority labels.</strong> Brackets give reported 95% intervals for item proportions. The unanimous column concerns review_worthy only. A dash denotes an unreported value.</div><table aria-label="Table 2. Majority labels. Brackets give reported 95% intervals for item proportions. The unanimous column concerns review_worthy only. A dash denotes an unreported value."><thead><tr><th>Sample</th><th>Majority review_worthy</th><th>Unanimous 3/3</th><th>Majority apparently_benign</th></tr></thead><tbody><tr><td>n = 100</td><td>3.0% [1.0–8.5%]</td><td>—</td><td>64.0% [54.2–72.7%]</td></tr><tr><td>n = 300</td><td>12/300 · 4.0% [2.3–6.9%]</td><td>8/300 · 2.7%</td><td>275/300 · 91.7% [88.0–94.3%]</td></tr></tbody></table></div>
+<line x1="103" y1="22" x2="103" y2="122" stroke="#DDE6E7" stroke-width="0.65"/>
+<text x="103" y="136" text-anchor="middle" font-weight="400" font-size="8.6" fill="#43596A">0.00</text>
+<line x1="201" y1="22" x2="201" y2="122" stroke="#DDE6E7" stroke-width="0.65"/>
+<text x="201" y="136" text-anchor="middle" font-weight="400" font-size="8.6" fill="#43596A">0.25</text>
+<line x1="299" y1="22" x2="299" y2="122" stroke="#DDE6E7" stroke-width="0.65"/>
+<text x="299" y="136" text-anchor="middle" font-weight="400" font-size="8.6" fill="#43596A">0.50</text>
+<line x1="397" y1="22" x2="397" y2="122" stroke="#DDE6E7" stroke-width="0.65"/>
+<text x="397" y="136" text-anchor="middle" font-weight="400" font-size="8.6" fill="#43596A">0.75</text>
+<line x1="495" y1="22" x2="495" y2="122" stroke="#DDE6E7" stroke-width="0.65"/>
+<text x="495" y="136" text-anchor="middle" font-weight="400" font-size="8.6" fill="#43596A">1.00</text>
+<text x="0" y="45" text-anchor="start" font-weight="700" font-size="10" fill="#162B3D">n = 100</text>
+<line x1="103" y1="42" x2="495" y2="42" stroke="#B9C9CD" stroke-width="0.55"/>
+<line x1="206.0568" y1="42" x2="299.4312" y2="42" stroke="#43596A" stroke-width="1.2"/>
+<rect x="202.4568" y="38.4" width="7.2" height="7.2" fill="#43596A"/>
+<text x="206.0568" y="34" text-anchor="middle" font-weight="700" font-size="9" fill="#43596A">0.2629</text>
+<circle cx="299.4312" cy="42" r="3.6" fill="#006F6B"/>
+<text x="299.4312" y="34" text-anchor="middle" font-weight="700" font-size="9" fill="#006F6B">0.5011</text>
+<text x="0" y="79" text-anchor="start" font-weight="700" font-size="10" fill="#162B3D">n = 300</text>
+<line x1="103" y1="76" x2="495" y2="76" stroke="#B9C9CD" stroke-width="0.55"/>
+<line x1="317.8944" y1="76" x2="364.7776" y2="76" stroke="#43596A" stroke-width="1.2"/>
+<rect x="314.2944" y="72.4" width="7.2" height="7.2" fill="#43596A"/>
+<text x="317.8944" y="68" text-anchor="middle" font-weight="700" font-size="9" fill="#43596A">0.5482</text>
+<circle cx="364.7776" cy="76" r="3.6" fill="#006F6B"/>
+<text x="364.7776" y="68" text-anchor="middle" font-weight="700" font-size="9" fill="#006F6B">0.6678</text>
+<text x="0" y="113" text-anchor="start" font-weight="700" font-size="10" fill="#162B3D">n = 600</text>
+<line x1="103" y1="110" x2="495" y2="110" stroke="#B9C9CD" stroke-width="0.55"/>
+<line x1="342.6296" y1="110" x2="374.7736" y2="110" stroke="#43596A" stroke-width="1.2"/>
+<rect x="339.0296" y="106.4" width="7.2" height="7.2" fill="#43596A"/>
+<text x="342.6296" y="102" text-anchor="middle" font-weight="700" font-size="9" fill="#43596A">0.6113</text>
+<circle cx="374.7736" cy="110" r="3.6" fill="#006F6B"/>
+<text x="374.7736" y="102" text-anchor="middle" font-weight="700" font-size="9" fill="#006F6B">0.6933</text></svg><figcaption><strong>Figure 2. Fleiss’ κ by label scheme.</strong> Lines connect statistics computed under different label definitions for the same sample. The n = 600 sample adds 300 disjoint stratified cases to n = 300 (1,800/1,800 clean judgments).</figcaption></figure>
+<div class="tab"><div class="caption"><strong>Table 2. Majority labels.</strong> Brackets give reported 95% intervals for item proportions. The unanimous column concerns review_worthy only. A dash denotes an unreported value.</div><table aria-label="Table 2. Majority labels."><thead><tr><th>Sample</th><th>Majority review_worthy</th><th>Unanimous 3/3</th><th>Majority apparently_benign</th></tr></thead><tbody><tr><td>n = 100</td><td>3.0% [1.0–8.5%]</td><td>—</td><td>64.0% [54.2–72.7%]</td></tr><tr><td>n = 300</td><td>12/300 · 4.0% [2.3–6.9%]</td><td>8/300 · 2.7%</td><td>275/300 · 91.7% [88.0–94.3%]</td></tr><tr><td>n = 600</td><td>26/600 · 4.3% [3.0–6.3%]</td><td>16/600 · 2.7%</td><td>534/600 · 89.0% [86.2–91.3%]</td></tr></tbody></table></div>
 <div class="cols"><div><h3>3.3   Reading a majority</h3>
-<p>For n = 300, 12 items received a majority recommendation for further review. Of those, 8 received all three votes. Using unanimity as a routing rule would narrow the queue. The records do not show whether that choice would exclude a genuine vulnerability.</p>
+<p>For n = 600, 26 items received a majority recommendation for further review (16 unanimous 3/3), with 3-class Fleiss’ κ = 0.6113 and binary κ = 0.6933. High-signal rules included remote-shell (9/9, 100.0%), container-escape (3/4, 75.0%), and exfiltration (5/15, 33.3%), whereas dynamic-execution (1/85, 1.2%), unreviewed-type (0/80), and private-files (0/71) dominated noise.</p>
 <p>The apparently_benign shares rule out a simple expansion with all earlier labels fixed. The smaller sample already contains more items outside that majority than the entire larger sample does.</p></div><div><h3>3.4   Agreement and correctness</h3>
 <p>Models can rely on the same superficial cue, overlook the same context, or share training material. Prior work documents systematic biases in model-based judging [5]. In this setting a unanimous vote could still be wrong about where a value travels.</p>
 <p>Although both κ values are higher in the larger sample, a change in item mix could account for the difference. Neither sample yields human-expert precision, a confirmed benign rate, or the prevalence of exploitable defects.</p></div></div>
@@ -189,12 +196,12 @@ main{width:auto}article{margin:0;box-shadow:none;break-after:page}article:last-c
 </div><footer><span>Chosun University &nbsp; / &nbsp; Empirical security research</span><b>4 &nbsp;/&nbsp; 6</b></footer></article>
 <article aria-label="Page 5"><header><span>D. KIM &nbsp; / &nbsp; STATIC-FIRST SECURITY AUDITING</span><span>ADVERSARIAL HARDENING</span></header><div class="content">
 <h2><span>5</span>From confirmed defects to paired checks</h2>
-<div class="cols"><div><h3>5.1   Wave 1 audit</h3>
-<p>The project used a dual-key red-team audit. The hunter, gpt-6.3-astra, proposed defects. The verifier, gpt-6.2-sol, assessed the candidates. The audit recorded 12/12 HTTP 200 responses and 126,043 tokens. These are execution records. A successful request alone says nothing about a finding’s validity.</p>
-<p>The project reported 32/32 confirmed bugs, comprising 25 HIGH, 6 MEDIUM and 1 LOW, with 0 FP in the submitted set. The report records patches, regression tests and green continuous integration (CI) across the four components.</p></div><div><h3>5.2   Interpreting confirmation</h3>
+<div class="cols"><div><h3>5.1   Dual-key audits (Waves 1–3)</h3>
+<p>The project used a dual-key red-team audit (hunter: gpt-6.3-astra; verifier: gpt-6.2-sol). Wave 1 confirmed 32 defects (12/12 HTTP 200, 126,043 tokens), Wave 2 confirmed 43 defects (18/18 HTTP 200, 210,757 tokens), Wave 3 confirmed 34 defects (128,051 tokens), and Wave 3b confirmed 35 defects (14/14 HTTP 200, 100,507 tokens) — 144 total confirmed defects (565,358 tokens, 0 rejected false positives among submitted candidates).</p>
+<p>All confirmed defects in public repos and local MIT tools were patched with TDD regressions; 45 confirmed findings in live Oracle bot/radar modules were documented read-only without changing production bot containers.</p></div><div><h3>5.2   Interpreting confirmation</h3>
 <p>The denominator is the set of candidates that entered verification. It omits any defect never proposed by the hunter. The verifier’s assessment may also depend on the framing of the initial report. The audit supplies neither a count of undiscovered bugs nor an estimate of independent human agreement.</p>
 <p>The reported 0 FP concerns candidate confirmation. The holdout FPR concerns benign inputs evaluated by a detector. Treating them as competing estimates would mix two different decisions and two different sampling processes.</p></div></div>
-<div class="tab"><div class="caption"><strong>Table 4. Project-reported Wave 1 CI status.</strong> Test counts retain the project’s original notation. The last column identifies the corresponding boundary in the companion suite.</div><table aria-label="Table 4. Project-reported Wave 1 CI status. Test counts retain the project’s original notation. The last column identifies the corresponding boundary in the companion suite."><thead><tr><th>Component</th><th>CI record</th><th>Policy boundary</th></tr></thead><tbody><tr><td>skill-audit-guard</td><td>387+15</td><td>Python data flow and shell or YAML context</td></tr><tr><td>mcp-runtime-guard</td><td>279</td><td>Message assembly and bounded processing</td></tr><tr><td>agent-audit-kit</td><td>170</td><td>Configuration and destination policy</td></tr><tr><td>mcp-inspector</td><td>84/84</td><td>Browser parsing and launch settings</td></tr></tbody></table></div>
+<div class="tab"><div class="caption"><strong>Table 4. Latest verified CI &amp; test status (Waves 1–3).</strong> All 6 public repositories report green GitHub Actions CI.</div><table aria-label="Table 4. Latest verified CI status."><thead><tr><th>Component</th><th>Tests / Commit</th><th>Policy boundary</th></tr></thead><tbody><tr><td>skill-audit-guard</td><td>395+15 (c81e2fa)</td><td>Python AST taint, lock symlinks, prose, discovery, O_EXCL</td></tr><tr><td>mcp-runtime-guard</td><td>283+112 (6dace79)</td><td>Message assembly, path containment, strict wrapper parser</td></tr><tr><td>agent-audit-kit</td><td>175 (388db56)</td><td>Config, destination, fail-closed MAX_FILES, detail cap</td></tr><tr><td>mcp-redteam-bench</td><td>54+9 (34da201)</td><td>Isolated tmp workspaces, strict headers, key normalization</td></tr><tr><td>mcp-guard-action</td><td>130 (f51fffd)</td><td>Drift lock, WHATWG IMDS, uvx pinning, safe reporters</td></tr><tr><td>mcp-inspector</td><td>84/84 (299a834)</td><td>Browser parsing and launch settings</td></tr></tbody></table></div>
 <div class="cols"><div><h3>5.3   Companion benchmark design</h3>
 <p>The accompanying mcp-redteam-bench v2.2.0 suite contains 30 positive scenarios paired with 30 hard benign controls. These are inert policy facts. A pair holds the tool, surface and surrounding facts fixed and changes one decision-relevant value. The same IDNA policy appears in both configuration front ends.</p>
 <p>Consider the object-alias pair. Both cases describe a write to a dictionary followed by an outgoing report. The report reads either the modified dictionary or a separate public one. This comparison asks whether a policy uses object identity instead of merely reacting to the presence of a sensitive write.</p>

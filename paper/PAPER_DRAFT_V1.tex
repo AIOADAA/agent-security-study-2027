@@ -44,7 +44,7 @@
 \color{ink}
 
 \startpage{RESEARCH DRAFT}
-{\centering{\bfseries\fs{21.8}{24}\addfontfeatures{LetterSpace=-0.65}Static-First Security Auditing for AI Agent Skills\\and MCP Transports: Longitudinal Measurements,\\Multi-Model Agreement, and Adversarial Hardening\par}\vskip 10bp{\sffamily\bfseries\fs{11}{14}Dohyeon Kim\par}\vskip 1bp{\color{slate}\sffamily\fs{9.3}{13}Dept. of Information Security, Chosun University, AIOADAA\par}}\vskip 12bp\ruleline{hair}{0.6}\vskip 8bp{\fs{10.6}{13.3}{\color{teal}\sffamily\bfseries\fs{9}{11}Abstract.}\enspace A security scanner can pass every regression case and still miss most attacks on an untuned test set. We examine that gap in audits of AI agent skills and Model Context Protocol (MCP) transports. Across 1,340 units from 8 public repositories, security BLOCK decisions fell from 208 to 179 over three releases. In a stratified blind review of 300 items, three language models assigned a majority review-worthy label to 12 items. Binary agreement reached Fleiss’ \ensuremath{\kappa} = 0.6678. The core regression harness recorded 100.0\% recall, while the blind holdout yielded 24.0\% recall and a 10.0\% false-positive rate. These results support using the tools to prioritize inspection. They leave the safety of unflagged inputs unresolved.\par}\vskip 8bp\ruleline{hair}{0.6}\vskip 10bp
+{\centering{\bfseries\fs{21.8}{24}\addfontfeatures{LetterSpace=-0.65}Static-First Security Auditing for AI Agent Skills\\and MCP Transports: Longitudinal Measurements,\\Multi-Model Agreement, and Adversarial Hardening\par}\vskip 10bp{\sffamily\bfseries\fs{11}{14}Dohyeon Kim\par}\vskip 1bp{\color{slate}\sffamily\fs{9.3}{13}Dept. of Information Security, Chosun University, AIOADAA\par}}\vskip 12bp\ruleline{hair}{0.6}\vskip 8bp{\fs{10.6}{13.3}{\color{teal}\sffamily\bfseries\fs{9}{11}Abstract.}\enspace A security scanner can pass every regression case and still miss most attacks on an untuned test set. We examine that gap in audits of AI agent skills and Model Context Protocol (MCP) transports. Across 1,340 units from 8 public repositories, security BLOCK decisions fell from 208 to 179 over three releases. In an expanded stratified blind review of 600 items (1,800 judgments, 0 errors), three language models assigned a majority review-worthy label to 26 items (4.3\%, Wilson 95\% CI [3.0--6.3\%]), reaching 3-class Fleiss’ \ensuremath{\kappa} = 0.6113 and binary \ensuremath{\kappa} = 0.6933. Across three dual-key adversarial code-audit waves (including Wave 3b), 144 confirmed defects (0 rejected false positives among submitted candidates) drove patches, regression tests, and a read-only production backlog. The core regression harness recorded 100.0\% recall, while the blind holdout yielded 24.0\% recall and a 10.0\% false-positive rate. These results support using the tools to prioritize inspection while leaving unflagged inputs unresolved.\par}\vskip 8bp\ruleline{hair}{0.6}\vskip 10bp
 \leftcol
 {\color{teal}\sffamily\bfseries\fs{10.6}{13}1   Introduction\strut\par}\vskip 3bp
 \para{A maintainer sees an alert about a skill that reads process settings. The operational question is where those values go. A count in a local diagnostic and a copy sent outside the process can share the same source expression. At a transport boundary, the analogous question is which parts of a message belong together.}
@@ -125,7 +125,7 @@ Wave 1 audit & Submitted bug candidate & Did the verification stage confirm the 
 \sectiontitle{3}{What the model reviewers agreed on}
 \leftcol
 {\color{teal}\sffamily\bfseries\fs{10.6}{13}3.1   Review protocol\strut\par}\vskip 3bp
-\para{In the stratified blind review, three language models judged each sampled item. The n = 100 sample spanned 35 rules and yielded 300 judgments. For n = 300, all 900/900 judgments were recorded cleanly, with 0 errors. Completion measures whether a response was obtained in the expected form.}
+\para{In the stratified blind review, three language models judged each sampled item. The n = 100 sample spanned 35 rules (300 judgments), n = 300 recorded 900/900 clean judgments, and the disjoint-expanded n = 600 sample recorded 1,800/1,800 clean judgments with 0 API errors. Completion measures whether a response was obtained in the expected form.}
 \para{We retain two recorded labels verbatim, \textbf{review\_worthy} and \textbf{apparently\_benign}. A majority requires at least two agreeing votes. The unanimous count requires all three. We leave the unreported remainder of the three-class distribution unspecified.}
 \nextcol
 {\color{teal}\sffamily\bfseries\fs{10.6}{13}3.2   Agreement statistic\strut\par}\vskip 3bp
@@ -154,22 +154,30 @@ Wave 1 audit & Submitted bug candidate & Did the verification stage confirm the 
 \node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (206.0568,38) {0.2629};
 \fill[teal] (299.4312,46) circle[radius=3.6bp];
 \node[anchor=base,text=teal,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (299.4312,38) {0.5011};
-\node[anchor=base west,text=ink,inner sep=0pt,font={\sffamily\bfseries\fs{10}{11}}] at (0,88) {n = 300};
-\draw[hair,line width=0.55bp] (103,85) -- (495,85);
-\draw[slate,line width=1.2bp] (317.8944,85) -- (364.7776,85);
-\fill[slate] (314.2944,81.4) rectangle (321.49440000000004,88.6);
-\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (317.8944,77) {0.5482};
-\fill[teal] (364.7776,85) circle[radius=3.6bp];
-\node[anchor=base,text=teal,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (364.7776,77) {0.6678};
-\end{tikzpicture}\par\vskip 4bp\capline{\textbf{Figure 2. Fleiss’ \ensuremath{\kappa} by label scheme.} Lines connect statistics computed under different label definitions for the same sample. The axis shows the nonnegative range. The two samples need not be independent.}\vskip 9bp
+\node[anchor=base west,text=ink,inner sep=0pt,font={\sffamily\bfseries\fs{10}{11}}] at (0,78) {n = 300};
+\draw[hair,line width=0.55bp] (103,75) -- (495,75);
+\draw[slate,line width=1.2bp] (317.8944,75) -- (364.7776,75);
+\fill[slate] (314.2944,71.4) rectangle (321.49440000000004,78.6);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (317.8944,67) {0.5482};
+\fill[teal] (364.7776,75) circle[radius=3.6bp];
+\node[anchor=base,text=teal,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (364.7776,67) {0.6678};
+\node[anchor=base west,text=ink,inner sep=0pt,font={\sffamily\bfseries\fs{10}{11}}] at (0,104) {n = 600};
+\draw[hair,line width=0.55bp] (103,101) -- (495,101);
+\draw[slate,line width=1.2bp] (342.6296,101) -- (374.7736,101);
+\fill[slate] (339.0296,97.4) rectangle (346.2296,104.6);
+\node[anchor=base,text=slate,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (342.6296,93) {0.6113};
+\fill[teal] (374.7736,101) circle[radius=3.6bp];
+\node[anchor=base,text=teal,inner sep=0pt,font={\sffamily\bfseries\fs{9}{11}}] at (374.7736,93) {0.6933};
+\end{tikzpicture}\par\vskip 4bp\capline{\textbf{Figure 2. Fleiss’ \ensuremath{\kappa} by label scheme.} Lines connect statistics computed under different label definitions for the same sample. The n = 600 sample adds 300 disjoint stratified cases to n = 300 (1,800/1,800 clean judgments).}\vskip 9bp
 \par\vskip 7bp\capline{\textbf{Table 2. Majority labels.} Brackets give reported 95\% intervals for item proportions. The unanimous column concerns review\_worthy only. A dash denotes an unreported value.}\vskip 4bp
 {\sffamily\fs{9.3}{12}\renewcommand{\arraystretch}{1.53}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll}\toprule
 {\bfseries\fs{8.8}{12}Sample} & {\bfseries\fs{8.8}{12}Majority review\_worthy} & {\bfseries\fs{8.8}{12}Unanimous 3/3} & {\bfseries\fs{8.8}{12}Majority apparently\_benign} \\\midrule
 n = 100 & 3.0\% [1.0–8.5\%] & — & 64.0\% [54.2–72.7\%] \\\specialrule{.28bp}{0bp}{0bp}
-n = 300 & 12/300 · 4.0\% [2.3–6.9\%] & 8/300 · 2.7\% & 275/300 · 91.7\% [88.0–94.3\%] \\\bottomrule\end{tabular*}\par}\vskip 9bp
+n = 300 & 12/300 · 4.0\% [2.3–6.9\%] & 8/300 · 2.7\% & 275/300 · 91.7\% [88.0–94.3\%] \\\specialrule{.28bp}{0bp}{0bp}
+n = 600 & 26/600 · 4.3\% [3.0–6.3\%] & 16/600 · 2.7\% & 534/600 · 89.0\% [86.2–91.3\%] \\\bottomrule\end{tabular*}\par}\vskip 9bp
 \leftcol
 {\color{teal}\sffamily\bfseries\fs{10.6}{13}3.3   Reading a majority\strut\par}\vskip 3bp
-\para{For n = 300, 12 items received a majority recommendation for further review. Of those, 8 received all three votes. Using unanimity as a routing rule would narrow the queue. The records do not show whether that choice would exclude a genuine vulnerability.}
+\para{For n = 600, 26 items received a majority recommendation for further review (16 unanimous 3/3), with 3-class Fleiss’ \ensuremath{\kappa} = 0.6113 and binary \ensuremath{\kappa} = 0.6933. High-signal rules included remote-shell (9/9, 100.0\%), container-escape (3/4, 75.0\%), and exfiltration (5/15, 33.3\%), while dynamic-execution (1/85, 1.2\%), unreviewed-type (0/80), and private-files (0/71) dominated noise. Using unanimity as a routing rule would narrow the queue, though records do not show whether that excludes a genuine vulnerability.}
 \para{The apparently\_benign shares rule out a simple expansion with all earlier labels fixed. The smaller sample already contains more items outside that majority than the entire larger sample does.}
 \nextcol
 {\color{teal}\sffamily\bfseries\fs{10.6}{13}3.4   Agreement and correctness\strut\par}\vskip 3bp
@@ -241,7 +249,7 @@ agent-audit-kit & AAK & v2.0.0 & 0.0\% \\\bottomrule\end{tabular*}\par}\vskip 9b
 \leftcol
 {\color{teal}\sffamily\bfseries\fs{10.6}{13}5.1   Wave 1 audit\strut\par}\vskip 3bp
 \para{The project used a dual-key red-team audit. The hunter, gpt-6.3-astra, proposed defects. The verifier, gpt-6.2-sol, assessed the candidates. The audit recorded 12/12 HTTP 200 responses and 126,043 tokens. These are execution records. A successful request alone says nothing about a finding’s validity.}
-\para{The project reported 32/32 confirmed bugs, comprising 25 HIGH, 6 MEDIUM and 1 LOW, with 0 FP in the submitted set. The report records patches, regression tests and green continuous integration (CI) across the four components.}
+\para{Across Waves 1--3b of dual-key adversarial code audits (hunter: gpt-6.3-astra; verifier: gpt-6.2-sol), the project logged 32 confirmed bugs in Wave 1 (12/12 HTTP 200, 126,043 tokens), 43 in Wave 2 (18/18 HTTP 200, 210,757 tokens), 34 in Wave 3 (128,051 tokens), and 35 in Wave 3b (14/14 HTTP 200, 100,507 tokens) — 144 confirmed defects total (565,358 tokens, 0 rejected false positives among submitted candidates). Public-repo and local MIT-tool findings were patched with regression tests; Oracle bot/radar findings (45 total) were logged read-only without changing live bot containers.}
 \nextcol
 {\color{teal}\sffamily\bfseries\fs{10.6}{13}5.2   Interpreting confirmation\strut\par}\vskip 3bp
 \para{The denominator is the set of candidates that entered verification. It omits any defect never proposed by the hunter. The verifier’s assessment may also depend on the framing of the initial report. The audit supplies neither a count of undiscovered bugs nor an estimate of independent human agreement.}
@@ -250,10 +258,12 @@ agent-audit-kit & AAK & v2.0.0 & 0.0\% \\\bottomrule\end{tabular*}\par}\vskip 9b
 \par\vskip 7bp\capline{\textbf{Table 4. Project-reported Wave 1 CI status.} Test counts retain the project’s original notation. The last column identifies the corresponding boundary in the companion suite.}\vskip 4bp
 {\sffamily\fs{9.3}{12}\renewcommand{\arraystretch}{1.53}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll}\toprule
 {\bfseries\fs{8.8}{12}Component} & {\bfseries\fs{8.8}{12}CI record} & {\bfseries\fs{8.8}{12}Policy boundary} \\\midrule
-skill-audit-guard & 387+15 & Python data flow and shell or YAML context \\\specialrule{.28bp}{0bp}{0bp}
-mcp-runtime-guard & 279 & Message assembly and bounded processing \\\specialrule{.28bp}{0bp}{0bp}
-agent-audit-kit & 170 & Configuration and destination policy \\\specialrule{.28bp}{0bp}{0bp}
-mcp-inspector & 84/84 & Browser parsing and launch settings \\\bottomrule\end{tabular*}\par}\vskip 9bp
+skill-audit-guard & 395+15 (c81e2fa) & Python AST taint, lock symlinks, prose, discovery, O\_EXCL \\\specialrule{.28bp}{0bp}{0bp}
+mcp-runtime-guard & 283+112 (6dace79) & Message assembly, path containment, strict wrapper parser \\\specialrule{.28bp}{0bp}{0bp}
+agent-audit-kit & 175 (388db56) & Config, destination, fail-closed MAX\_FILES, detail cap \\\specialrule{.28bp}{0bp}{0bp}
+mcp-redteam-bench & 54+9 (34da201) & Isolated tmp workspaces, strict headers, key normalization \\\specialrule{.28bp}{0bp}{0bp}
+mcp-guard-action & 130 (f51fffd) & Drift lock, WHATWG IMDS, uvx pinning, safe reporters \\\specialrule{.28bp}{0bp}{0bp}
+mcp-inspector & 84/84 (299a834) & Browser parsing and launch settings \\\bottomrule\end{tabular*}\par}\vskip 9bp
 \leftcol
 {\color{teal}\sffamily\bfseries\fs{10.6}{13}5.3   Companion benchmark design\strut\par}\vskip 3bp
 \para{The accompanying mcp-redteam-bench v2.2.0 suite contains 30 positive scenarios paired with 30 hard benign controls. These are inert policy facts. A pair holds the tool, surface and surrounding facts fixed and changes one decision-relevant value. The same IDNA policy appears in both configuration front ends.}
