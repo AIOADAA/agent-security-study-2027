@@ -1,0 +1,117 @@
+{
+  "scanner_version": "4.6.0",
+  "rules_count": 74,
+  "repos_scanned": 8,
+  "units_scanned": 1340,
+  "files_scanned": 0,
+  "scan_errors": 0,
+  "total_findings": 11500,
+  "hygiene_findings": 9549,
+  "security_findings": 1951,
+  "default_verdicts": {
+    "BLOCK": 1040,
+    "WARN": 289,
+    "PASS": 11
+  },
+  "security_only_verdicts": {
+    "BLOCK": 179,
+    "PASS": 1111,
+    "WARN": 50
+  },
+  "new_v460_rule_hits": {
+    "SAG-TAINT-001": 1,
+    "SAG-TAINT-002": 0,
+    "SAG-TAINT-003": 0,
+    "SR-09": 5
+  },
+  "by_repo": [
+    {
+      "repo": "obra/superpowers",
+      "units": 15,
+      "files": 0,
+      "default_pass": 0,
+      "default_warn": 11,
+      "default_block": 4,
+      "security_block_units": 2,
+      "security_findings": 14,
+      "unique_security_findings": 14
+    },
+    {
+      "repo": "anthropics/skills",
+      "units": 20,
+      "files": 0,
+      "default_pass": 5,
+      "default_warn": 3,
+      "default_block": 12,
+      "security_block_units": 7,
+      "security_findings": 414,
+      "unique_security_findings": 336
+    },
+    {
+      "repo": "modelcontextprotocol/servers",
+      "units": 18,
+      "files": 0,
+      "default_pass": 0,
+      "default_warn": 3,
+      "default_block": 15,
+      "security_block_units": 10,
+      "security_findings": 92,
+      "unique_security_findings": 76
+    },
+    {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "units": 400,
+      "files": 0,
+      "default_pass": 3,
+      "default_warn": 16,
+      "default_block": 381,
+      "security_block_units": 6,
+      "security_findings": 63,
+      "unique_security_findings": 63
+    },
+    {
+      "repo": "wshobson/agents",
+      "units": 186,
+      "files": 0,
+      "default_pass": 0,
+      "default_warn": 82,
+      "default_block": 104,
+      "security_block_units": 55,
+      "security_findings": 147,
+      "unique_security_findings": 143
+    },
+    {
+      "repo": "github/awesome-copilot",
+      "units": 400,
+      "files": 0,
+      "default_pass": 2,
+      "default_warn": 169,
+      "default_block": 229,
+      "security_block_units": 77,
+      "security_findings": 802,
+      "unique_security_findings": 763
+    },
+    {
+      "repo": "PatrickJS/awesome-cursorrules",
+      "units": 257,
+      "files": 0,
+      "default_pass": 0,
+      "default_warn": 0,
+      "default_block": 257,
+      "security_block_units": 0,
+      "security_findings": 0,
+      "unique_security_findings": 0
+    },
+    {
+      "repo": "openai/skills",
+      "units": 44,
+      "files": 0,
+      "default_pass": 1,
+      "default_warn": 5,
+      "default_block": 38,
+      "security_block_units": 22,
+      "security_findings": 419,
+      "unique_security_findings": 369
+    }
+  ]
+}

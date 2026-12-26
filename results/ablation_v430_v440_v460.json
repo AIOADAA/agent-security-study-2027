@@ -1,0 +1,26 @@
+{
+  "v4.3.0": {
+    "total_findings": 11191,
+    "security_findings": 2010,
+    "security_block_units": 208,
+    "default_pass": 11
+  },
+  "v4.4.0": {
+    "total_findings": 11147,
+    "security_findings": 1966,
+    "security_block_units": 199,
+    "default_pass": 11
+  },
+  "v4.6.0": {
+    "total_findings": 11500,
+    "security_findings": 1951,
+    "security_block_units": 179,
+    "default_pass": 11,
+    "new_v460_rule_hits": {
+      "SAG-TAINT-001": 1,
+      "SAG-TAINT-002": 0,
+      "SAG-TAINT-003": 0,
+      "SR-09": 5
+    }
+  }
+}

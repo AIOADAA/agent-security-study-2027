@@ -183,3 +183,31 @@ To test whether the purposive `n=30` agreement generalizes across broader rule c
 **Key takeaway:** Expanding from `n=30` to stratified `n=100` exposes substantial calibration divergence on `uncertain` vs `apparently_benign` (`gpt-6.2-sol` assigns `75 benign / 10 review_worthy / 15 uncertain`, whereas `gpt-6.3-astra` and `gpt-6.1-terra` assign `59 benign / 3–4 review_worthy / 37–38 uncertain`), dropping 3-class Fleiss' κ to `0.2629` while binary `review_worthy` agreement stays high (`92–99%`). Human ground-truth adjudication remains essential before claiming precision or retiring rules.
 
 > **Validity disclaimer:** LLM-assisted 3-model blind triage is **not** human ground truth and reflects model calibration sensitivity under short 3-line snippet context.
+
+
+## 11. Longitudinal Ablation (`v4.3.0 → v4.4.0 → v4.6.0`) & `n=300` Three-Model Stratified Blind Review (`900` Judgments)
+
+Re-scanning the exact same 8 cached flagship repositories (`1,340` units, `884k+` stars) with **`skill-audit-guard v4.6.0`** (`74` rules) quantifies longitudinal calibration alongside new AST taint and shell-obfuscation rules:
+
+| Version | Total Findings | Security Findings | Security `BLOCK` Units | Default `PASS` |
+|---|---:|---:|---:|---:|
+| `v4.3.0` (`70` rules) | `11,191` | `2,010` | `208` (`15.5%`) | `11` |
+| `v4.4.0` (`70` rules) | `11,147` | `1,966` | `199` (`14.9%`) | `11` |
+| **`v4.6.0` (`74` rules)** | **`11,500`** | **`1,951` (`-2.9%`)** | **`179` (`13.4%`, `-13.9%` vs v4.3.0)** | **`11`** |
+
+New `v4.6.0` detections in the wild: **`SAG-TAINT-001` = `1`**, **`SR-09` = `5`** (`SAG-TAINT-002` = `0`, `SAG-TAINT-003` = `0`).
+
+### `n=300` Blind Three-Model Agreement (`0` API Errors, `seed=20261226`, `37` Rules)
+
+Triaging a stratified sample of `n=300` unique non-hygiene security findings (from `1,765` candidates) blindly across `gpt-6.3-astra`, `gpt-6.2-sol`, and `gpt-6.1-terra` (`900` clean judgments; zero retries on `ReadTimeout`; full details in `results/INTER_RATER_AGREEMENT_300.md`):
+
+- **3-Class Fleiss' κ:** **`0.5482`** (`P̄ = 0.9089`, `P_e = 0.7983` — moderate agreement)
+- **Binary `review_worthy` Fleiss' κ:** **`0.6678`** (`P̄ = 0.9711`, `P_e = 0.9130` — substantial agreement)
+- **Majority Consensus (Wilson 95% CI):**
+  - `apparently_benign`: **`275/300` (`91.7%`, `[0.880, 0.943]`)**
+  - `review_worthy`: **`12/300` (`4.0%`, `[0.023, 0.069]`)** (unanimous `3/3`: `8/300 = 2.7%`)
+  - `uncertain`: **`13/300` (`4.3%`, `[0.025, 0.073]`)**
+  - `no_majority`: **`0/300` (`0.0%`)**
+- **Highest-signal rule (`n ≥ 5`):** `process-input-review` (`2/7 = 28.6%` `review_worthy`), `recursive-delete` (`1/13 = 7.7%`), `dynamic-execution` (`1/49 = 2.0%`), whereas `unreviewed-type` (`0/46`), `private-files` (`0/39`), `unlocked-dependency` (`0/22`), `credential-access` (`0/19`), and `hardcoded-secret` (`0/12`) yielded `0%` majority `review_worthy` on 3-line snippets.
+
+> **Methodological note:** Expanding from `n=100` (`κ=0.2629 / bin 0.5011`) to `n=300` (`κ=0.5482 / bin 0.6678`) tightens confidence intervals and confirms substantial inter-model agreement on triage priority. All 3 judges remain LLM-assisted raters from one provider family — **not** human ground truth.
