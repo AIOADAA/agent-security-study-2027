@@ -54,16 +54,56 @@
       "bytes": 39176
     },
     "paper/PAPER_DRAFT_V1.tex": {
-      "sha256": "728d8005550e7df475147b61c5d49dc0711412358e77ea3d640d3f7f7e5bf3a2",
-      "bytes": 35637
+      "sha256": "009d66fd5a63cda6a0e65694af4958acb8a7383206f57939ea41d52aaaf291e3",
+      "bytes": 37219
     },
     "paper/PAPER_DRAFT_V1.html": {
-      "sha256": "e763c894071e47043de50c6cfe631a69c8c2bc576be7744891c8b1249d738d76",
-      "bytes": 39025
+      "sha256": "309f56aef00685dfae859dbaec18fe1f1508131f55c0fa05448b22c317b0061a",
+      "bytes": 40376
     },
     "paper/PAPER_DRAFT_V1.pdf": {
       "sha256": "aa529942d8dc35d2ec42fef40c20a90f5796a5942edba9a26b4d098d5f023df1",
       "bytes": 247932
+    },
+    "results/summary_v470.json": {
+      "sha256": "9a1a20f38d63796fdd950c50fb0001154dbf1fde9059b900b07fb828b242d947",
+      "bytes": 2345
+    },
+    "results/by_rule_v470.csv": {
+      "sha256": "98f242e5f77e17ffc6847f6101cdf4626d8c8a4e4dc5040e71ac019300676e6d",
+      "bytes": 1134
+    },
+    "results/ablation_v430_v440_v460_v470.json": {
+      "sha256": "8b8128929b2ace807e44fcee104059d8cf90fdd0f6fbfdcec2bb08783577a830",
+      "bytes": 569
+    },
+    "results/blind_review_v470_300.jsonl": {
+      "sha256": "9a3c1b30a10392fb521aa9642a7e5b8155d8b3439c675476d9cb440636aa4185",
+      "bytes": 93611
+    },
+    "results/blind_review_v470_300_key.json": {
+      "sha256": "243addf7316a38793df59984202496d9d56c2d9f445b44e1ea7374ca26357e0b",
+      "bytes": 83412
+    },
+    "results/blind_review_v470_300_gpt63astra.jsonl": {
+      "sha256": "6274e7acb58eb52321a3bb1a03753964430e28fbeb944a144bec214108b042ac",
+      "bytes": 66047
+    },
+    "results/blind_review_v470_300_gpt62sol.jsonl": {
+      "sha256": "74e08fc5974c912fc3ad1e48c7786256e290e449f00500aaeb15eaa19f96119b",
+      "bytes": 62559
+    },
+    "results/blind_review_v470_300_gpt61terra.jsonl": {
+      "sha256": "3a342f1500398d9994fb12db87b79871e2e0c6822bcb52f796dc9a09879237dc",
+      "bytes": 56089
+    },
+    "results/inter_rater_kappa_v470_300.json": {
+      "sha256": "9272a1c833b898f8e4f47efbf15efa1e77c607ecfcd2d10be871923525f91ebd",
+      "bytes": 14534
+    },
+    "results/INTER_RATER_AGREEMENT_V470_300.md": {
+      "sha256": "b476542e594cd304d38aa55fe3369f1d275158f04350d076074d26af6d9ad009",
+      "bytes": 3478
     }
   }
 }

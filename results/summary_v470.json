@@ -1,0 +1,112 @@
+{
+  "scanner_version": "4.7.0",
+  "total_units": 1340,
+  "total_files": 4060,
+  "scan_errors": 0,
+  "total_findings": 12359,
+  "total_hygiene_findings": 11121,
+  "total_security_findings": 1238,
+  "verdict_counts": {
+    "BLOCK": 1033,
+    "WARN": 293,
+    "PASS": 14
+  },
+  "security_verdict_counts": {
+    "BLOCK": 159,
+    "PASS": 1155,
+    "WARN": 26
+  },
+  "by_repo": [
+    {
+      "repo": "obra/superpowers",
+      "units": 15,
+      "files": 81,
+      "verdicts": {
+        "BLOCK": 4,
+        "WARN": 11
+      },
+      "security_block_units": 2,
+      "security_findings": 13
+    },
+    {
+      "repo": "anthropics/skills",
+      "units": 20,
+      "files": 464,
+      "verdicts": {
+        "WARN": 3,
+        "BLOCK": 12,
+        "PASS": 5
+      },
+      "security_block_units": 7,
+      "security_findings": 130
+    },
+    {
+      "repo": "modelcontextprotocol/servers",
+      "units": 18,
+      "files": 393,
+      "verdicts": {
+        "BLOCK": 15,
+        "WARN": 3
+      },
+      "security_block_units": 10,
+      "security_findings": 47
+    },
+    {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "units": 400,
+      "files": 545,
+      "verdicts": {
+        "BLOCK": 380,
+        "PASS": 3,
+        "WARN": 17
+      },
+      "security_block_units": 5,
+      "security_findings": 21
+    },
+    {
+      "repo": "wshobson/agents",
+      "units": 186,
+      "files": 457,
+      "verdicts": {
+        "BLOCK": 98,
+        "WARN": 88
+      },
+      "security_block_units": 45,
+      "security_findings": 109
+    },
+    {
+      "repo": "github/awesome-copilot",
+      "units": 400,
+      "files": 1340,
+      "verdicts": {
+        "BLOCK": 229,
+        "WARN": 169,
+        "PASS": 2
+      },
+      "security_block_units": 69,
+      "security_findings": 642
+    },
+    {
+      "repo": "PatrickJS/awesome-cursorrules",
+      "units": 257,
+      "files": 0,
+      "verdicts": {
+        "BLOCK": 257
+      },
+      "security_block_units": 0,
+      "security_findings": 0
+    },
+    {
+      "repo": "openai/skills",
+      "units": 44,
+      "files": 780,
+      "verdicts": {
+        "BLOCK": 38,
+        "PASS": 4,
+        "WARN": 2
+      },
+      "security_block_units": 21,
+      "security_findings": 276
+    }
+  ]
+}
