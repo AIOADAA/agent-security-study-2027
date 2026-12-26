@@ -1,0 +1,394 @@
+% Portable IEEE-style conference layout. Build with pdfLaTeX and BibTeX.
+% No external figures, shell escape, custom class or local bibliography style.
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,courier,helvet,amsmath,booktabs,microtype}
+\usepackage[letterpaper,left=0.64in,right=0.64in,top=0.76in,bottom=0.87in,columnsep=0.22in]{geometry}
+\usepackage{xcolor,titlesec,caption,url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Testing AI Agent and MCP Security Guards with Matched Controls},
+ pdfauthor={Dohyeon Kim},pdfsubject={Empirical security evaluation}}
+\urlstyle{same}
+\definecolor{ink}{HTML}{173954}
+\definecolor{accent}{HTML}{14655E}
+\definecolor{quiet}{HTML}{DEE6EC}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\renewcommand{\thetable}{\Roman{table}}
+\titleformat{\section}{\centering\normalfont\large\scshape}{\thesection.}{0.55em}{}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection.}{0.45em}{}
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\captionsetup{hypcap=false}
+\captionsetup[table]{position=top,font=small,labelfont=sc,labelsep=newline,skip=5pt}
+\captionsetup[figure]{font=small,labelfont=bf,name=Fig.,labelsep=period,skip=5pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.2em}
+\pagestyle{empty}
+\raggedbottom
+\newenvironment{evidence}[2]{\par\addvspace{9pt}\noindent
+  \begin{minipage}{\linewidth}\centering\small
+  \captionof{table}{#1}\label{#2}
+  \setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.16}
+}{\end{minipage}\par\addvspace{8pt}}
+\newcommand{\tabnote}[1]{\par\smallskip{\raggedright\footnotesize #1\par}}
+\newcommand{\term}[1]{\texttt{#1}}
+\newcommand{\colbreak}{\newpage}
+\newcommand{\byline}{Dohyeon Kim}
+\begin{document}
+\twocolumn[{
+\begin{center}
+{\fontsize{23}{25}\selectfont Testing AI Agent and MCP Security Guards\\[2pt]with Matched Controls\par}
+\vspace{11pt}
+{\large \byline{} (AIOADAA)\par}
+\vspace{3pt}
+Dept. of Information Security, Chosun University\\
+\url{https://aioadaa.github.io/}
+\end{center}
+\vspace{8pt}
+}]
+\noindent{\small\bfseries\textit{Abstract}---A security guard can flag a risky action and still fail to distinguish it from a legitimate alternative. We study this distinction in an AI agent and Model Context Protocol (MCP) security suite. A blind, zero-tuning evaluation paired 50 positives with 50 matched controls. Following a clean-room upgrade, recall rose from 36.0\% to 42.0\% and the false-positive rate stayed at 26.0\%. The upgraded suite detected 21 positives, but only 8 had an unflagged control. We derive the full distribution of paired decisions from the reported counts. Separately, four scanner releases produced fewer security findings across 1,340 units even as wider file coverage increased domain hygiene alerts. Three models completed 3,600 judgments across two stratified samples. These judgments constitute LLM-assisted proxy triage, not human ground truth. The results show why a release comparison needs both a detection count and an account of what the guard does to similar benign inputs.\par}
+
+\medskip
+\noindent{\small\textit{Index Terms}---AI agents, MCP, matched controls, static analysis, security evaluation.\par}
+\section{Introduction}
+Suppose a guard warns whenever an agent reads a sensitive value. One program sends that value outside the user's environment. Another passes it to a local routine. Both programs can trigger the same warning. Counting the first warning as a detection tells us little about whether the guard can recognize the distinction that matters to the user.
+
+This example motivates our primary question. When a release detects more positives, how often does it also leave the matched control alone? A positive and its control form a single test of discrimination. We count a success only when the guard flags the positive and accepts the control. This definition makes it possible to ask where the extra detections came from without assigning intent to a scanner finding.
+
+The distinction matters for MCP. Servers describe callable tools through names and schemas~\cite{mcpTools}. A client can encounter a tool description, a configuration entry and a message on the wire at different points in one interaction. The evidence available at each point differs. A static check can flag a configuration even when a particular invocation would be harmless.
+
+For a maintainer, the costs of the two mistakes also differ. Missing a risky operation leaves the review queue silent. Flagging both operations fills that queue but leaves the decision to a reviewer. A matched evaluation makes those costs visible even when no one has measured review time.
+
+\colbreak
+\begin{evidence}{What each evaluation can establish}{tab:scope}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Observation & Unit & Measured outcome\\
+\midrule
+Frozen holdout & Matched pair & Joint correctness\\
+Release scan & Scan unit & Policy decision\\
+Blind triage & Sampled item & Model votes\\
+Code audit & Candidate defect & Verifier decision\\
+\bottomrule
+\end{tabular*}
+\end{evidence}
+
+\noindent Two secondary questions put the paired comparison in context. How did the volume of security findings and policy decisions change across releases? How often did a panel of language models select sampled items for further review, and how consistently did those models vote?
+
+The questions refer to different populations. A finding is an emitted signal. A scan unit can attract many signals. A model vote concerns an item selected for review, and a benchmark label describes an expected decision on a test record. Table~\ref{tab:scope} keeps these units separate. In particular, the fraction of warnings a model would review cannot supply the denominator for a false-positive rate.
+
+\subsection{Principal results}
+Of the 50 matched pairs, the baseline separated 5 and the upgrade separated 8. This is a net gain of three successful pairs. Among the other 42 pairs after the upgrade, both members were flagged in 13 and both were accepted in 29. These two failure modes call for different follow-up work. Widening a matching rule could help with missed positives while leaving the first failure mode unresolved.
+
+In the release scan, security findings fell from 1,951 to 1,238 in the last comparison. The majority review rate in the corresponding model samples moved from 4.33\% to 4.83\%. Neither observation determines the correctness of the alerts that disappeared.
+
+\subsection{Contribution}
+We give a reproducible accounting of matched decisions from aggregate results, connect those decisions to changes in detection and false alarms, and identify what remains unknown without record-level transitions. We also separate the evidence from the development audits and the core benchmark from the evidence on the frozen holdout. The distinction is consequential for anyone deciding whether to use a guard as an automatic gate.
+
+\clearpage
+\twocolumn[{
+\begin{evidence}{Engineering snapshot of the eight public MIT-licensed, zero-dependency repositories}{tab:repos}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Repository & Release & Reported checks & Additional evidence\\
+\midrule
+\term{skill-audit-guard} & v4.8.0 & 404 passed + 15 subtests & Ruff 0\\
+\term{mcp-runtime-guard} & v0.6.0 & 286 passed + 112 subtests & Ruff 0\\
+\term{agent-audit-kit} & v2.2.0 & 177 passed & Ruff 0\\
+\term{mcp-redteam-bench} & v2.4.0 & 54 core + 140 \term{bench\_v23} + 97 \term{holdout100\_v24} tests & Core 120/120, F1=1.0\\
+\term{mcp-guard-action} & --- & 132 unittest & Ruff 0\\
+\term{safe-game-compressor} & v1.1.0 & 107 core + 127 profiler & Windows and Ubuntu CI\\
+\term{agent-security-study-2027} & --- & 14 pytest & SHA-256 manifests\\
+\term{AIOADAA.github.io} & --- & 113 Node tests & ---\\
+\bottomrule
+\end{tabular*}
+\tabnote{Seven repositories have green continuous integration (CI). Dashes indicate unreported fields. Tests, subtests and benchmark records have different counting rules. Only the first three repositories form the version triples evaluated on the paired holdout.}
+\end{evidence}
+\vspace{3pt}
+}]
+\section{Study Design}
+\subsection{Scope and threat model}
+We consider an agent that consults tool metadata, reads configuration and exchanges messages with a server. The decision of interest is whether a guard flags the input. We treat the input as potentially untrusted while allowing legitimate inputs to share surface features with risky ones. The evaluation stops at the decision. It cannot tell us whether a person would override it, a tool would execute or a system would suffer harm.
+
+The MCP transport specification defines JSON-RPC messaging over standard I/O and Streamable HTTP. In the latter case it requires servers to validate the Origin header and permits server-sent events~\cite{mcpTransport}. HTTP/1.1 specifies how to determine message body length~\cite{rfc9112}. At the JSON layer, object member names should be unique, and implementations can disagree when names repeat~\cite{rfc8259}. Unicode Technical Standard No.~39 describes ways to identify confusable strings~\cite{uts39}. These specifications explain why context matters. They do not certify the tools evaluated here.
+
+\subsection{Comparison boundary}
+The order of the first three rows in Table~\ref{tab:repos} fixes the order of the versions in each comparison. The three positions identify the static scanner, runtime guard and audit kit, respectively. We use \emph{before} for v4.7.0/v0.5.0/v2.1.0 and \emph{after} for v4.8.0/v0.6.0/v2.2.0. They change together. Attribution to any one component would require holding the others fixed.
+
+The scan sequence ends at v4.7. Its final release is the first component of the baseline triple. No v4.8 scan or v4.8 proxy sample enters the longitudinal comparison.
+
+The benchmark package has its own version history. Its inventory lists 97 holdout tests. Scoring uses 100 records. We keep these units distinct throughout. Likewise, a release label on a development tool cannot substitute for the version label on the dataset used to evaluate it. The same separation applies to CI status, which describes the checks configured for a repository and cannot determine which threats the benchmark represents.
+
+\colbreak
+\subsection{Frozen pairs and outcome definitions}
+The blind holdout, \term{holdout100\_v24}, has 100 records in five families of 20. Each family contributes ten matched pairs. A pair contains one benchmark positive and one matched control. The evaluation kept the holdout untouched under a frozen SHA manifest. The upgrade used a clean-room process with zero tuning on holdout records. We report aggregate results without exposing case material.
+
+For pair $i$, let $p_i$ and $c_i$ equal one when the positive and control, respectively, receive a flag. Both decisions are binary. With $N=50$ pairs, the true-positive count is $\mathrm{TP}=\sum_i p_i$ and the false-positive count is $\mathrm{FP}=\sum_i c_i$. The remaining counts are $\mathrm{FN}=N-\mathrm{TP}$ and $\mathrm{TN}=N-\mathrm{FP}$. The strict pair count $S$ and rate $q$ are
+\begin{equation}
+ S=\sum_{i=1}^{N}p_i(1-c_i),\qquad q=S/N.
+ \label{eq:pair}
+\end{equation}
+Precision divides TP by all flags. Recall divides TP by the number of positives, and the false-positive rate (FPR) divides FP by the number of controls. Only $q$ tests the two decisions together.
+
+\subsection{Why matching changes the question}
+Two systems with identical recall and FPR can distribute their false alarms differently. Each false alarm on a control paired with a detected positive costs one strict success. A false alarm paired with a missed positive cannot reduce $S$ further. Consequently,
+\begin{equation}
+ \max(0,\mathrm{TP}-\mathrm{FP})\leq S\leq\min(\mathrm{TP},\mathrm{TN}).
+ \label{eq:bounds}
+\end{equation}
+This bound follows by intersecting the detected-positive pairs with the correctly accepted-control pairs. It requires no assumption that the two decisions are independent.
+
+For example, a guard that flags every record attains perfect recall but separates no pairs. A guard that accepts everything has zero false alarms and the same pair score. Reporting all three quantities distinguishes these extremes and also locates intermediate policies.
+
+\clearpage
+\section{Release Scans and Model Triage}
+\subsection{Four releases, two counting rules}
+The longitudinal scan covers 1,340 units and reports 0 errors. The sampled repositories had 884,011 combined stars. That count belongs exclusively to the sampled repositories and says nothing about adoption of the evaluated tools. We use unweighted counts of findings and scan units throughout Table~\ref{tab:scan}.
+
+\begin{evidence}{Security findings and unit-level decisions}{tab:scan}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Scanner & Findings & Security BLOCK & Share of units\\
+\midrule
+v4.3 & 2,010 & 208 & 15.5\%\\
+v4.4 & 1,966 & 199 & 14.9\%\\
+v4.6 & 1,951 & 179 & 13.4\%\\
+v4.7 & 1,238 & 159 & 11.9\%\\
+\bottomrule
+\end{tabular*}
+\tabnote{The BLOCK denominator is 1,340 in each row. Findings can exceed the number of units. Default PASS is a separate policy outcome.}
+\end{evidence}
+
+The largest reduction in security findings occurred between v4.6 and v4.7. The difference of 713 accounts for a 36.5\% drop relative to v4.6. Security BLOCK decisions fell by 49 across the full sequence, or 23.6\% relative to v4.3. These relative changes use different baselines. Over the last step alone, the number of blocked units fell by 20.
+
+A unit with several warnings may still cross the blocking threshold after some warnings disappear. Conversely, removing a single decisive finding can change a unit's outcome. Without a mapping from findings to units, the aggregate changes do not reveal how often either mechanism occurred. The default PASS count moved from 11 to 14. The data do not specify its intermediate values.
+
+\subsection{Coverage and cost}
+The \term{unreadable-or-unsupported} count was 261. The scan had 0 binary aborts. A run can complete without a processing error while some inputs remain outside its coverage. We keep the exclusion count visible and avoid treating excluded inputs as clean. Their unit of accounting need not match that of the policy decisions.
+
+Expanding coverage to 316 web and markup files added 2 \term{SAG-TAINT-002} hits and 1,572 \term{unregistered-domain} hygiene hits. The latter count rose from 7,771 to 9,343. A review process that surfaces both categories can therefore face more domain warnings even as the security finding count falls. Summing the two categories would hide which rule accounts for the increase.
+
+These counts measure output volume. Determining whether the removed findings were spurious would require linking old and new results to a separate assessment of correctness. A useful reanalysis would partition the results into a common set of files and those newly included. Changes within the common set could then be examined separately from signals that became observable only after the scope expanded.
+
+\colbreak
+\subsection{Blind, stratified proxy triage}
+The panel comprised \term{gpt-6.3-astra}, \term{gpt-6.2-sol} and \term{gpt-6.1-terra}. Each release contributed a stratified sample of 600 items. Three votes per item yielded 1,800/1,800 judgments in each round, 3,600/3,600 cumulatively, with 0 API errors. The two rounds share a comparison design. We do not assume that they contain the same individual items.
+
+\begin{evidence}{LLM-assisted proxy triage by scanner release}{tab:votes}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Measure & v4.6.0 & v4.7.0\\
+\midrule
+Three-class Fleiss $\kappa$ & 0.6113 & 0.5905\\
+Binary Fleiss $\kappa$ & 0.6933 & 0.6643\\
+Majority review & 26/600 & 29/600\\
+Rate & 4.33\% & 4.83\%\\
+Wilson 95\% interval & [3.0\%, 6.3\%] & [3.39\%, 6.86\%]\\
+Unanimous review & 16/600 & 20/600\\
+Rate & 2.67\% & 3.33\%\\
+Apparently benign & 534/600 & 504/600\\
+Rate & 89.0\% & 84.0\%\\
+\bottomrule
+\end{tabular*}
+\tabnote{Majority means at least two votes for \term{review\_worthy}. Unanimous decisions are a subset of majority decisions. The interval row applies to majority review.}
+\end{evidence}
+
+Table~\ref{tab:votes} reports agreement on three classes and on the binary review decision. For v4.7.0, the reported pairwise kappa for astra and terra was 0.8618. That statistic concerns only two panelists. The three-rater binary coefficient was 0.6643. The statistics answer different agreement questions, and neither measures accuracy against people.
+
+The majority review share increased by 0.50 percentage points. Of the majority selections, 10 in the first round and 9 in the second drew exactly two votes. Thus the net increase in majority selections coexisted with a slight decrease in split decisions favoring review. The counts alone cannot establish why the panel changed.
+
+In the v4.7.0 sample, 84.0\% of items received the label \term{apparently\_benign}. The reported interval spans [80.85\%, 86.72\%]. For \term{dynamic-execution}, the panel selected 4/81 (4.94\%) for review. The denominator here is the size of that subset alone.
+
+\subsection{Limits of the comparison}
+We treat the Wilson intervals as descriptive summaries of sampled items. Stratum sizes, sampling weights and the joint vote matrix would be needed to reconstruct a design-based analysis. Applying the sample shares to all scanner findings would assume a relation between sampling and population frequencies that these aggregates do not establish.
+
+A model may reasonably request context for a benign action. Conversely, all panelists may overlook the same important fact. For this reason we leave the unreported remainder of the three-class vote distribution unassigned and make no estimate of scanner precision from the votes.
+
+\clearpage
+\section{Matched Holdout Results}
+\subsection{Record-level decisions}
+The version change yielded three more true positives in aggregate and three fewer false negatives. Both runs flagged 13 controls (Table~\ref{tab:holdout}). Equal false-positive counts do not imply that the same controls were flagged. The upgrade left 29 of the 50 positives unflagged.
+
+\begin{evidence}{Blind zero-tuning comparison on the same 100 records}{tab:holdout}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Measure & Before & After\\
+\midrule
+True positives (TP) & 18 & 21\\
+False positives (FP) & 13 & 13\\
+True negatives (TN) & 37 & 37\\
+False negatives (FN) & 32 & 29\\
+\midrule
+Precision & 58.1\% & 61.8\%\\
+Recall & 36.0\% & 42.0\%\\
+FPR & 26.0\% & 26.0\%\\
+Strict successes & 5/50 & 8/50\\
+Strict success rate & 10.0\% & 16.0\%\\
+\bottomrule
+\end{tabular*}
+\tabnote{The positive and control denominators are each 50. Precision uses 31 flags before and 34 after. A strict success requires both decisions to be correct.}
+\end{evidence}
+
+\subsection{Recovering the four pair outcomes}
+Let $B$ count pairs with both records flagged, $R$ those with only the control flagged, and $U$ those with neither flagged. These categories and the $S$ correct pairs exhaust the holdout. Counting the flagged positives and flagged controls once each gives
+\begin{align}
+ B &= \mathrm{TP}-S,\quad R=\mathrm{FP}-B, \nonumber\\
+ U &= N-S-B-R. \label{eq:decomp}
+\end{align}
+For the upgraded suite, $B=21-8=13$. This accounts for every false positive, so $R=13-13=0$ and $U=29$. For the baseline, $B=18-5=13$, $R=0$ and $U=32$. Figure~\ref{fig:pair} shows these derived counts. No pair identifiers are needed for this calculation.
+
+Both releases attain the lower bound in Eq.~(\ref{eq:bounds}). With 21 detected positives and 37 correctly accepted controls, the upgraded suite could in principle have separated anywhere from 8 to 21 pairs on those margins. The observed score is at the low end because every false alarm coincides with a detected positive in its pair. A detector that responds to a shared feature could produce this pattern. The counts alone cannot identify such a feature.
+
+\subsection{The gap between recall and pair success}
+Because recall and $q$ share the denominator $N$, subtracting them gives $B/N$. In this comparison the gap is 26.0 percentage points in both runs. It equals the FPR here only because $R$ is zero. In general, false alarms on pairs whose positive was missed contribute to FPR but leave the gap unchanged. Reporting the gap alongside FPR therefore helps locate the errors within a pair.
+
+\colbreak
+\noindent\begin{minipage}{\linewidth}
+\centering\small
+\newcommand{\segment}[3]{\colorbox{#1}{\makebox[\dimexpr#2\unitlength\relax][c]{\rule[-4pt]{0pt}{16pt}\textbf{#3}}}}
+\setlength{\unitlength}{0.0162\linewidth}
+\setlength{\fboxsep}{0pt}
+\begin{tabular}{@{}r@{\hspace{6pt}}l@{}}
+Before & \segment{accent}{5}{\color{white}5}\segment{ink}{13}{\color{white}13}\segment{quiet}{32}{32}\\[4pt]
+After & \segment{accent}{8}{\color{white}8}\segment{ink}{13}{\color{white}13}\segment{quiet}{29}{29}\\
+\end{tabular}
+\par\medskip
+{\footnotesize\textcolor{accent}{\rule{7pt}{7pt}} Positive only\quad
+\textcolor{ink}{\rule{7pt}{7pt}} Both flagged\quad
+\textcolor{quiet}{\rule{7pt}{7pt}} Neither flagged\par}
+\captionof{figure}{Decisions on 50 pairs per release, derived from Eq.~(\ref{eq:decomp}). Only the first segment counts as correct. Neither run flagged the control alone. Segment widths represent pair counts.}
+\label{fig:pair}
+\end{minipage}\par
+\subsection{Where the aggregate gain appears}
+We observe one more strict success in \term{ast-taint} and two more in \term{mcp-transport}. These families account for the net change of three. The other three families contributed five successes in total in each run. Their individual baseline counts are unnecessary for that calculation and remain unspecified in Table~\ref{tab:families}.
+
+\begin{evidence}{Strict successes by family on the frozen holdout}{tab:families}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Family & Before & After\\
+\midrule
+\term{ast-taint} & 0/10 & 1/10\\
+\term{mcp-transport} & 0/10 & 2/10\\
+\term{path-config} & --- & 1/10\\
+\term{tool-injection} & --- & 0/10\\
+\term{unicode-spoof} & --- & 4/10\\
+\midrule
+All families & 5/50 & 8/50\\
+\bottomrule
+\end{tabular*}
+\tabnote{Dashes denote unreported baseline cells. The three omitted cells sum to five. A zero means no pair met both conditions.}
+\end{evidence}
+
+Half of the eight successes after the upgrade occur in \term{unicode-spoof}. No pair in \term{tool-injection} met the joint criterion. A zero pair score cannot distinguish between missing every positive and flagging both members of every pair. Those cases imply quite different behavior on controls. Family-level confusion counts would resolve this ambiguity.
+
+\subsection{Net improvement and transitions}
+If $h$ pairs succeeded in both runs, $8-h$ gained success and $5-h$ lost it. The unknown overlap can range from zero to five given the reported totals. The gross gains can therefore range from three to eight, accompanied by zero to five losses. Calling the difference three fixed cases would impose $h=5$ without evidence. The missing overlap also prevents a paired significance test from these margins alone.
+
+\subsection{What a transition table would add}
+A future report could publish a four-by-four table with each row denoting a pair outcome before the upgrade and each column the outcome after it. The diagonal would count unchanged decisions. The off-diagonal entries would distinguish added detections from newly accepted controls. Such a table would allow a reviewer to check for regressions without releasing a single holdout input. It would also reveal a change from flagging both records to accepting both, a transition invisible in a table of strict successes alone.
+
+\clearpage
+\section{Development Evidence}
+\subsection{Dual-key adversarial code audits}
+The development audits assigned distinct roles to two models. The hunter, \term{gpt-6.3-astra}, identified candidate defects. The line verifier, \term{gpt-6.2-sol}, checked candidates against source lines. We use \emph{confirmed} for defects accepted under this two-model procedure. The term carries no claim of independent human validation, exploitability or remediation.
+
+\begin{evidence}{Confirmed defects under the two-model audit procedure}{tab:audit}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Audit wave & Confirmed & Cumulative\\
+\midrule
+W1 & 32 & 32\\
+W2 & 43 & 75\\
+W3 & 34 & 109\\
+W3b & 35 & 144\\
+W4 & 28 & 172\\
+W5 & 28 & 200\\
+\bottomrule
+\end{tabular*}
+\tabnote{Waves 1--5 include the separately reported W3b. The cumulative column is the running sum of the reported counts.}
+\end{evidence}
+
+The audits returned HTTP 200 for 89/89 requests and used 694,671 tokens. Table~\ref{tab:audit} records 200 confirmed defects. HTTP status describes request completion. It does not measure whether a verdict was correct. A request and a defect are different units, so dividing the defect count by the request count would not yield a confirmation probability.
+
+The audit record lacks a denominator of all candidates considered by the verifier. A yield estimate would need that denominator and a rule for reconciling repeated observations. We cannot infer a trend in defect density from the wave totals without knowing the code volume and review scope of each wave. Nor can a decline between waves establish that a prior issue was fixed.
+
+\subsection{Two uses of model judgment}
+The audit and triage tasks ask different questions. An auditor proposes a defect and checks its basis in code. A triage panel selects items for attention. Two of the triage models also filled the audit roles. If the models share a blind spot, separating their roles does not make the resulting evidence independent.
+
+For example, a reviewer can request additional context for a finding without asserting that any defect exists. A line verifier can confirm a code defect that never appears as a scanner finding. Adding selections to confirmations would conflate those events. We therefore present the two counts separately, with distinct criteria and denominators.
+
+\subsection{What to preserve in an audit log}
+A future audit could assign each candidate a stable internal identifier and retain the relevant revision, the proposed finding, the verifier's decision and any duplicate linkage. That record would support a check of the confirmation count without requiring reviewers to infer the unit of work from a token total.
+
+\colbreak
+\subsection{Core and historical benchmark results}
+The v2.4.0 core benchmark reports 120/120 with F1=1.0. The blind paired result in Table~\ref{tab:holdout} addresses a different set of records. Passing all core cases does not predict the result of the matched evaluation. In particular, a core F1 score contains no information about how detections and false alarms align within holdout pairs.
+
+\begin{evidence}{Historical blind split of \term{mcp-redteam-bench} v2.1.0}{tab:historic}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Measure & Estimate & Reported interval\\
+\midrule
+Precision & 60.0\% & ---\\
+Recall & 24.0\% & [14.3\%, 37.4\%]\\
+FPR & 10.0\% & [5.2\%, 18.5\%]\\
+\bottomrule
+\end{tabular*}
+\tabnote{The historical split contains 130 records. Its intervals are reproduced as reported. No precision interval was supplied.}
+\end{evidence}
+
+The v2.1.0 blind split in Table~\ref{tab:historic} provides historical context. Its 130 records and the 100 matched records do not form a common before-and-after sample. Subtracting the historical recall from current recall would mix changes in the benchmark with changes in the tools. The defensible release comparison uses the two runs on the frozen paired set.
+
+\section{Implications for Evaluation}
+\subsection{Choosing a review policy}
+A maintainer considering automatic blocking needs to know how often a legitimate peer of a detected action is also blocked. On this holdout the upgraded suite flags 34 records. Thirteen flags concern controls, and each of those controls belongs to a pair whose positive also triggered a flag. Reviewing only the detected positives would omit precisely the decisions needed to understand this cost.
+
+A practical review can start by separating the pairs where both records raised a warning from those where neither did. For the former, the question is what information would justify different decisions. For the latter, the first question is whether the guard observes the relevant behavior at all. An investigation can use newly constructed development examples while preserving the original holdout for evaluation.
+
+\subsection{Choosing a release criterion}
+A review team could report a joint criterion that requires an increase in strict successes together with a ceiling on false alarms. The appropriate ceiling depends on local costs. The data supply no cost estimates or acceptable risk threshold. In the present comparison the joint score rose, yet the upgraded suite still failed to separate 42 of 50 pairs. That residual count is material to any proposal for unattended enforcement.
+
+The criterion should also specify how to handle missing decisions. A system that declines to score a difficult record must not receive silent credit for accepting a control. A separate coverage count would make such a policy auditable.
+
+\clearpage
+\section{Threats to Validity}
+\subsection{Construct validity}
+A benchmark label encodes an expected decision. Real decisions can depend on consent, destination, local configuration and the authority granted to a tool. A matched control may omit context available to a deployment, or supply context a deployed guard cannot observe. Pair success measures the distinction encoded by the benchmark. It cannot measure prevented incidents.
+
+The joint metric assigns zero credit to every failed pair. A guard that flags both members imposes a false alarm. One that accepts both misses a positive. Their costs can differ substantially. The four outcomes in Fig.~\ref{fig:pair} preserve this distinction for readers whose costs differ from those implied by a single score.
+
+\subsection{Internal validity}
+The three components changed together. Version order identifies the comparison but cannot isolate the effect of a particular change. The clean-room constraint limits direct tuning on records. A frozen manifest can support a check of file identity, but a digest alone cannot demonstrate that developers had no prior knowledge of the task families.
+
+Coverage also changed in the longitudinal series. The 261 unreadable or unsupported entries may differ systematically from readable inputs. A fall in the number of findings could reflect fewer redundant warnings, reduced sensitivity or a change in what the scanner examines. The aggregate series cannot distinguish these explanations.
+
+\subsection{Measurement and statistical uncertainty}
+Blind model voting reduces the information available for a judgment only to the extent that the masking procedure succeeds. The available aggregates do not establish which contextual clues remained visible. Agreement can arise from correlated errors. Fleiss kappa also depends on the distribution of ratings. The majority counts and agreement coefficients cannot recover the individual votes or a human adjudication.
+
+Each family contributes ten pairs. One pair changes a family rate by ten percentage points. The observed family ordering is therefore sensitive to individual decisions. The before and after runs share records, and the two records within each pair are linked by design. Treating all decisions as independent would discard these dependencies.
+
+\subsection{External validity}
+The benchmark assigns equal weight to families and balances positives with controls. Neither balance establishes operational prevalence. Precision will generally change if the positive fraction changes. Repository popularity also provides no sampling probability for a given input. We make no claim about suite adoption, field accuracy or representative coverage of all MCP deployments. Changes in server behavior, tool descriptions or client policy could also change the relevance of the families without changing any benchmark file.
+
+\colbreak
+\section{Reproducibility and Next Steps}
+\subsection{What can be checked from the aggregates}
+The accompanying validator checks the integrity of the paper bundle, the reported totals, the derived pair outcomes and the arithmetic of the displayed rates. It can recompute Wilson intervals from counts. It cannot regenerate scanner results, reconstruct the individual votes needed for kappa, or authenticate the original holdout from the paper's integrity manifest.
+
+An independent rerun would require the scan inputs and exclusions, versioned settings for each component, the original benchmark manifest, the mapping from component outputs to a suite decision and the complete rating records. The appendix distinguishes these inputs from the material included with the paper. No record-level holdout content is needed to verify the algebra in Eq.~(\ref{eq:decomp}).
+
+\subsection{A stronger follow-up study}
+A follow-up could freeze the decision rule and collect the pair transition table before inspecting errors. Separately, independent human reviewers could adjudicate a stratified sample of retained, removed and newly emitted findings under a written rubric. Preserving disagreements and recording stratum sizes would allow analysis of sampling uncertainty and comparison of model votes with human decisions. The present results include no such labels.
+
+\section{Conclusion}
+The updated suite detected 21 of 50 positives. Only 8 of those detections came with an accepted matched control. The remaining 13 detections each coincided with a false alarm. These counts explain why the observed recall of 42.0\% translates into a strict success rate of 16.0\%.
+
+The upgrade improved strict success by three pairs in aggregate at the same FPR. To judge whether that gain warrants a change in enforcement, a maintainer needs to see which pairs regressed and what the remaining warnings mean in context.
+
+\begingroup
+\footnotesize\raggedright
+\bibliographystyle{ieeetr}
+\bibliography{references}
+\endgroup
+\end{document}
